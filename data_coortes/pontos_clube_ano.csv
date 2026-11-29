@@ -4948,9 +4948,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1150250,2025,UA Carmolandense,16,3.1
 1150250,2025,Araguaína,2,0.4
 1150250,2026,Araguaína,13,2.1
-1495811,2025,PT Satun FC,1,0.2
-1495811,2025,Uttaradit FC,1,0.2
-1495811,2026,Uttaradit FC,10,2.7
 1140400,2020,Cabofriense,1,0.1
 1140400,2023,Aparecidense,4,0.8
 742083,2020,St. George's FC,6,0.4
@@ -4985,21 +4982,6 @@ tm_id,ano,clube,jogos_pro,pontos
 294804,2024,CD Everton,18,3.0
 294804,2025,CF Pachuca,42,32.7
 294804,2026,CF Pachuca,37,29.1
-663244,2019,SC Espinho,5,0.8
-663244,2020,Leixões SC,11,4.0
-663244,2020,SC Espinho,1,0.2
-663244,2021,Casa Pia AC,38,19.6
-663244,2021,Leixões SC,2,0.7
-663244,2022,Vitória Guimarães SC,21,17.5
-663244,2022,Casa Pia AC,18,11.1
-663244,2023,Vitória Guimarães SC,39,37.8
-663244,2024,Nottingham Forest,19,34.8
-663244,2024,Vitória Guimarães SC,23,24.7
-663244,2024,Seleção portuguesa,2,2.0
-663244,2025,Nottingham Forest,19,34.2
-663244,2025,Beşiktaş JK,8,6.9
-663244,2026,Olympiacos Piraeus,16,20.5
-663244,2026,Beşiktaş JK,14,11.8
 519867,2017,Náutico,7,2.2
 519867,2018,Náutico,15,6.2
 519867,2019,Náutico,16,6.1
@@ -6357,17 +6339,6 @@ tm_id,ano,clube,jogos_pro,pontos
 992241,2023,América-SE,2,0.4
 552580,2018,Treze,6,1.7
 1286053,2018,América-PE,2,0.6
-565232,2019,Rio Ave FC,2,1.6
-565232,2019,FC Arouca,3,0.5
-565232,2020,FC Arouca,8,4.7
-565232,2021,FC Arouca,40,22.6
-565232,2022,Vitória Guimarães SC,13,10.6
-565232,2022,FC Arouca,17,9.1
-565232,2023,Vitória Guimarães SC,37,35.7
-565232,2024,São Paulo,43,58.8
-565232,2024,Vitória Guimarães SC,10,10.8
-565232,2025,São Paulo,43,45.6
-565232,2026,São Paulo,27,30.5
 522090,2017,FC ViOn Zlate Moravce-Vrable,4,1.6
 522090,2021,Nova Iguaçu,9,4.5
 522090,2021,Sampaio Correa-RJ,7,3.5
@@ -6380,11 +6351,6 @@ tm_id,ano,clube,jogos_pro,pontos
 522090,2025,São Luiz,10,0.6
 522090,2026,Anapolina,12,2.4
 522090,2026,Velo Clube,15,1.2
-802993,2024,Septemvri Sofia,17,5.1
-802993,2025,Septemvri Sofia,13,3.9
-802993,2025,Montana,6,0.8
-802993,2026,Montana,6,0.8
-802993,2026,Sreenidi Deccan FC,2,0.1
 671645,2017,São Bernardo,1,0.1
 671645,2020,PSTC,10,3.0
 671645,2021,Aquidauanense,10,2.0
@@ -12999,14 +12965,7 @@ tm_id,ano,clube,jogos_pro,pontos
 689975,2025,Guarany de Bagé FC,22,4.1
 689975,2026,Guarany de Bagé FC,12,4.4
 689975,2026,Ponte Preta,13,1.9
-1095224,2020,Horizonte,5,1.5
-1095224,2023,Altos,1,0.2
-1095224,2025,Real Noroeste,7,1.4
-1095224,2026,Tirol,2,0.1
 980012,2022,Concórdia,5,1.5
-1057221,2023,CD Portosantense,2,0.2
-1057221,2025,União Nogueirense FC,2,0.3
-1057221,2026,UD Sousense,5,0.8
 577835,2025,Coxim AC,6,1.2
 1152484,2019,Pelotas,1,0.4
 1152484,2020,Pelotas,1,0.1
@@ -16484,15 +16443,6 @@ tm_id,ano,clube,jogos_pro,pontos
 977208,2024,Nacional de Patos,9,1.8
 977208,2025,Jaguar,2,0.6
 977208,2026,Jaguar,4,1.2
-371913,2015,Racing FC Union Luxembourg,5,0.6
-371913,2016,Racing FC Union Luxembourg,15,1.6
-371913,2017,Racing FC Union Luxembourg,16,1.6
-371913,2018,Racing FC Union Luxembourg,17,1.5
-371913,2019,FC Blue Boys Muhlenbach (- 2020),9,1.0
-371913,2019,Racing FC Union Luxembourg,1,0.1
-371913,2020,FC Blue Boys Muhlenbach (- 2020),3,0.3
-371913,2023,FC Mondercange,17,1.9
-371913,2026,FC 72 Erpeldange,1,0.1
 638306,2019,América-PE,1,0.1
 638306,2020,Náutico,1,0.3
 638306,2022,Náutico,10,2.8
@@ -16797,7 +16747,6 @@ tm_id,ano,clube,jogos_pro,pontos
 975994,2022,Atlético-CE,5,1.5
 975994,2024,KS Lushnja,4,0.2
 1227002,2024,Nação Araquari,5,1.5
-1094898,2023,ADC Proença-a-Nova,1,0.2
 681627,2019,CSA,13,8.0
 681627,2019,Santa Cruz,10,3.4
 681627,2020,Botafogo-RJ,14,7.1
@@ -17415,7 +17364,6 @@ tm_id,ano,clube,jogos_pro,pontos
 723206,2021,Goianésia,6,1.0
 723206,2024,NK Varteks (2011),2,0.8
 723206,2025,Sobradinho,3,0.6
-1331242,2016,Icasa,6,1.6
 979608,2022,Luziânia,1,0.2
 979608,2025,Kamphaengphet FC,1,0.2
 858712,2021,Vitória-BA,35,16.3
@@ -19208,7 +19156,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1001065,2020,Joinville,2,0.6
 1001065,2021,Joinville,1,0.3
 878036,2021,Joinville,2,0.6
-494835,2026,Cascavel,3,0.2
 868101,2021,Juventude,50,39.8
 868101,2022,Bragantino-SP,46,39.4
 868101,2023,Bragantino-SP,46,47.5
@@ -19797,10 +19744,6 @@ tm_id,ano,clube,jogos_pro,pontos
 984742,2021,Rio Branco-PR,8,0.3
 984742,2021,Atlético Gloriense,1,0.2
 884126,2023,Sport,1,0.3
-818682,2021,US Levico Terme,15,3.2
-818682,2021,Sona Calcio,11,2.3
-818682,2022,US Levico Terme,23,4.9
-818682,2023,US Levico Terme,4,0.8
 981358,2020,CE Dom Bosco,3,0.6
 981358,2021,CE Dom Bosco,9,1.8
 981358,2022,CE Dom Bosco,7,1.4
@@ -22250,9 +22193,6 @@ tm_id,ano,clube,jogos_pro,pontos
 666962,2022,Londrina,2,0.6
 666962,2024,Guarda FC,12,1.0
 666962,2025,Guarda FC,10,0.8
-1223391,2025,São Francisco-PA,7,2.1
-1223391,2025,Tocantinópolis,1,0.2
-1223391,2026,Tocantinópolis,3,0.6
 1094761,2026,União Rondonópolis EC,18,2.9
 1091139,2023,São Joseense,4,0.4
 1091139,2023,Londrina,1,0.3
@@ -22437,7 +22377,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1102818,2020,União Rondonópolis EC,6,0.5
 1102818,2021,União Rondonópolis EC,5,1.0
 1102818,2023,Academia FC,1,0.2
-1363696,2026,Capital-TO,4,0.8
 1095214,2023,Santa Cruz,22,9.2
 1095214,2025,Cianorte,4,1.2
 939582,2021,Santa Cruz,1,0.1
@@ -23466,6 +23405,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1116542,2026,Zalaegerszegi TE FC,14,5.0
 1116542,2026,Vitória-BA,4,1.2
 977835,2026,Houston Dynamo FC 2,8,2.7
+1097104,2026,Cascavel,11,0.9
 1004736,2025,Palmeiras,1,0.5
 1093694,2026,Gurupi,8,1.6
 1093679,2025,Paraná,3,0.9
@@ -23585,26 +23525,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1083889,2026,CRB,22,11.8
 1159259,2024,Novo Hamburgo,1,0.4
 1083968,2025,AD Marco 09,1,0.2
-505653,2019,FC Porto,14,24.0
-505653,2020,Wolverhampton Wanderers,12,15.7
-505653,2020,FC Porto,7,11.6
-505653,2020,FC Porto B,3,1.1
-505653,2020,Wolverhampton Wanderers U21,1,0.2
-505653,2021,Wolverhampton Wanderers,34,45.1
-505653,2022,Wolverhampton Wanderers,16,22.1
-505653,2022,RSC Anderlecht,30,21.0
-505653,2022,Seleção portuguesa,3,3.0
-505653,2023,PSV Eindhoven,19,21.8
-505653,2023,Wolverhampton Wanderers,10,11.2
-505653,2023,RSC Anderlecht,2,1.5
-505653,2023,Seleção portuguesa,1,1.0
-505653,2024,UD Las Palmas,13,8.8
-505653,2024,Rangers FC,7,5.0
-505653,2024,Seleção portuguesa,1,1.0
-505653,2025,Borussia Dortmund,16,36.5
-505653,2025,UD Las Palmas,12,8.2
-505653,2025,Seleção portuguesa,2,2.0
-505653,2026,Borussia Dortmund,38,76.3
 1014555,2022,Taguatinga,1,0.2
 1014555,2023,Vila Nova,51,24.1
 1014555,2024,Coritiba,31,13.2
@@ -24166,7 +24086,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1220621,2026,Maricá,5,0.8
 1220624,2026,Joinville,2,0.6
 1093243,2024,Joinville,1,0.3
-1625203,2026,SC Beira-Mar,1,0.2
 1145660,2025,Monsoon,10,3.6
 1145660,2025,Ypiranga,4,1.0
 1145660,2026,Primavera-MT,23,5.8
@@ -24223,7 +24142,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1180021,2025,Palmeiras,2,3.2
 1180021,2026,Palmeiras,5,3.5
 1165100,2026,Avaí,6,2.8
-1097104,2026,Cascavel,11,0.9
 1219636,2024,Asteras Aktor B,3,0.4
 1096542,2026,Ponte Preta,19,3.8
 1095512,2025,Ivinhema,3,0.6
@@ -24723,7 +24641,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1360654,2026,Vila Nova,4,2.8
 1360701,2026,Novorizontino,4,2.8
 1360657,2024,Corumbaense,5,1.0
-1591625,2026,SC Mineiro Aljustrelense,5,0.1
 1364072,2026,Novorizontino,27,17.6
 1137558,2023,Concórdia,9,0.8
 1137558,2024,Concórdia,7,2.1

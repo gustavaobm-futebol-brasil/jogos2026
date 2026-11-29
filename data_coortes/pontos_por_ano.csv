@@ -3715,8 +3715,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1150250,2024,27,9,0.3,Capital-TO
 1150250,2025,28,18,3.5,UA Carmolandense / Araguaína
 1150250,2026,29,13,2.1,Araguaína
-1495811,2025,25,2,0.4,PT Satun FC / Uttaradit FC
-1495811,2026,26,10,2.7,Uttaradit FC
 1140400,2020,24,1,0.1,Cabofriense
 1140400,2023,27,4,0.8,Aparecidense
 742083,2020,23,6,0.4,St. George's FC
@@ -3743,14 +3741,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 294804,2024,28,18,3.0,CD Everton
 294804,2025,29,42,32.7,CF Pachuca
 294804,2026,30,37,29.1,CF Pachuca
-663244,2019,20,5,0.8,SC Espinho
-663244,2020,21,12,4.2,Leixões SC / SC Espinho
-663244,2021,22,40,20.4,Casa Pia AC / Leixões SC
-663244,2022,23,39,28.6,Vitória Guimarães SC / Casa Pia AC
-663244,2023,24,39,37.8,Vitória Guimarães SC
-663244,2024,25,44,61.5,Vitória Guimarães SC / Nottingham Forest
-663244,2025,26,27,41.1,Nottingham Forest / Beşiktaş JK
-663244,2026,27,30,32.3,Olympiacos Piraeus / Beşiktaş JK
 519867,2017,21,7,2.2,Náutico
 519867,2018,22,15,6.2,Náutico
 519867,2019,23,16,6.1,Náutico
@@ -4747,14 +4737,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 992241,2023,26,2,0.4,América-SE
 552580,2018,22,6,1.7,Treze
 1286053,2018,20,2,0.6,América-PE
-565232,2019,22,5,2.0,FC Arouca / Rio Ave FC
-565232,2020,23,8,4.7,FC Arouca
-565232,2021,24,40,22.6,FC Arouca
-565232,2022,25,30,19.6,FC Arouca / Vitória Guimarães SC
-565232,2023,26,37,35.7,Vitória Guimarães SC
-565232,2024,27,53,69.6,São Paulo / Vitória Guimarães SC
-565232,2025,28,43,45.6,São Paulo
-565232,2026,29,27,30.5,São Paulo
 522090,2017,21,4,1.6,FC ViOn Zlate Moravce-Vrable
 522090,2021,25,24,9.0,Nova Iguaçu / Bangu
 522090,2022,26,18,6.9,Bangu / Confiança
@@ -4762,9 +4744,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 522090,2024,28,16,1.3,Costa Rica
 522090,2025,29,18,2.2,São Luiz / Serra Branca
 522090,2026,30,27,3.6,Velo Clube / Anapolina
-802993,2024,22,17,5.1,Septemvri Sofia
-802993,2025,23,19,4.7,Septemvri Sofia / Montana
-802993,2026,24,8,0.9,Montana / Sreenidi Deccan FC
 671645,2017,21,1,0.1,São Bernardo
 671645,2020,24,10,3.0,PSTC
 671645,2021,25,10,2.0,Aquidauanense
@@ -9724,14 +9703,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 689975,2024,25,17,3.3,Barra
 689975,2025,26,22,4.1,Guarany de Bagé FC
 689975,2026,27,25,6.3,Ponte Preta / Guarany de Bagé FC
-1095224,2020,23,5,1.5,Horizonte
-1095224,2023,26,1,0.2,Altos
-1095224,2025,28,7,1.4,Real Noroeste
-1095224,2026,29,2,0.1,Tirol
 980012,2022,24,5,1.5,Concórdia
-1057221,2023,20,2,0.2,CD Portosantense
-1057221,2025,22,2,0.3,União Nogueirense FC
-1057221,2026,23,5,0.8,UD Sousense
 577835,2025,25,6,1.2,Coxim AC
 1152484,2019,20,1,0.4,Pelotas
 1152484,2020,21,1,0.1,Pelotas
@@ -12330,14 +12302,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 977208,2024,24,9,1.8,Nacional de Patos
 977208,2025,25,2,0.6,Jaguar
 977208,2026,26,4,1.2,Jaguar
-371913,2015,17,5,0.6,Racing FC Union Luxembourg
-371913,2016,18,15,1.6,Racing FC Union Luxembourg
-371913,2017,19,16,1.6,Racing FC Union Luxembourg
-371913,2018,20,17,1.5,Racing FC Union Luxembourg
-371913,2019,21,10,1.1,FC Blue Boys Muhlenbach (- 2020) / Racing FC Union Luxembourg
-371913,2020,22,3,0.3,FC Blue Boys Muhlenbach (- 2020)
-371913,2023,25,17,1.9,FC Mondercange
-371913,2026,28,1,0.1,FC 72 Erpeldange
 638306,2019,18,1,0.1,América-PE
 638306,2020,19,1,0.3,Náutico
 638306,2022,21,10,2.8,Náutico
@@ -12574,7 +12538,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 975994,2022,23,5,1.5,Atlético-CE
 975994,2024,25,4,0.2,KS Lushnja
 1227002,2024,23,5,1.5,Nação Araquari
-1094898,2023,24,1,0.2,ADC Proença-a-Nova
 681627,2019,20,23,11.4,CSA / Santa Cruz
 681627,2020,21,14,7.1,Botafogo-RJ
 681627,2021,22,52,33.5,Botafogo-RJ
@@ -13055,7 +13018,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 723206,2021,19,6,1.0,Goianésia
 723206,2024,22,2,0.8,NK Varteks (2011)
 723206,2025,23,3,0.6,Sobradinho
-1331242,2016,19,6,1.6,Icasa
 979608,2022,23,1,0.2,Luziânia
 979608,2025,26,1,0.2,Kamphaengphet FC
 858712,2021,19,46,26.7,Vitória-BA / Athletico-PR
@@ -14441,7 +14403,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1001065,2020,18,2,0.6,Joinville
 1001065,2021,19,1,0.3,Joinville
 878036,2021,21,2,0.6,Joinville
-494835,2026,27,3,0.2,Cascavel
 868101,2021,20,50,39.8,Juventude
 868101,2022,21,46,39.4,Bragantino-SP
 868101,2023,22,46,47.5,Bragantino-SP
@@ -14903,9 +14864,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1090788,2025,22,2,0.6,Cariri
 984742,2021,21,9,0.5,Rio Branco-PR / Atlético Gloriense
 884126,2023,23,1,0.3,Sport
-818682,2021,20,26,5.5,US Levico Terme / Sona Calcio
-818682,2022,21,23,4.9,US Levico Terme
-818682,2023,22,4,0.8,US Levico Terme
 981358,2020,20,3,0.6,CE Dom Bosco
 981358,2021,21,9,1.8,CE Dom Bosco
 981358,2022,22,7,1.4,CE Dom Bosco
@@ -16810,8 +16768,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 666962,2022,20,2,0.6,Londrina
 666962,2024,22,12,1.0,Guarda FC
 666962,2025,23,10,0.8,Guarda FC
-1223391,2025,23,8,2.3,São Francisco-PA / Tocantinópolis
-1223391,2026,24,3,0.6,Tocantinópolis
 1094761,2026,23,18,2.9,União Rondonópolis EC
 1091139,2023,21,5,0.7,São Joseense / Londrina
 1091139,2024,22,3,0.9,Londrina
@@ -16959,7 +16915,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1102818,2020,19,6,0.5,União Rondonópolis EC
 1102818,2021,20,5,1.0,União Rondonópolis EC
 1102818,2023,22,1,0.2,Academia FC
-1363696,2026,22,4,0.8,Capital-TO
 1095214,2023,20,22,9.2,Santa Cruz
 1095214,2025,22,4,1.2,Cianorte
 939582,2021,19,1,0.1,Santa Cruz
@@ -17779,6 +17734,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1116542,2023,18,1,0.1,Retrô
 1116542,2026,21,18,6.2,Zalaegerszegi TE FC / Vitória-BA
 977835,2026,21,8,2.7,Houston Dynamo FC 2
+1097104,2026,21,11,0.9,Cascavel
 1004736,2025,19,1,0.5,Palmeiras
 1093694,2026,24,8,1.6,Gurupi
 1093679,2025,20,3,0.9,Paraná
@@ -17874,14 +17830,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1083889,2026,21,22,11.8,CRB
 1159259,2024,19,1,0.4,Novo Hamburgo
 1083968,2025,21,1,0.2,AD Marco 09
-505653,2019,17,14,24.0,FC Porto
-505653,2020,18,23,28.6,Wolverhampton Wanderers / FC Porto
-505653,2021,19,34,45.1,Wolverhampton Wanderers
-505653,2022,20,49,46.0,RSC Anderlecht / Wolverhampton Wanderers
-505653,2023,21,32,35.5,PSV Eindhoven / Wolverhampton Wanderers
-505653,2024,22,21,14.8,UD Las Palmas / Rangers FC
-505653,2025,23,30,46.7,Borussia Dortmund / UD Las Palmas
-505653,2026,24,38,76.3,Borussia Dortmund
 1014555,2022,19,1,0.2,Taguatinga
 1014555,2023,20,51,24.1,Vila Nova
 1014555,2024,21,31,13.2,Coritiba
@@ -18370,7 +18318,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1220621,2026,21,5,0.8,Maricá
 1220624,2026,20,2,0.6,Joinville
 1093243,2024,20,1,0.3,Joinville
-1625203,2026,20,1,0.2,SC Beira-Mar
 1145660,2025,22,14,4.6,Monsoon / Ypiranga
 1145660,2026,23,24,6.0,Primavera-MT / Serra Branca
 1096275,2024,19,3,2.7,Juventude
@@ -18417,7 +18364,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1180021,2025,18,2,3.2,Palmeiras
 1180021,2026,19,5,3.5,Palmeiras
 1165100,2026,20,6,2.8,Avaí
-1097104,2026,21,11,0.9,Cascavel
 1219636,2024,19,3,0.4,Asteras Aktor B
 1096542,2026,21,19,3.8,Ponte Preta
 1095512,2025,20,3,0.6,Ivinhema
@@ -18854,7 +18800,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1360654,2026,20,4,2.8,Vila Nova
 1360701,2026,19,4,2.8,Novorizontino
 1360657,2024,18,5,1.0,Corumbaense
-1591625,2026,19,5,0.1,SC Mineiro Aljustrelense
 1364072,2026,20,27,17.6,Novorizontino
 1137558,2023,18,9,0.8,Concórdia
 1137558,2024,19,7,2.1,Concórdia
