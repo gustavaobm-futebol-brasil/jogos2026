@@ -11,3 +11,10 @@ export const DESTAQUES = true;
 // Interruptor da seção Base (coortes do Sub-20: src/pages/base/, dados em data_coortes/). `false` tira o item do menu e as páginas
 // de /base passam a responder como a 404. Os dados ficam onde estão.
 export const BASE = true;
+
+// Nome do site: marca no topo e título das abas. Trocar aqui quando houver um nome sem o ano.
+export const NOME_SITE = 'Jogos 2026';
+
+// Temporada mostrada nos endereços sem prefixo (/, /jogos, /clubes...). Quando outra temporada tiver ao menos um jogo disputado,
+// aparecem o seletor no topo e os endereços /<ano>/... de cada uma. Virar o site para 2027 = trocar este número.
+export const TEMPORADA_PADRAO = 2026;

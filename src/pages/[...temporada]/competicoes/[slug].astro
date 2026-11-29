@@ -1,21 +1,23 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { porCompeticao, nomeComEscudo, fmtInt, fmtBRLcompacto, fmtData, soma } from '../../lib/dados.js';
-import { jogoLinkado } from '../../scripts/escudos.js';
-import { slugComp } from '../../scripts/slug.js';
+import Base from '../../../layouts/Base.astro';
+import { porCompeticao, rotasTemporada, nomeComEscudo, fmtInt, fmtBRLcompacto, fmtData, soma } from '../../../lib/dados.js';
+import { jogoLinkado } from '../../../scripts/escudos.js';
+import { slugComp } from '../../../scripts/slug.js';
 
 export function getStaticPaths() {
-  const comps = porCompeticao();
-  const vistos = new Set();
-  for (const c of comps) {
-    const s = slugComp(c.comp);
-    if (vistos.has(s)) throw new Error(`Duas competições com o mesmo endereço: ${s}`);
-    vistos.add(s);
-  }
-  return comps.map((c) => ({ params: { slug: slugComp(c.comp) }, props: { c } }));
+  return rotasTemporada().flatMap(({ params, props }) => {
+    const comps = porCompeticao(props.ano);
+    const vistos = new Set();
+    for (const c of comps) {
+      const s = slugComp(c.comp);
+      if (vistos.has(s)) throw new Error(`Duas competições com o mesmo endereço em ${props.ano}: ${s}`);
+      vistos.add(s);
+    }
+    return comps.map((c) => ({ params: { ...params, slug: slugComp(c.comp) }, props: { c, ...props } }));
+  });
 }
 
-const { c } = Astro.props;
+const { c, ano, prefixo } = Astro.props;
 const comPub = c.jogos.filter((j) => j.pub != null);
 const porPub = [...comPub].filter((j) => j.pub > 0).sort((a, b) => b.pub - a.pub);
 const maior = porPub[0];
@@ -63,17 +65,17 @@ const salto = Math.ceil(rodadas.length / 20);   // rótulos do eixo: no máximo 
 const pctB = c.n ? Math.round((100 * c.comBordero) / c.n) : 0;
 const clsJogos = 'barras com-jogos';
 ---
-<Base titulo={c.comp} descricao={`${c.comp}: público, arrecadação e jogos, a partir dos borderôs e súmulas publicados pela ${c.federacao}.`}>
-  <p class="small"><a href="/competicoes">← Todas as competições</a></p>
+<Base titulo={c.comp} ano={ano} prefixo={prefixo} descricao={`${c.comp}: público, arrecadação e jogos, a partir dos borderôs e súmulas publicados pela ${c.federacao}.`}>
+  <p class="small"><a href={`${prefixo}/competicoes`}>← Todas as competições</a></p>
   <div class="cartao-clube cartao-comp">
     {c.logo ? <Fragment set:html={c.logo} /> : null}
     <div>
       <h1>{c.comp}</h1>
       <p>{c.federacao} · {c.uf === 'BR' ? 'nacional' : c.uf} · {c.divisao}{c.compUrl ? <> · <a href={c.compUrl} target="_blank" rel="noopener" title="Página oficial da competição na federação">site oficial ↗</a></> : null}</p>
       <p>
-        <a href={`/jogos?comp=${q(c.comp)}`}>Todos os jogos →</a>{' · '}
-        <a href={`/jogos?comp=${q(c.comp)}&aba=resumo`}>Resumo por estádio e dia →</a>{' · '}
-        <a href={`/clubes?comp=${q(c.comp)}`}>Ranking de clubes →</a>
+        <a href={`${prefixo}/jogos?comp=${q(c.comp)}`}>Todos os jogos →</a>{' · '}
+        <a href={`${prefixo}/jogos?comp=${q(c.comp)}&aba=resumo`}>Resumo por estádio e dia →</a>{' · '}
+        <a href={`${prefixo}/clubes?comp=${q(c.comp)}`}>Ranking de clubes →</a>
       </p>
     </div>
   </div>
@@ -95,7 +97,7 @@ const clsJogos = 'barras com-jogos';
           <ol class={clsJogos}>
             {topo.map((j) => (
               <li>
-                <span class="nome"><Fragment set:html={jogoLinkado(j.mandante, j.visitante)} /><small>{fmtData(j.data)}{j.fase ? ` · ${j.fase}` : ''}</small></span>
+                <span class="nome"><Fragment set:html={jogoLinkado(j.mandante, j.visitante, 'p', prefixo)} /><small>{fmtData(j.data)}{j.fase ? ` · ${j.fase}` : ''}</small></span>
                 <span class="trilho"><i style={`width:${(100 * j.pub) / maxPub}%`}></i></span>
                 <span class="valor">{fmtInt(j.pub)}</span>
               </li>
@@ -108,7 +110,7 @@ const clsJogos = 'barras com-jogos';
             <ol class={clsJogos}>
               {fundo.map((j) => (
                 <li>
-                  <span class="nome"><Fragment set:html={jogoLinkado(j.mandante, j.visitante)} /><small>{fmtData(j.data)}{j.fase ? ` · ${j.fase}` : ''}</small></span>
+                  <span class="nome"><Fragment set:html={jogoLinkado(j.mandante, j.visitante, 'p', prefixo)} /><small>{fmtData(j.data)}{j.fase ? ` · ${j.fase}` : ''}</small></span>
                   <span class="trilho"><i style={`width:${(100 * j.pub) / maxPub}%`}></i></span>
                   <span class="valor">{fmtInt(j.pub)}</span>
                 </li>
@@ -162,7 +164,7 @@ const clsJogos = 'barras com-jogos';
             <tbody>
               {clubes.map((k) => (
                 <tr>
-                  <td><a class="time" href={`/jogos?time=${q(k.clube)}&comp=${q(c.comp)}`} title="Ver os jogos deste time nesta competição" set:html={nomeComEscudo(k.clube)} /></td>
+                  <td><a class="time" href={`${prefixo}/jogos?time=${q(k.clube)}&comp=${q(c.comp)}`} title="Ver os jogos deste time nesta competição" set:html={nomeComEscudo(k.clube)} /></td>
                   <td class="n">{fmtInt(k.n)}</td>
                   <td class="n">{fmtInt(k.medio)}</td>
                   <td class="n">{fmtInt(k.maior)}<small>contra {k.contra}, {fmtData(k.data)}</small></td>
@@ -181,15 +183,16 @@ const clsJogos = 'barras com-jogos';
   )}
 
   <script>
-    import { renderGraficos } from '../../scripts/graficos.js';
-    import { definirEscudos } from '../../scripts/escudos.js';
+    import { renderGraficos } from '../../../scripts/graficos.js';
+    import { definirEscudos } from '../../../scripts/escudos.js';
+    import { PREFIXO } from '../../../scripts/temporada.js';
     const alvo = document.getElementById('graficos-comp');
     if (alvo) {
       let feito = false;
       const carregar = () => {
         if (feito) return;
         feito = true;
-        fetch('/dados/jogos.json').then((r) => r.json()).then((d) => {
+        fetch(`${PREFIXO}/dados/jogos.json`).then((r) => r.json()).then((d) => {
           definirEscudos(d.escudos);
           const js = d.linhas.map((l) => Object.fromEntries(d.campos.map((c, i) => [c, l[i]])))
             .filter((j) => j.comp === alvo.dataset.comp && j.status === 'realizado' && j.data);

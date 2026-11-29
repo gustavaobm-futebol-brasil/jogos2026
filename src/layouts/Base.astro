@@ -1,15 +1,22 @@
 ---
 import '../styles/global.css';
-import { meta } from '../lib/dados.js';
-import { BASE } from '../config.js';
-const { titulo, descricao = 'Público e financeiro dos jogos do futebol brasileiro, extraídos de súmulas e borderôs das federações.' } = Astro.props;
+import { meta, TEMPORADAS } from '../lib/dados.js';
+import { BASE, NOME_SITE, TEMPORADA_PADRAO } from '../config.js';
+import { prefixoDe } from '../scripts/temporada.js';
+const { titulo, ano, prefixo = '', descricao = 'Público e financeiro dos jogos do futebol brasileiro, extraídos de súmulas e borderôs das federações.' } = Astro.props;
 const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const inicio = prefixo || '/';
+// página da mesma seção em outra temporada (a de uma competição específica volta para a lista: ela pode não existir lá)
+const secao = (atual.slice(prefixoDe(atual).length).replace(/\.html$/, '') || '/').replace(/^\/index$/, '/').replace(/^(\/competicoes)\/.*$/, '$1');
+const naTemporada = (a) => (secao === '/' ? `/${a}` : `/${a}${secao}`);
+const seletor = ano && TEMPORADAS.length > 1;
+const marcaAno = ano && ano !== TEMPORADA_PADRAO ? ` (${ano})` : '';
 const nav = [
-  ['/', 'Início'],
-  ['/jogos', 'Jogos'],
-  ['/comparar', 'Comparar'],
-  ['/competicoes', 'Competições'],
-  ['/clubes', 'Clubes'],
+  [inicio, 'Início'],
+  [`${prefixo}/jogos`, 'Jogos'],
+  [`${prefixo}/comparar`, 'Comparar'],
+  [`${prefixo}/competicoes`, 'Competições'],
+  [`${prefixo}/clubes`, 'Clubes'],
   ...(BASE ? [['/base', 'Base']] : []),
   ['/ensaios', 'Ensaios'],
   ['/metodologia', 'Metodologia'],
@@ -21,17 +28,22 @@ const dataMeta = meta.gerado_em ? meta.gerado_em.slice(0, 10).split('-').reverse
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo ? `${titulo} · Jogos 2026` : 'Jogos 2026 · público e financeiro do futebol brasileiro'}</title>
+    <title>{titulo ? `${titulo}${marcaAno} · ${NOME_SITE}` : `${NOME_SITE}${marcaAno} · público e financeiro do futebol brasileiro`}</title>
     <meta name="description" content={descricao} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="topo">
       <div class="wrap">
-        <a class="marca" href="/">Jogos 2026</a>
+        <a class="marca" href={inicio}>{NOME_SITE}</a>
+        {seletor && (
+          <div class="temporadas" role="group" aria-label="Temporada">
+            {TEMPORADAS.map((a) => <a href={naTemporada(a)} aria-current={a === ano ? 'true' : undefined}>{a}</a>)}
+          </div>
+        )}
         <nav aria-label="Principal">
           {nav.map(([href, nome]) => (
-            <a href={href} aria-current={atual === href || (href !== '/' && atual.startsWith(href)) ? 'page' : undefined}>{nome}</a>
+            <a href={href} aria-current={atual === href || (href !== inicio && atual.startsWith(href)) ? 'page' : undefined}>{nome}</a>
           ))}
         </nav>
       </div>

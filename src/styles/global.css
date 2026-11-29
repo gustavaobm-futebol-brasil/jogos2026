@@ -43,6 +43,9 @@ header.topo { border-bottom: 1px solid var(--border); background: var(--card); }
 header.topo .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
 header.topo .marca { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; color: var(--fg); text-decoration: none; }
 header.topo nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+header.topo .temporadas { display: flex; gap: 2px; border: 1px solid var(--border); border-radius: 6px; padding: 2px; }
+header.topo .temporadas a { color: var(--muted); text-decoration: none; font-size: .85rem; padding: 2px 8px; border-radius: 4px; }
+header.topo .temporadas a[aria-current='true'] { color: var(--fg); background: var(--bg); font-weight: 600; }
 header.topo nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
 header.topo nav a:hover, header.topo nav a[aria-current='page'] { color: var(--fg); border-bottom-color: var(--accent); }
 

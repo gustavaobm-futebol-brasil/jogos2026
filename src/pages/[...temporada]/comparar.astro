@@ -1,10 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '../../layouts/Base.astro';
+import { rotasTemporada } from '../../lib/dados.js';
+export function getStaticPaths() { return rotasTemporada(); }
+const { ano, prefixo } = Astro.props;
 ---
-<Base titulo="Comparar times" descricao="Compare até 4 times lado a lado: público, arrecadação e renda dos jogos, nos mesmos gráficos do explorador.">
+<Base titulo="Comparar times" ano={ano} prefixo={prefixo} descricao="Compare até 4 times lado a lado: público, arrecadação e renda dos jogos, nos mesmos gráficos do explorador.">
   <h1>Comparar times</h1>
   <p class="lead">
-    Escolha até 4 times e veja os jogos de cada um nos mesmos gráficos do <a href="/jogos">explorador</a>, cada time com sua cor. Por padrão entram só os jogos em que o time foi <b>mandante</b>, porque o público e a renda do jogo são de quem joga em casa.
+    Escolha até 4 times e veja os jogos de cada um nos mesmos gráficos do <a href={`${prefixo}/jogos`}>explorador</a>, cada time com sua cor. Por padrão entram só os jogos em que o time foi <b>mandante</b>, porque o público e a renda do jogo são de quem joga em casa.
   </p>
 
   <section class="filtros comparar-sel" aria-label="Times a comparar">
@@ -46,8 +49,9 @@ import Base from '../layouts/Base.astro';
   <div id="resultado"></div>
 
   <script>
-    import { renderComparacao } from '../scripts/comparar_graficos.js';
-    import { definirEscudos, escudoHtml, nomeComEscudo, temEscudos } from '../scripts/escudos.js';
+    import { renderComparacao } from '../../scripts/comparar_graficos.js';
+    import { PREFIXO } from '../../scripts/temporada.js';
+    import { definirEscudos, escudoHtml, nomeComEscudo, temEscudos } from '../../scripts/escudos.js';
 
     const MAX_TIMES = 4;
     const fmtInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
@@ -209,6 +213,6 @@ import Base from '../layouts/Base.astro';
       adiar = setTimeout(() => { if (window.innerWidth !== larguraAnterior && times.length) desenhar(); larguraAnterior = window.innerWidth; }, 200);
     });
 
-    fetch('/dados/jogos.json').then((r) => r.json()).then(carregar).catch(() => { $('contagem').textContent = 'Não foi possível carregar os dados. Recarregue a página.'; });
+    fetch(`${PREFIXO}/dados/jogos.json`).then((r) => r.json()).then(carregar).catch(() => { $('contagem').textContent = 'Não foi possível carregar os dados. Recarregue a página.'; });
   </script>
 </Base>

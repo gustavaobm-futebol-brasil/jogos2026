@@ -1,7 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '../../layouts/Base.astro';
+import { rotasTemporada } from '../../lib/dados.js';
+export function getStaticPaths() { return rotasTemporada(); }
+const { ano, prefixo } = Astro.props;
 ---
-<Base titulo="Jogos" descricao="Explore todos os jogos: público, arrecadação, despesas e link para a súmula e o borderô de cada um.">
+<Base titulo="Jogos" ano={ano} prefixo={prefixo} descricao="Explore todos os jogos: público, arrecadação, despesas e link para a súmula e o borderô de cada um.">
   <h1>Explorador de jogos</h1>
   <p class="lead">Filtre por clube, estádio, competição, estado ou período. Os links <b>S</b> (súmula) e <b>B</b> (borderô) abrem o documento original na federação.</p>
 
@@ -88,10 +91,11 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <script>
-    import { renderResumo } from '../scripts/resumo.js';
-    import { renderGraficos } from '../scripts/graficos.js';
-    import { urlComp } from '../scripts/slug.js';
-    import { definirEscudos, escudoHtml, nomeComEscudo, temEscudos } from '../scripts/escudos.js';
+    import { renderResumo } from '../../scripts/resumo.js';
+    import { renderGraficos } from '../../scripts/graficos.js';
+    import { urlComp } from '../../scripts/slug.js';
+    import { PREFIXO } from '../../scripts/temporada.js';
+    import { definirEscudos, escudoHtml, nomeComEscudo, temEscudos } from '../../scripts/escudos.js';
 
     const POR_PAGINA = 50;
     const SELOS = { A: 'A conta do borderô não fecha (pode ser desconto legítimo)', D: 'A data do documento difere da data do calendário', I: 'Mandante e visitante trocados no documento', F: 'Documento ainda não publicado ou indisponível na federação' };
@@ -268,7 +272,7 @@ import Base from '../layouts/Base.astro';
       if (emCasa.length) partes.push(`público médio em casa ${num(fmtInt.format(emCasa.reduce((s, j) => s + j.pub, 0) / emCasa.length))} (${emCasa.length} jogo${emCasa.length === 1 ? '' : 's'} com público)`,
         `maior público ${num(fmtInt.format(maior.pub))} contra ${esc(maior.visitante)}`);
       el.innerHTML = `${escudoHtml(nomeExato, 'g')}<div><h2>${esc(nomeExato)}</h2><p>${partes.filter(Boolean).join(' · ')}</p>`
-        + `<p><a href="/comparar?t=${encodeURIComponent(nomeExato)}">Comparar com outros times →</a></p></div>`;
+        + `<p><a href="${PREFIXO}/comparar?t=${encodeURIComponent(nomeExato)}">Comparar com outros times →</a></p></div>`;
     }
 
     function ordenar() {
@@ -297,7 +301,7 @@ import Base from '../layouts/Base.astro';
         const data = j.data ? j.data.split('-').reverse().join('/') : '—';
         const placar = j.pm != null && j.pv != null ? `${j.pm} x ${j.pv}` : '—';
         const selos = (j.flags || '').split('').map((f) => `<span class="sel" title="${esc(SELOS[f] || '')}">${f}</span>`).join('');
-        const comp = `<a href="${urlComp(j.comp)}" title="Ver a página da competição">${esc(j.comp)}</a>`
+        const comp = `<a href="${urlComp(j.comp, PREFIXO)}" title="Ver a página da competição">${esc(j.comp)}</a>`
           + (j.compUrl ? ` <a class="ext" href="${esc(j.compUrl)}" target="_blank" rel="noopener" title="Página oficial da competição na federação" aria-label="Página oficial da competição na federação">↗</a>` : '');
         const fase = [j.fase, j.rodada && !/^\d{4}$/.test(j.rodada) ? `rodada ${j.rodada}` : ''].filter(Boolean).join(' · ');
         return `<tr>
@@ -416,7 +420,7 @@ import Base from '../layouts/Base.astro';
       adiar = setTimeout(() => { if (aba === 'graficos' && window.innerWidth !== tamanhoAnterior) desenharAba(); tamanhoAnterior = window.innerWidth; }, 200);
     });
 
-    fetch('/dados/jogos.json').then((r) => r.json()).then(carregar).catch(() => {
+    fetch(`${PREFIXO}/dados/jogos.json`).then((r) => r.json()).then(carregar).catch(() => {
       $('contagem').textContent = 'Não foi possível carregar os dados. Recarregue a página.';
     });
   </script>

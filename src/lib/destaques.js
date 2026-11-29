@@ -1,6 +1,6 @@
 // Destaques dos últimos dias (página inicial). Os borderôs chegam com atraso (dias, às vezes semanas), então uma janela curta fica cheia de jogos
 // sem público; a janela é de DIAS_JANELA dias corridos, terminando no dia anterior à data em que os dados foram gerados.
-import { realizados, meta } from './dados.js';
+import { realizadosDe, meta } from './dados.js';
 
 const DIA = 86400000;
 const DIAS_JANELA = 14;
@@ -29,7 +29,7 @@ function extremos(js) {
 // regras do "mais surpreendente" (público do jogo ÷ média do mandante em casa nos OUTROS jogos com público)
 const MIN_JOGOS_BASE = 5, MIN_MEDIA = 500, MIN_PUB_ACIMA = 1000, MIN_MEDIA_ABAIXO = 1000;
 
-function surpresas(jogosJanela) {
+function surpresas(jogosJanela, realizados) {
   const base = new Map();
   for (const j of realizados) {
     if (j.pub == null) continue;
@@ -50,7 +50,8 @@ function surpresas(jogosJanela) {
   return { acima, abaixo };
 }
 
-export function destaquesDaRodada() {
+export function destaquesDaRodada(ano) {
+  const realizados = realizadosDe(ano);
   const janela = ultimaJanela(String(meta.gerado_em).slice(0, 10));
   const jogosJanela = realizados.filter((j) => j.data >= janela.ini && j.data <= janela.fim);
   return {
@@ -60,6 +61,6 @@ export function destaquesDaRodada() {
     serieA: extremos(jogosJanela.filter((j) => serieDoBrasileiro(j) === 'A')),
     inferiores: extremos(jogosJanela.filter((j) => 'BCD'.includes(serieDoBrasileiro(j) ?? '-'))),
     estaduais: extremos(jogosJanela.filter((j) => j.nivel === 'Estadual')),
-    ...surpresas(jogosJanela),
+    ...surpresas(jogosJanela, realizados),
   };
 }
