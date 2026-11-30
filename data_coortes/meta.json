@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-29T13:06",
+ "gerado_em": "2026-11-29T18:34",
  "bases": [
   2016,
   2017,
@@ -32,8 +32,8 @@
     2015
    ],
    "jogadores": 312,
-   "com_jogo_pro": 283,
-   "pontos": 21610.9
+   "com_jogo_pro": 298,
+   "pontos": 23227.0
   },
   "1997": {
    "situacao": "completa",
@@ -48,8 +48,8 @@
     2015
    ],
    "jogadores": 406,
-   "com_jogo_pro": 371,
-   "pontos": 30684.0
+   "com_jogo_pro": 381,
+   "pontos": 31328.8
   },
   "1998": {
    "situacao": "completa",
@@ -79,9 +79,9 @@
    "bases_antes_da_coleta": [
     2015
    ],
-   "jogadores": 513,
-   "com_jogo_pro": 475,
-   "pontos": 22606.9
+   "jogadores": 516,
+   "com_jogo_pro": 482,
+   "pontos": 22686.5
   },
   "2000": {
    "situacao": "completa",
@@ -94,9 +94,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 518,
-   "com_jogo_pro": 439,
-   "pontos": 18673.9
+   "jogadores": 519,
+   "com_jogo_pro": 443,
+   "pontos": 18849.6
   },
   "2001": {
    "situacao": "completa",
@@ -109,9 +109,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 584,
-   "com_jogo_pro": 466,
-   "pontos": 19503.1
+   "jogadores": 588,
+   "com_jogo_pro": 471,
+   "pontos": 19538.3
   },
   "2002": {
    "situacao": "completa",
@@ -124,9 +124,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 587,
-   "com_jogo_pro": 451,
-   "pontos": 11927.6
+   "jogadores": 590,
+   "com_jogo_pro": 458,
+   "pontos": 12053.4
   },
   "2003": {
    "situacao": "completa",
@@ -139,9 +139,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 532,
-   "com_jogo_pro": 397,
-   "pontos": 7370.3
+   "jogadores": 534,
+   "com_jogo_pro": 401,
+   "pontos": 7426.4
   },
   "2004": {
    "situacao": "completa",
@@ -154,9 +154,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 538,
-   "com_jogo_pro": 391,
-   "pontos": 6588.0
+   "jogadores": 539,
+   "com_jogo_pro": 392,
+   "pontos": 6624.2
   },
   "2005": {
    "situacao": "completa",
@@ -169,9 +169,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 516,
-   "com_jogo_pro": 317,
-   "pontos": 4236.0
+   "jogadores": 518,
+   "com_jogo_pro": 318,
+   "pontos": 4237.2
   },
   "2006": {
    "situacao": "em andamento",
@@ -186,8 +186,8 @@
    ],
    "bases_antes_da_coleta": [],
    "jogadores": 497,
-   "com_jogo_pro": 252,
-   "pontos": 3096.6
+   "com_jogo_pro": 253,
+   "pontos": 3100.5
   },
   "2007": {
    "situacao": "em andamento",
@@ -201,9 +201,9 @@
     2027
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 368,
-   "com_jogo_pro": 150,
-   "pontos": 1451.3
+   "jogadores": 369,
+   "com_jogo_pro": 151,
+   "pontos": 1454.2
   },
   "2008": {
    "situacao": "em andamento",
@@ -234,13 +234,13 @@
    ],
    "bases_antes_da_coleta": [],
    "jogadores": 16,
-   "com_jogo_pro": 8,
-   "pontos": 18.2
+   "com_jogo_pro": 9,
+   "pontos": 18.6
   }
  },
  "totais": {
-  "jogadores_publicados": 4457,
-  "linhas_pontos_por_ano": 18945,
-  "avisos_internos": 13
+  "jogadores_publicados": 4514,
+  "linhas_pontos_por_ano": 19309,
+  "avisos_internos": 16
  }
 }
