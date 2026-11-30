@@ -135,6 +135,18 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 424676,2024,28,51,40.2,Qarabağ FK
 424676,2025,29,32,52.3,Flamengo
 424676,2026,30,42,37.3,UNAM Pumas
+439022,2014,18,1,0.3,Avaí
+439022,2015,19,13,3.5,Guaratinguetá / Athletico-PR
+439022,2016,20,28,17.5,Ferroviária / Athletico-PR
+439022,2017,21,22,15.3,Rio Ave FC / Athletico-PR
+439022,2018,22,31,19.9,GD Chaves / Rio Ave FC
+439022,2019,23,46,47.8,Galatasaray / GD Chaves
+439022,2020,24,33,33.0,Galatasaray
+439022,2021,25,47,46.3,Galatasaray
+439022,2022,26,25,24.7,Galatasaray / Sevilla FC
+439022,2023,27,5,6.5,Sevilla FC
+439022,2024,28,21,17.8,Sevilla FC
+439022,2025,29,16,15.1,Sevilla FC
 519851,2015,18,5,1.2,Guaratinguetá
 519851,2016,19,3,0.5,Brasília
 519851,2017,20,57,23.3,Santa Cruz
@@ -3255,6 +3267,8 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 387614,2014,18,8,4.0,Friburguense
 689525,2017,21,8,1.9,PSTC
 1471722,2019,22,7,0.8,Gaúcho / Cianorte
+979671,2017,20,2,0.2,São Paulo-RS
+979671,2022,25,1,0.2,Brasília
 1481516,2018,21,1,0.1,São José-RS
 374136,2017,21,31,18.3,Internacional
 374136,2018,22,17,9.4,Sport
@@ -5729,6 +5743,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 578628,2019,22,3,0.9,Jequié
 578628,2022,25,5,1.0,Gama
 1472882,2018,21,11,1.9,Prudentópolis
+1381228,2019,22,6,1.8,Jacobina
 688773,2018,20,1,0.4,América-MG
 688773,2021,23,11,0.4,Patrocinense
 688773,2022,24,16,7.2,Ypiranga / Goiás
@@ -6112,14 +6127,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 741021,2024,25,49,27.3,Ceará
 741021,2025,26,44,33.9,Ceará
 741021,2026,27,28,24.2,Internacional
-524591,2017,19,1,0.9,Bahia
-524591,2020,22,10,2.7,Londrina
-524591,2021,23,37,12.3,Londrina / Jacuipense
-524591,2022,24,18,6.5,Athletic-MG / Amazonas
-524591,2023,25,34,10.4,Amazonas / Athletic-MG
-524591,2024,26,2,1.0,Amazonas
-524591,2025,27,10,3.2,Brasil de Pelotas / Gama
-524591,2026,28,7,2.8,São Luiz
 1091616,2020,21,10,2.7,FC Ararat Yerevan / FC Ararat Yerevan II
 1091616,2023,24,26,5.1,Cascavel
 1091616,2024,25,13,1.2,Santo André
@@ -6798,6 +6805,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 711815,2022,24,2,0.3,KF Egnatia / Labëria FC
 1171686,2020,22,4,1.2,Doce Mel EC
 1151639,2021,23,8,1.0,Caucaia
+1153504,2021,24,3,0.9,Tapajós Futebol Clube
 723207,2019,20,2,0.6,Juazeirense
 723207,2020,21,1,0.3,Jacobina
 692775,2017,19,2,0.8,Passo Fundo
@@ -8120,6 +8128,14 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 642591,2024,25,30,16.2,CD Tondela
 642591,2025,26,36,19.5,CD Tondela
 642591,2026,27,32,10.0,CD Tondela / Henan FC
+524591,2017,19,1,0.9,Bahia
+524591,2020,22,10,2.7,Londrina
+524591,2021,23,37,12.3,Londrina / Jacuipense
+524591,2022,24,18,6.5,Athletic-MG / Amazonas
+524591,2023,25,34,10.4,Amazonas / Athletic-MG
+524591,2024,26,2,1.0,Amazonas
+524591,2025,27,10,3.2,Brasil de Pelotas / Gama
+524591,2026,28,7,2.8,São Luiz
 592350,2018,20,1,0.6,CSA
 592350,2019,21,26,12.6,CSA / Atlético-GO
 592350,2020,22,12,6.8,CSA
@@ -8189,6 +8205,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 977139,2026,27,2,0.1,Atlético-CE
 990283,2017,18,1,0.3,Sport
 990283,2022,23,4,0.8,Corisabba
+1423884,2017,20,1,0.3,Sport
 522091,2017,20,5,2.0,FC ViOn Zlate Moravce-Vrable
 522091,2018,21,9,1.3,Mosta FC
 522091,2019,22,30,4.7,PFC Lviv / San Gwann FC
@@ -11833,6 +11850,15 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 932292,2022,21,3,0.3,Moto Club
 932292,2026,25,6,0.2,ASD Angelana 1930
 672343,2023,23,1,0.3,Masfout Club
+871645,2017,18,1,0.7,Luverdense
+871645,2019,20,9,2.9,Luverdense
+871645,2020,21,8,1.5,Luverdense
+871645,2021,22,10,1.9,Luverdense
+871645,2022,23,28,7.1,Confiança / Avaí
+871645,2023,24,13,3.7,Avaí / Confiança
+871645,2024,25,30,9.3,Confiança / Botafogo-SP
+871645,2025,26,36,12.2,Guarani
+871645,2026,27,21,7.2,Guarani
 670002,2019,20,3,1.9,Cuiabá
 670002,2020,21,1,0.2,Cuiabá
 670002,2021,22,21,4.1,União Rondonópolis EC / Ação
@@ -11841,6 +11867,28 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 670002,2024,25,10,1.2,União Rondonópolis EC
 670002,2025,26,13,2.4,Costa Rica / Ceilândia
 670002,2026,27,9,1.8,Ceilândia
+670004,2020,20,14,1.3,União Rondonópolis EC / CE Dom Bosco
+670004,2021,21,11,2.1,União Rondonópolis EC
+670004,2022,22,7,1.4,Sport Sinop
+670004,2023,23,7,1.4,Sport Sinop
+670004,2025,25,8,1.6,Sport Sinop
+699127,2022,22,9,1.8,CE Dom Bosco
+699127,2023,23,9,1.8,CE Dom Bosco
+1543136,2020,21,13,2.6,CE Dom Bosco
+1543136,2021,22,2,0.4,CE Dom Bosco
+723482,2020,21,5,1.0,CE Dom Bosco
+723482,2021,22,7,1.4,CE Dom Bosco
+723482,2022,23,2,0.4,Operário-MT
+981346,2020,20,11,1.5,AA Araguaia / Operário-MT
+981346,2022,22,6,1.2,CE Dom Bosco
+1101831,2023,23,5,1.0,Mixto
+1101831,2024,24,3,0.6,Mixto
+1101831,2025,25,5,0.1,Zebbug Rangers FC
+1101831,2026,26,12,0.8,Balzan FC / Tarxien Rainbows
+708008,2022,22,2,0.5,Central Valley Fuego FC
+708008,2024,24,11,0.9,Rio Branco-AC / São Francisco-AC
+708008,2025,25,3,0.6,Humaitá
+1468664,2020,20,2,0.4,Poconé EC
 678490,2019,20,35,11.1,Figueirense / Tubarão
 678490,2020,21,19,4.8,Volta Redonda / Tubarão
 678490,2021,22,26,3.8,Maringá / Gama
@@ -13797,6 +13845,10 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 815670,2024,23,15,6.0,ABC
 815670,2025,24,23,6.7,Ypiranga
 815670,2026,25,12,1.8,Brasiliense / Anápolis
+1109025,2023,22,10,1.1,Concórdia / Hercílio Luz
+1109025,2024,23,26,4.3,Concórdia / São José-RS
+1109025,2025,24,25,6.0,São José-RS / Azuriz
+1109025,2026,25,21,4.3,Novo Hamburgo / Abecat
 878742,2022,21,5,2.5,Botafogo-RJ
 878742,2023,22,2,0.6,Londrina
 878742,2024,23,19,3.9,Inter de Limeira / Madureira
@@ -14225,6 +14277,24 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1095494,2025,22,1,0.4,Betim
 874695,2022,22,1,0.2,SC Praiense
 1272748,2024,22,7,0.2,Patrocinense
+699129,2019,19,1,0.7,Cuiabá
+699129,2020,20,2,0.4,Cuiabá
+699129,2021,21,14,4.0,Cuiabá
+699129,2022,22,7,2.0,Remo
+699129,2023,23,10,3.0,Cianorte
+699129,2024,24,12,3.6,Cianorte
+699129,2025,25,7,2.1,Andraus
+699129,2026,26,5,0.9,Altos
+1012427,2020,20,14,1.8,Vilhenense EC
+1012427,2021,21,11,2.5,Porto Velho EC
+1012427,2022,22,1,0.1,Porto Velho EC
+1012427,2023,23,1,0.2,Porto Velho EC
+1012427,2024,24,1,0.1,Porto Velho EC
+942126,2021,21,7,0.8,União Rondonópolis EC
+942126,2022,22,26,2.9,CE Dom Bosco / Ação
+1147840,2021,21,2,0.9,Poconé EC / Sinop FC-MT
+699133,2025,24,1,0.7,Luverdense
+699126,2019,19,1,0.7,Cuiabá
 749559,2022,18,37,51.3,Flamengo
 749559,2023,19,46,60.3,Flamengo
 749559,2024,20,35,35.2,Flamengo / Göztepe
@@ -14694,6 +14764,9 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 868054,2024,22,11,3.3,Andraus
 868054,2025,23,6,0.6,Monte Azul / Andraus
 868054,2026,24,1,0.1,Monte Roraima
+959745,2024,22,7,2.1,Joinville
+959745,2025,23,1,0.0,Porto Velho EC
+959745,2026,24,6,1.2,Barcelona-RO
 1082785,2020,18,1,0.5,Madureira
 1082785,2021,19,4,0.3,Madureira
 1082785,2023,21,3,1.5,Madureira
@@ -16671,6 +16744,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1084628,2025,20,2,0.3,CD Ñublense
 1084628,2026,21,4,1.1,Concórdia
 1084945,2025,21,1,0.4,Villa Nova
+1084943,2026,20,3,0.1,Kowloon City
 1029227,2024,19,44,53.1,Corinthians
 1029227,2025,20,56,59.3,Corinthians
 1029227,2026,21,54,50.6,Corinthians
@@ -17526,6 +17600,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1116385,2026,20,14,2.1,União Rondonópolis EC
 1122608,2025,20,7,0.9,Goianésia
 1092836,2024,19,1,0.2,Atlético-GO
+1122609,2024,19,1,0.1,Audax-RJ
 1083070,2023,18,5,6.1,Atlético-MG
 1083070,2024,19,36,35.7,Atlético-MG
 1083070,2025,20,27,15.0,Shakhtar Donetsk / Atlético-MG
@@ -17969,6 +18044,8 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1074478,2023,20,1,0.7,Goiás
 1074478,2025,22,1,0.2,Capital-DF
 1074478,2026,23,5,1.0,Ivinhema
+1123317,2025,19,3,0.6,Sobradinho
+1123317,2026,20,4,0.8,Brasiliense
 1074484,2022,18,1,0.7,Goiás
 689579,2022,19,1,0.4,Cruzeiro
 1074476,2024,21,1,0.2,Santa Cruz-RN
@@ -18305,6 +18382,8 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1096866,2024,19,9,3.3,ABC
 1096866,2025,20,4,1.4,Atlético-GO
 1096866,2026,21,9,5.3,Atlético-GO
+1223074,2025,20,7,1.5,FC Alverca B / FC Alverca
+1223074,2026,21,20,4.0,SC Covilhã / FC Alverca B
 1098121,2021,17,1,0.1,Goianésia
 1098121,2023,19,5,1.0,Goianésia
 1098121,2024,20,4,0.8,Goianésia
@@ -18421,6 +18500,8 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 950548,2026,22,8,2.7,Portimonense SAD
 1253991,2026,20,5,3.5,Red Bull New York II / Red Bull New York
 1221838,2026,21,12,3.2,Ferroviária
+1311457,2025,20,6,1.2,Batalhão-TO
+1311457,2026,21,2,0.6,Cianorte
 1223729,2026,20,8,1.4,Gulf United FC / Avaí
 1223721,2026,22,4,1.2,Concórdia
 1218994,2024,19,1,0.7,Ceará
@@ -18435,6 +18516,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 869923,2024,20,6,3.6,Ceará
 869923,2025,21,7,2.4,Londrina / Académico Viseu FC
 869923,2026,22,6,1.8,Leixões SC
+1082783,2026,21,21,6.8,Ferroviário
 1096081,2026,20,12,5.0,Ceará
 1219011,2026,19,4,1.6,Ceará
 1219005,2026,20,2,1.4,Juventude

@@ -3,9 +3,9 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1996,Internacional-RS,20,20,0,1723.5,1723.5,2
 1996,Grêmio-RS,11,10,0,1597.9,1597.9,3
 1996,Santos-SP,10,10,0,1566.8,1566.8,4
-1996,Flamengo-RJ,12,12,0,1207.2,1207.2,5
-1996,Náutico-PE,10,10,0,1182.1,1182.1,6
-1996,Athletico-PR,14,12,1,1081.5,1081.5,7
+1996,Athletico-PR,14,13,0,1329.0,1329.0,5
+1996,Flamengo-RJ,12,12,0,1207.2,1207.2,6
+1996,Náutico-PE,10,10,0,1182.1,1182.1,7
 1996,Botafogo-RJ,10,10,0,1071.5,1071.5,8
 1996,Avaí-SC,8,8,0,991.0,991.0,9
 1996,Fluminense-RJ,9,9,0,967.4,967.4,10
@@ -38,7 +38,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1996,São Bernardo-SP,9,8,0,43.4,43.4,37
 1996,Paraná-PR,6,4,0,17.3,17.3,38
 1997,Fluminense-RJ,19,19,0,3753.8,3753.8,1
-1997,Grêmio-RS,28,27,0,2610.3,2574.5,2
+1997,Grêmio-RS,29,28,0,2610.8,2574.5,2
 1997,Athletico-PR,17,16,0,2355.2,2355.2,3
 1997,São Paulo-SP,17,16,0,1953.7,1953.7,4
 1997,Corinthians-SP,14,14,0,1884.1,1884.1,5
@@ -52,14 +52,14 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1997,Criciúma-SC,11,10,0,988.3,988.3,13
 1997,Internacional-RS,14,14,0,959.6,959.6,14
 1997,Ponte Preta-SP,15,15,0,860.3,860.3,15
-1997,Figueirense-SC,11,9,1,632.6,632.6,16
+1997,Figueirense-SC,11,10,0,633.5,633.5,16
 1997,Bahia-BA,8,7,0,594.8,594.8,17
 1997,Vila Nova-GO,11,11,0,570.0,570.0,18
-1997,Vitória-BA,11,10,0,459.9,459.9,19
+1997,Vitória-BA,12,11,0,461.7,461.7,19
 1997,Botafogo-RJ,11,9,2,459.2,459.2,20
 1997,Paraná-PR,8,8,0,435.5,435.5,21
 1997,Náutico-PE,10,10,0,396.9,396.9,22
-1997,Sport-PE,14,13,1,391.9,391.9,23
+1997,Sport-PE,15,14,1,392.2,392.2,23
 1997,Goiás-GO,10,8,2,290.0,290.0,24
 1997,Vasco-RJ,12,12,0,286.0,286.0,25
 1997,Chapecoense-SC,8,8,0,228.8,228.8,26
@@ -90,7 +90,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1998,Avaí-SC,9,9,0,790.3,790.3,12
 1998,Coritiba-PR,16,16,0,779.8,779.8,13
 1998,Cruzeiro-MG,15,15,0,694.5,694.5,14
-1998,Sport-PE,12,12,0,611.6,611.6,15
+1998,Sport-PE,13,13,0,651.5,651.5,15
 1998,Santos-SP,18,16,1,541.6,541.6,16
 1998,Chapecoense-SC,14,14,0,495.7,495.7,17
 1998,Mirassol-SP,8,7,0,492.2,492.2,18
@@ -102,7 +102,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1998,Ponte Preta-SP,13,12,0,251.1,251.1,24
 1998,Figueirense-SC,15,15,0,234.1,234.1,25
 1998,Náutico-PE,9,8,0,227.0,227.0,26
-1998,Bahia-BA,13,12,0,215.3,215.3,27
+1998,Bahia-BA,12,11,0,175.4,175.4,27
 1998,Bragantino-SP,6,5,0,117.7,117.7,28
 1998,Atlético-GO,9,9,0,90.0,90.0,29
 1998,Santa Cruz-PE,2,2,0,82.5,82.5,30
@@ -151,9 +151,9 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1999,Novorizontino-SP,9,9,0,101.8,101.8,34
 1999,Vila Nova-GO,6,5,0,99.4,99.4,35
 1999,Criciúma-SC,10,10,0,91.3,91.3,36
-1999,Joinville-SC,6,6,0,62.9,62.9,37
-1999,Náutico-PE,5,5,0,38.5,38.5,38
-1999,Cuiabá-MT,1,1,0,19.6,19.6,39
+1999,Cuiabá-MT,4,4,0,71.9,71.9,37
+1999,Joinville-SC,6,6,0,62.9,62.9,38
+1999,Náutico-PE,5,5,0,38.5,38.5,39
 1999,São Bernardo-SP,2,2,0,9.0,9.0,40
 2000,Flamengo-RJ,19,17,0,2631.9,2631.9,1
 2000,São Paulo-SP,11,10,0,1717.0,1717.0,2
@@ -189,16 +189,17 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 2000,Atlético-GO,10,10,0,76.4,76.4,32
 2000,Santa Cruz-PE,8,5,0,68.7,68.7,33
 2000,Juventude-RS,11,9,0,49.5,49.5,34
-2000,Portuguesa-SP,16,9,0,26.2,26.2,35
-2000,Criciúma-SC,9,5,0,17.7,17.7,36
-2000,Joinville-SC,7,4,0,16.0,16.0,37
-2000,Mirassol-SP,7,3,0,15.7,15.7,38
-2000,São Bernardo-SP,6,4,0,9.8,9.8,39
+2000,Cuiabá-MT,15,11,0,45.7,45.7,35
+2000,Portuguesa-SP,16,9,0,26.2,26.2,36
+2000,Criciúma-SC,9,5,0,17.7,17.7,37
+2000,Joinville-SC,7,4,0,16.0,16.0,38
+2000,Mirassol-SP,7,3,0,15.7,15.7,39
+2000,São Bernardo-SP,6,4,0,9.8,9.8,40
 2001,Fluminense-RJ,20,20,0,2174.6,2174.6,1
 2001,Santos-SP,23,20,0,1928.9,1928.9,2
 2001,Flamengo-RJ,22,20,0,1672.5,1672.5,3
 2001,Cruzeiro-MG,23,20,0,1345.6,1345.6,4
-2001,Botafogo-RJ,25,21,0,1154.7,1149.6,5
+2001,Botafogo-RJ,26,22,0,1170.5,1158.3,5
 2001,Vasco-RJ,21,20,0,1144.9,1144.9,6
 2001,Internacional-RS,28,27,0,983.0,973.0,7
 2001,Grêmio-RS,26,24,0,956.7,948.2,8
@@ -232,12 +233,13 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 2001,Paraná-PR,5,4,0,31.5,31.5,36
 2001,Londrina-PR,10,5,0,27.4,27.4,37
 2001,Vila Nova-GO,6,5,0,20.6,20.6,38
-2001,Figueirense-SC,1,0,0,0.0,0.0,39
+2001,Cuiabá-MT,1,1,0,0.7,0.7,39
+2001,Figueirense-SC,1,0,0,0.0,0.0,40
 2002,Palmeiras-SP,21,20,0,1486.3,1486.3,1
 2002,Santos-SP,24,18,0,900.5,900.5,2
 2002,Flamengo-RJ,21,13,0,817.8,817.8,3
 2002,São Paulo-SP,17,16,0,749.3,749.3,4
-2002,Internacional-RS,22,22,0,745.8,744.5,5
+2002,Internacional-RS,23,23,0,749.1,746.1,5
 2002,Coritiba-PR,7,7,0,691.2,691.2,6
 2002,Athletico-PR,22,21,0,672.4,671.9,7
 2002,Fluminense-RJ,27,24,0,639.5,637.6,8
@@ -366,7 +368,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 2005,Fluminense-RJ,22,17,0,143.9,143.9,11
 2005,Athletico-PR,14,11,0,133.0,133.0,12
 2005,Internacional-RS,19,9,0,112.8,112.8,13
-2005,Bragantino-SP,16,10,1,103.2,103.2,14
+2005,Bragantino-SP,16,11,0,105.0,105.0,14
 2005,Juventude-RS,14,7,0,90.7,90.7,15
 2005,Bahia-BA,8,7,0,90.6,90.6,16
 2005,Cuiabá-MT,19,10,0,69.9,69.9,17
@@ -375,9 +377,9 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 2005,Botafogo-RJ,20,14,0,63.5,63.5,20
 2005,Vitória-BA,14,12,0,62.7,62.7,21
 2005,América-MG,13,6,0,61.4,61.4,22
-2005,Atlético-GO,28,7,2,45.6,45.6,23
-2005,Ponte Preta-SP,13,7,0,40.3,40.3,24
-2005,Ceará-CE,10,4,0,34.1,34.1,25
+2005,Atlético-GO,28,9,0,51.2,51.2,23
+2005,Ceará-CE,11,5,0,40.9,40.9,24
+2005,Ponte Preta-SP,13,7,0,40.3,40.3,25
 2005,Náutico-PE,8,4,0,30.8,30.8,26
 2005,Chapecoense-SC,13,6,0,29.0,29.0,27
 2005,Criciúma-SC,11,8,0,24.9,24.9,28
@@ -400,7 +402,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 2006,Botafogo-RJ,19,13,0,170.1,170.1,7
 2006,Fluminense-RJ,16,7,0,124.4,124.4,8
 2006,Grêmio-RS,16,9,0,114.4,114.4,9
-2006,Santos-SP,21,7,1,112.9,112.9,10
+2006,Santos-SP,21,7,0,112.9,112.9,10
 2006,Flamengo-RJ,20,17,0,112.0,112.0,11
 2006,Internacional-RS,17,11,0,74.4,74.4,12
 2006,Sport-PE,16,9,1,66.7,66.7,13
@@ -409,20 +411,20 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 2006,Avaí-SC,11,6,0,48.8,48.8,16
 2006,Atlético-GO,20,8,0,39.4,39.4,17
 2006,Ceará-CE,16,8,0,39.0,39.0,18
-2006,Bragantino-SP,17,11,0,38.8,38.8,19
+2006,Bragantino-SP,18,11,0,38.8,38.8,19
 2006,América-MG,9,6,0,36.2,36.2,20
 2006,Cuiabá-MT,14,6,0,31.4,31.4,21
 2006,Novorizontino-SP,8,7,0,30.8,30.8,22
 2006,Bahia-BA,17,10,0,29.3,29.3,23
 2006,Criciúma-SC,12,5,0,23.4,23.4,24
 2006,Coritiba-PR,12,3,0,17.9,17.9,25
-2006,Goiás-GO,15,6,2,14.2,14.2,26
+2006,Goiás-GO,15,7,1,15.6,15.6,26
 2006,Vila Nova-GO,12,7,0,12.9,12.9,27
 2006,Juventude-RS,16,8,0,12.8,12.8,28
 2006,Ponte Preta-SP,8,6,0,11.3,11.3,29
-2006,Chapecoense-SC,9,7,2,8.1,8.1,30
+2006,Chapecoense-SC,9,8,1,8.2,8.2,30
 2006,Santa Cruz-PE,13,2,0,4.4,4.4,31
-2006,Figueirense-SC,3,1,0,4.2,4.2,32
+2006,Figueirense-SC,4,1,0,4.2,4.2,32
 2006,Mirassol-SP,9,2,0,3.8,3.8,33
 2006,Náutico-PE,7,3,0,2.4,2.4,34
 2006,Portuguesa-SP,4,1,0,2.1,2.1,35
