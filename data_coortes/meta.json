@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-29T18:34",
+ "gerado_em": "2026-11-29T22:13",
  "bases": [
   2016,
   2017,
@@ -31,9 +31,9 @@
     2014,
     2015
    ],
-   "jogadores": 312,
-   "com_jogo_pro": 298,
-   "pontos": 23227.0
+   "jogadores": 314,
+   "com_jogo_pro": 300,
+   "pontos": 23257.8
   },
   "1997": {
    "situacao": "completa",
@@ -47,9 +47,9 @@
     2014,
     2015
    ],
-   "jogadores": 406,
-   "com_jogo_pro": 381,
-   "pontos": 31328.8
+   "jogadores": 407,
+   "com_jogo_pro": 382,
+   "pontos": 31336.9
   },
   "1998": {
    "situacao": "completa",
@@ -79,9 +79,9 @@
    "bases_antes_da_coleta": [
     2015
    ],
-   "jogadores": 516,
-   "com_jogo_pro": 482,
-   "pontos": 22686.5
+   "jogadores": 517,
+   "com_jogo_pro": 483,
+   "pontos": 22696.4
   },
   "2000": {
    "situacao": "completa",
@@ -94,9 +94,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 519,
-   "com_jogo_pro": 443,
-   "pontos": 18849.6
+   "jogadores": 522,
+   "com_jogo_pro": 445,
+   "pontos": 18858.9
   },
   "2001": {
    "situacao": "completa",
@@ -109,9 +109,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 588,
-   "com_jogo_pro": 471,
-   "pontos": 19538.3
+   "jogadores": 590,
+   "com_jogo_pro": 473,
+   "pontos": 19543.0
   },
   "2002": {
    "situacao": "completa",
@@ -154,9 +154,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 539,
-   "com_jogo_pro": 392,
-   "pontos": 6624.2
+   "jogadores": 540,
+   "com_jogo_pro": 393,
+   "pontos": 6636.8
   },
   "2005": {
    "situacao": "completa",
@@ -169,7 +169,7 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 518,
+   "jogadores": 517,
    "com_jogo_pro": 318,
    "pontos": 4237.2
   },
@@ -217,7 +217,7 @@
     2028
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 126,
+   "jogadores": 127,
    "com_jogo_pro": 42,
    "pontos": 337.2
   },
@@ -239,8 +239,8 @@
   }
  },
  "totais": {
-  "jogadores_publicados": 4514,
-  "linhas_pontos_por_ano": 19309,
+  "jogadores_publicados": 4523,
+  "linhas_pontos_por_ano": 19350,
   "avisos_internos": 16
  }
 }

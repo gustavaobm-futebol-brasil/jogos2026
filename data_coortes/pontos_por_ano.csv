@@ -4219,6 +4219,9 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 480224,2021,24,1,0.5,Americano
 443154,2016,20,3,0.9,Paraná
 443154,2019,23,5,1.5,Metropolitano
+547944,2023,24,2,0.3,SC Lusitânia dos Açores
+547944,2025,26,12,1.2,CF Os Marialvas
+547944,2026,27,4,0.6,Associação Naval 1893
 530387,2016,20,1,0.6,CA Douglas Haig
 530387,2017,21,2,0.6,Paraná
 530387,2019,23,2,0.6,Cascavel CR
@@ -4435,6 +4438,17 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 626110,2024,27,40,24.8,Mirassol / Vitória-BA
 626110,2025,28,45,53.0,Mirassol
 626110,2026,29,47,45.7,Mirassol
+539427,2014,18,1,0.3,Porto-PE
+539427,2015,19,9,2.7,Porto-PE
+539427,2016,20,13,4.2,Santa Cruz / Confiança
+539427,2017,21,4,1.4,Santa Cruz / Sampaio Correa-MA
+539427,2018,22,5,1.6,Santa Cruz / Belo Jardim
+539427,2020,24,4,0.8,Operário-MS
+539427,2021,25,12,3.6,Sete de Setembro-PE
+539427,2022,26,4,0.8,Treze
+539427,2024,28,23,7.6,Altos / Coruripe
+539427,2025,29,17,6.4,Moto Club
+539427,2026,30,4,0.6,Treze
 636415,2016,20,1,1.0,Santa Cruz
 636415,2019,23,8,2.4,Afogados
 636415,2020,24,2,0.6,Retrô
@@ -4468,6 +4482,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1209982,2018,21,9,2.7,América-PE
 1209979,2014,18,1,0.3,América-PE
 1209979,2017,21,2,0.6,América-PE
+1153086,2021,25,4,0.8,Coruripe
 723662,2020,21,1,0.2,Goiás
 244275,2013,17,13,11.2,Santos
 244275,2014,18,56,40.9,Santos
@@ -7807,6 +7822,16 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 547947,2020,20,3,0.5,Kalba FC
 547947,2022,22,2,0.6,Paraná
 1012147,2022,23,2,1.0,Ponte Preta
+540990,2017,17,1,0.6,Paraná
+540990,2018,18,26,11.2,Paraná
+540990,2019,19,4,1.7,Paraná
+540990,2020,20,3,2.3,Sint-Truidense VV
+540990,2021,21,19,8.5,Londrina
+540990,2022,22,27,11.6,Londrina
+540990,2023,23,18,10.5,Goiás / Vitória-BA
+540990,2024,24,12,3.3,Goiás
+540990,2025,25,1,0.3,Brusque
+540990,2026,26,13,4.0,Amazonas
 532902,2016,19,7,1.6,Gama
 532902,2017,20,21,11.0,Paraná / Londrina
 532902,2018,21,8,4.5,Bragantino-SP / Bahia
@@ -7961,6 +7986,13 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 555629,2024,26,20,5.2,Caxias
 555629,2025,27,21,5.0,Itabaiana / ABC
 555629,2026,28,3,0.8,Inter de Limeira
+636450,2018,21,1,0.2,SC Olhanense
+636450,2020,23,5,1.0,ASA
+636450,2021,24,2,0.3,Benfica Castelo Branco
+636450,2023,26,13,2.4,Londrina / TRAU FC
+636450,2024,27,10,1.7,Iporá EC / Kowloon City
+636450,2025,28,3,0.7,Atlético Piauiense / Hercílio Luz
+636450,2026,29,6,1.8,Atlético de Alagoinhas
 1216373,2015,18,2,0.2,Internacional de Lages
 1216373,2017,20,2,0.2,Internacional de Lages
 1216373,2018,21,10,1.6,Internacional de Lages
@@ -10221,16 +10253,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1021109,2026,27,23,3.8,Porto Vitória / Blumenau
 734519,2022,23,6,1.2,CE Dom Bosco
 935722,2026,26,5,1.2,Figueirense
-540990,2017,17,1,0.6,Paraná
-540990,2018,18,26,11.2,Paraná
-540990,2019,19,4,1.7,Paraná
-540990,2020,20,3,2.3,Sint-Truidense VV
-540990,2021,21,19,8.5,Londrina
-540990,2022,22,27,11.6,Londrina
-540990,2023,23,18,10.5,Goiás / Vitória-BA
-540990,2024,24,12,3.3,Goiás
-540990,2025,25,1,0.3,Brusque
-540990,2026,26,13,4.0,Amazonas
 628222,2018,19,2,0.9,Paraná
 628222,2019,20,17,8.2,Paraná
 628222,2020,21,10,4.8,Vitória-BA
@@ -10972,9 +10994,6 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 658667,2026,25,9,2.7,Carlos Renaux
 1094385,2024,22,3,0.9,Azuriz
 1094385,2026,24,9,2.4,Castanhal
-547944,2023,24,2,0.3,SC Lusitânia dos Açores
-547944,2025,26,12,1.2,CF Os Marialvas
-547944,2026,27,4,0.6,Associação Naval 1893
 1088852,2022,18,2,0.9,CRB
 1088852,2024,20,1,0.3,Figueirense
 1088852,2025,21,1,0.3,Figueirense
@@ -12723,6 +12742,12 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1112668,2023,24,8,1.5,Nova Mutum
 1112668,2025,26,1,0.1,Barcelona-RO
 1505830,2026,26,6,1.2,Desportiva Aracaju
+637993,2020,20,1,0.3,Tombense
+637993,2021,21,2,0.5,Tombense
+637993,2022,22,3,0.7,Paraná
+637993,2024,24,1,0.2,Confiança
+637993,2025,25,1,0.2,Confiança
+637993,2026,26,20,4.1,Araguaína / Centro Oeste
 620365,2020,21,2,0.6,Paraná
 620365,2021,22,6,1.8,Cascavel CR
 620365,2023,24,4,0.3,Real Ariquemes EC
@@ -12832,6 +12857,9 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 936090,2024,25,37,21.2,Novorizontino / Portuguesa-SP
 936090,2025,26,44,23.8,Novorizontino
 936090,2026,27,46,28.2,Novorizontino
+1166628,2024,25,8,1.0,Altos
+1166628,2025,26,23,6.1,Moto Club / Sampaio Correa-MA
+1166628,2026,27,18,2.8,Sousa
 1122072,2023,23,5,1.0,Rio Negro-AM
 1122072,2024,24,7,1.4,Planaltina
 1122072,2025,25,7,1.4,Tocantins EC
@@ -12841,6 +12869,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 975994,2022,23,5,1.5,Atlético-CE
 975994,2024,25,4,0.2,KS Lushnja
 1227002,2024,23,5,1.5,Nação Araquari
+1347736,2025,24,8,1.0,Operário-MS
 681627,2019,20,23,11.4,CSA / Santa Cruz
 681627,2020,21,14,7.1,Botafogo-RJ
 681627,2021,22,52,33.5,Botafogo-RJ
@@ -14505,7 +14534,7 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1465847,2026,24,4,0.8,Forte
 887814,2021,19,3,0.6,Goiás
 1151663,2021,21,3,0.4,América SAF-RN / Goiás
-1220556,2023,21,1,0.1,Al-Rams SC
+1220556,2023,21,1,0.1,Al-Rams Club
 874223,2021,19,2,0.5,Caxias
 874223,2023,21,25,27.0,Grêmio
 874223,2024,22,31,29.2,Grêmio
@@ -15031,8 +15060,17 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1238737,2024,24,5,1.0,Atlético-PB
 1238737,2025,25,17,3.1,Jequié / Porto-BA
 1238737,2026,26,8,1.9,Porto-BA
+1197765,2021,20,3,0.8,Forte Virtus
+1197765,2023,22,2,0.4,Al-Taawon Club / Al-Rams Club
+1197765,2024,23,1,0.3,Al-Dhaid SC
+1197765,2025,24,1,0.3,Al-Arabi SCC
+1197765,2026,25,10,1.9,Al-Arabi SCC
 934992,2021,20,9,3.0,Akritas Chloraka
 934992,2022,21,1,0.3,Akritas Chloraka
+1091668,2021,21,3,0.8,Al-Arabi SCC
+1091668,2022,22,1,0.2,Dibba Al-Hisn SC
+1091668,2023,23,8,1.2,Emirates Club / Dibba Al-Hisn SC
+1091668,2024,24,8,1.1,Emirates Club
 1099078,2023,21,3,1.5,Portuguesa-SP
 1099078,2026,24,5,1.3,CRAC / Boavista
 1151305,2020,19,10,1.2,Nacional-PR
@@ -17420,6 +17458,9 @@ tm_id,ano,idade,jogos_pro,pontos,clube_ano
 1097028,2024,20,10,3.3,Vila Nova
 1097028,2025,21,24,6.8,Ypiranga
 1097028,2026,22,4,1.0,Guarani
+977725,2024,20,3,0.2,Barra
+977725,2025,21,32,6.0,Barra
+977725,2026,22,28,6.4,Barra / CRB
 963774,2022,20,5,1.0,AD Sanjoanense / Grêmio Anápolis
 963774,2023,21,1,0.2,AD Sanjoanense
 963774,2024,22,17,2.6,Goiânia / River-PI
