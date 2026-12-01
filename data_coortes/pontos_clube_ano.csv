@@ -22197,10 +22197,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1007378,2026,Cruzeiro,13,19.7
 1007378,2026,Real Sociedad,5,5.2
 1007378,2026,Al-Nassr FC,4,2.5
-1004741,2023,Corinthians,21,22.3
-1004741,2024,Zenit St. Petersburg,41,27.0
-1004741,2025,Zenit St. Petersburg,35,25.7
-1004741,2026,Zenit St. Petersburg,28,20.8
 1082700,2024,Corinthians,3,2.7
 1082700,2025,Corinthians,9,8.8
 1082700,2026,Corinthians,14,11.8
@@ -22544,10 +22540,6 @@ tm_id,ano,clube,jogos_pro,pontos
 989591,2023,Goiás,1,0.7
 989591,2025,Aparecidense,13,2.3
 989591,2026,Tombense,22,8.2
-1079284,2022,Juventude,1,0.4
-1079284,2023,Juventude,12,6.8
-1079284,2026,Marcílio Dias,3,0.5
-1079284,2026,FTC Filakovo,1,0.3
 924550,2022,Iporá EC,6,0.5
 924550,2025,Cianorte,10,1.0
 924550,2026,Cianorte,22,6.3
@@ -22718,6 +22710,10 @@ tm_id,ano,clube,jogos_pro,pontos
 1003436,2024,Vorskla Poltava,2,0.5
 1003436,2025,Ferroviário,12,5.4
 1003436,2025,Volta Redonda,3,1.0
+1079284,2022,Juventude,1,0.4
+1079284,2023,Juventude,12,6.8
+1079284,2026,Marcílio Dias,3,0.5
+1079284,2026,FTC Filakovo,1,0.3
 1144937,2023,Juventude,3,1.7
 1144937,2026,Várzea Grande,9,1.8
 994029,2025,Juventude,1,0.7
@@ -23047,6 +23043,10 @@ tm_id,ano,clube,jogos_pro,pontos
 661852,2026,Bolívar La Paz,6,1.1
 805412,2026,Amazonas,2,1.4
 973802,2025,Barcelona-RO,1,0.1
+1004741,2023,Corinthians,21,22.3
+1004741,2024,Zenit St. Petersburg,41,27.0
+1004741,2025,Zenit St. Petersburg,35,25.7
+1004741,2026,Zenit St. Petersburg,28,20.8
 1087725,2023,Sport,36,19.3
 1087725,2024,Sport,34,18.6
 1087725,2025,Novorizontino,39,21.2
@@ -23377,8 +23377,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1219248,2025,Fortaleza,2,1.8
 1219248,2026,Fortaleza,13,6.4
 1219248,2026,Kawasaki Frontale,3,1.3
-1093843,2024,Botafogo-RJ,3,5.7
-1093843,2025,Karpaty Lviv,12,3.9
 1097263,2025,Botafogo-RJ,10,5.5
 1097263,2026,Avs Futebol,4,1.4
 1097263,2026,Rio Ave FC,2,1.1
@@ -23524,7 +23522,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1091608,2024,Ferroviária,12,4.2
 1091608,2024,Cruzeiro,3,1.2
 1091608,2025,Maringá,4,1.1
-1091608,2026,CD Santa Clara,23,21.5
+1091608,2026,CD Santa Clara,24,22.8
 1091608,2026,Cruzeiro,2,0.8
 974506,2023,Leixões SC,14,4.5
 974506,2024,Pafos FC,8,5.3
@@ -23757,6 +23755,8 @@ tm_id,ano,clube,jogos_pro,pontos
 1096667,2026,Coruripe,3,0.6
 1093906,2025,Botafogo-PB,7,1.6
 1093906,2025,Fortaleza,2,0.6
+1123317,2025,Sobradinho,3,0.6
+1123317,2026,Brasiliense,4,0.8
 1009566,2022,Cuiabá,1,0.7
 1092620,2023,Goiás,2,0.4
 1092620,2024,Goiás,15,8.2
@@ -23818,8 +23818,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1074478,2023,Goiás,1,0.7
 1074478,2025,Capital-DF,1,0.2
 1074478,2026,Ivinhema,5,1.0
-1123317,2025,Sobradinho,3,0.6
-1123317,2026,Brasiliense,4,0.8
 1074484,2022,Goiás,1,0.7
 689579,2022,Cruzeiro,1,0.4
 1074476,2024,Santa Cruz-RN,1,0.2
@@ -24023,6 +24021,8 @@ tm_id,ano,clube,jogos_pro,pontos
 1091615,2025,Avaí,5,2.6
 1091615,2026,Paysandu,25,8.6
 1093864,2026,Athletico-PR,18,13.5
+1093843,2024,Botafogo-RJ,3,5.7
+1093843,2025,Karpaty Lviv,12,3.9
 1116542,2023,Retrô,1,0.1
 1116542,2026,Zalaegerszegi TE FC,14,5.0
 1116542,2026,Vitória-BA,4,1.2
@@ -24090,7 +24090,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1089955,2025,Santos,14,9.4
 1089955,2026,Coritiba,17,16.2
 1089955,2026,Sharjah FC,1,0.3
-1101124,2026,Santos,33,38.2
+1101124,2026,Santos,35,40.4
 1095789,2025,Zalaegerszegi TE FC,6,2.9
 1095789,2025,Amazonas,5,1.7
 1095789,2026,Sporting Kansas City,4,1.6
@@ -24184,6 +24184,8 @@ tm_id,ano,clube,jogos_pro,pontos
 1259352,2026,América-MG,19,5.8
 1222645,2025,Kryvbas Kryvyi Rig,5,1.9
 1222645,2026,Kryvbas Kryvyi Rig,16,3.2
+1096258,2024,Atlético-GO,2,1.2
+1096258,2026,América-MG,5,2.6
 1275790,2026,Amazonas,10,3.3
 972425,2022,Club Sporting Cristal,1,0.2
 972425,2023,Club Sporting Cristal,1,0.3
@@ -24192,6 +24194,7 @@ tm_id,ano,clube,jogos_pro,pontos
 972425,2026,Madureira,1,0.1
 1254135,2026,América-MG,4,2.5
 1270243,2025,América-MG,1,0.4
+1221793,2026,América-MG,1,0.2
 1004738,2024,Athletico-PR,26,23.9
 1004738,2025,Athletico-PR,31,15.3
 1004738,2026,Athletico-PR,39,39.5
@@ -24243,8 +24246,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1098121,2025,Goianésia,14,2.3
 1098121,2025,Gurupi,2,0.4
 1098121,2026,Brasília,4,0.8
-1096258,2024,Atlético-GO,2,1.2
-1096258,2026,América-MG,5,2.6
 987219,2025,Amora FC,9,1.6
 987219,2026,FC Serpa,7,0.7
 987219,2026,Amora FC,2,0.3
@@ -24280,6 +24281,9 @@ tm_id,ano,clube,jogos_pro,pontos
 1095787,2024,Avaí,1,0.3
 1095787,2026,Tombense,20,6.7
 1223946,2026,Operário-PR,5,3.5
+1165100,2026,Avaí,6,2.8
+1223729,2026,Avaí,1,0.7
+1223729,2026,Gulf United FC,7,0.7
 1223935,2026,Avaí,2,1.0
 1224805,2026,Avaí,1,0.7
 1220614,2024,Bahia,1,1.1
@@ -24373,12 +24377,9 @@ tm_id,ano,clube,jogos_pro,pontos
 1221838,2026,Ferroviária,12,3.2
 1311457,2025,Batalhão-TO,6,1.2
 1311457,2026,Cianorte,2,0.6
-1223729,2026,Avaí,1,0.7
-1223729,2026,Gulf United FC,7,0.7
 1223721,2026,Concórdia,4,1.2
 1218994,2024,Ceará,1,0.7
 1218994,2026,Ceará,1,0.3
-1277170,2024,Bragantino-SP,1,0.9
 1225181,2026,Vancouver FC,1,0.9
 1128090,2023,Rio Branco-ES,1,0.2
 1128090,2026,Real Noroeste,7,0.5
@@ -24392,17 +24393,20 @@ tm_id,ano,clube,jogos_pro,pontos
 869923,2026,Leixões SC,6,1.8
 1082783,2026,Ferroviário,21,6.8
 1096081,2026,Ceará,12,5.0
+1220334,2024,Figueirense,3,0.8
+1220334,2025,Figueirense,5,1.5
+1220334,2026,Ceará,5,1.8
 1219011,2026,Ceará,4,1.6
 1219005,2026,Juventude,2,1.4
 1257131,2026,Ceará,3,1.1
 1223703,2026,Quinho,5,1.0
+1277174,2026,Ceará,2,0.8
 1261645,2026,Sharjah FC,1,0.3
 1219008,2026,Ceará,1,0.3
 1141141,2026,Chapecoense,10,6.4
 1223933,2026,FK Banga Gargzdai,28,4.2
 1110659,2023,Concórdia,2,0.2
 1110659,2026,Chapecoense,2,1.4
-1220402,2026,Novorizontino,1,0.7
 1220403,2026,Goiatuba,2,0.4
 1221818,2025,Corinthians,12,11.8
 1221818,2026,Corinthians,42,37.6
@@ -24415,7 +24419,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1221826,2025,FC Porto B,26,10.6
 1221826,2026,FC Porto B,18,8.8
 1221826,2026,Fortaleza,12,7.2
-1253988,2026,Zalaegerszegi TE FC,7,2.2
+1253988,2026,Zalaegerszegi TE FC,9,2.9
 1096840,2024,Água Santa,1,0.5
 1096840,2025,Corinthians,2,1.0
 1094668,2025,Andraus,5,1.5
@@ -24488,10 +24492,8 @@ tm_id,ano,clube,jogos_pro,pontos
 1029758,2026,FC Cajamarca,24,1.6
 1297910,2025,Cruzeiro,1,1.5
 1297910,2026,Cruzeiro,2,0.8
-1297909,2026,Santos,1,1.6
 1221794,2026,Kaysar Kyzylorda,7,0.8
 1253812,2026,Cruzeiro,2,0.8
-1221793,2026,América-MG,1,0.2
 1096475,2024,Cuiabá,5,3.0
 1096475,2025,Cuiabá,29,13.3
 1096475,2026,Cuiabá,39,16.4
@@ -24516,14 +24518,13 @@ tm_id,ano,clube,jogos_pro,pontos
 1222769,2025,Cuiabá,2,0.4
 1222769,2026,Atlético de Alagoinhas,17,3.0
 1224985,2026,Cuiabá,3,2.1
+1223686,2026,Cuiabá,2,1.4
+1005577,2026,Cuiabá,2,1.4
 1100785,2023,Morrinhos,2,0.4
 1100785,2024,Cuiabá,1,0.2
 1100785,2025,Cuiabá,2,0.4
 1223705,2026,Maringá,2,0.6
 1223705,2026,Ceará,1,0.3
-1220334,2024,Figueirense,3,0.8
-1220334,2025,Figueirense,5,1.5
-1220334,2026,Ceará,5,1.8
 1220327,2025,14758,2,0.3
 1193868,2024,Flamengo,1,1.4
 1193868,2025,Flamengo,9,12.9
@@ -24553,15 +24554,9 @@ tm_id,ano,clube,jogos_pro,pontos
 1117362,2026,Nova Iguaçu,20,4.9
 1223685,2025,Flamengo,5,3.0
 1223685,2026,Al-Wasl SC,5,2.1
-1220446,2024,Flamengo,1,1.4
-1220446,2025,Flamengo,4,2.0
 1087843,2025,Vitória Guimarães SC B,1,0.2
 1087843,2026,Vitória Guimarães SC,4,2.2
 1087843,2026,Vitória Guimarães SC B,2,0.4
-1220277,2024,Flamengo,2,1.0
-1220277,2025,Bahia,1,0.7
-1223686,2026,Cuiabá,2,1.4
-1005577,2026,Cuiabá,2,1.4
 1277007,2026,Flamengo,2,1.0
 1096516,2024,Flamengo,1,0.5
 1096516,2026,Ferroviária,2,0.5
@@ -24570,7 +24565,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1127847,2026,CD Feirense,3,0.2
 1005007,2025,Flamengo,1,0.5
 1087860,2026,RC Celta Fortuna,1,0.4
-1311432,2026,Vitória-BA,1,0.3
 1219235,2026,Portuguesa-RJ,2,0.2
 1219752,2024,Fluminense,1,0.9
 1219752,2025,Fluminense,11,9.8
@@ -24602,7 +24596,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1270259,2025,Dinamo Tbilisi,7,0.8
 1270259,2025,Dinamo Tbilisi II,15,0.4
 1222907,2026,Raja Club Athletic,2,0.9
-1277174,2026,Ceará,2,0.8
 1219753,2026,Fluminense,1,0.5
 1219753,2026,Central Español FC,1,0.1
 1116638,2025,CD Nacional,1,0.5
@@ -24739,6 +24732,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1219706,2026,Novorizontino,2,1.4
 1219702,2024,Novorizontino,2,1.2
 1101082,2023,Marcílio Dias,3,0.9
+1220402,2026,Novorizontino,1,0.7
 1222898,2024,Náutico,1,0.7
 1222898,2024,Águia de Marabá,5,0.3
 1222898,2025,Náutico,9,3.0
@@ -24752,6 +24746,7 @@ tm_id,ano,clube,jogos_pro,pontos
 993004,2025,Afogados,3,0.9
 993004,2026,Nacional de Patos,6,1.2
 1096863,2025,Potiguar,9,1.8
+1225034,2026,Náutico,2,0.9
 1222905,2025,Náutico,1,0.7
 1093270,2026,Sampaio Correa-MA,3,0.5
 849582,2022,CA San Lorenzo de Almagro,23,15.4
@@ -24771,7 +24766,9 @@ tm_id,ano,clube,jogos_pro,pontos
 1193437,2026,Portimonense SAD,21,7.6
 1180021,2025,Palmeiras,2,3.2
 1180021,2026,Palmeiras,5,3.5
-1165100,2026,Avaí,6,2.8
+1220446,2024,Flamengo,1,1.4
+1220446,2025,Flamengo,4,2.0
+1277170,2024,Bragantino-SP,1,0.9
 1219636,2024,Asteras Aktor B,3,0.4
 1096542,2026,Ponte Preta,19,3.8
 1095512,2025,Ivinhema,3,0.6
@@ -24799,7 +24796,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1224990,2026,Humaitá,7,1.4
 1225033,2025,Santa Cruz,1,0.3
 1225033,2026,Luminense-MA,6,1.2
-1225034,2026,Náutico,2,0.9
 1096545,2025,Legião-DF,2,0.4
 1220143,2024,Santos,2,1.3
 1220143,2025,Santos,15,11.3
@@ -24821,6 +24817,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1210697,2026,531,2,2.0
 1210697,2026,CA Aldosivi,1,0.6
 1098654,2026,São Bernardo,4,2.6
+1297909,2026,Santos,1,1.6
 1279319,2026,Santos,1,1.1
 1087335,2023,Seleção venezuelana,1,0.3
 1193867,2024,Sport,26,15.3
@@ -24867,6 +24864,8 @@ tm_id,ano,clube,jogos_pro,pontos
 1094501,2025,São Paulo,1,0.5
 1094501,2026,Mito HollyHock,6,1.1
 1094501,2026,São Paulo,1,1.0
+1220277,2024,Flamengo,2,1.0
+1220277,2025,Bahia,1,0.7
 1219848,2026,São Paulo,1,1.5
 1223221,2024,São Paulo,1,1.2
 1100026,2026,Dubai City FC,7,0.3
@@ -24938,6 +24937,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1122213,2024,Itabuna EC,5,0.5
 1095230,2023,Vitória-BA,2,1.0
 1223834,2026,Decisão,8,0.4
+1311432,2026,Vitória-BA,1,0.3
 1223831,2024,Itabuna EC,2,0.2
 1096248,2026,América-MG,15,5.1
 1355395,2026,América-MG,2,0.5
@@ -24952,8 +24952,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1101761,2026,Kryvbas Kryvyi Rig,25,6.3
 1101761,2026,Seleção panamenha,6,5.2
 1223243,2026,Athletico-PR,16,13.2
-1275070,2026,Bahia,6,3.4
-1275070,2026,Avaí,8,2.9
 1355817,2026,Athletico-PR,3,1.8
 1191944,2023,ABC,6,1.5
 1355814,2026,Athletico-PR,3,0.9
@@ -24963,6 +24961,9 @@ tm_id,ano,clube,jogos_pro,pontos
 1362877,2026,Atlético-GO,7,4.4
 1219208,2025,Legião-DF,5,1.0
 1219208,2026,ARUC,6,1.2
+1096854,2024,ABC,1,0.2
+1096854,2026,Atlético-GO,2,1.4
+1355426,2026,Atlético-GO,2,1.4
 1384561,2026,Atlético-GO,2,1.4
 1508377,2026,Atlético-GO,2,1.4
 1362879,2026,Atlético-GO,1,0.7
@@ -25006,8 +25007,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1093187,2025,Avaí,8,3.1
 1093187,2026,FC Osaka,2,0.9
 1093187,2026,Joinville,8,0.8
-1477981,2025,Avaí,3,1.6
-1477981,2026,Avaí,5,1.5
 1373177,2025,Avaí,3,1.1
 1373177,2026,Avaí,2,1.0
 1362671,2026,Avaí,4,1.6
@@ -25018,9 +25017,12 @@ tm_id,ano,clube,jogos_pro,pontos
 1362663,2026,Avaí,1,0.7
 1223971,2025,Avaí,1,0.3
 1223971,2026,Portuguesa-SP,1,0.1
+1423021,2025,Bahia,1,1.2
+1423021,2026,Bahia,14,10.5
 1328021,2025,Bahia,2,1.0
 1328021,2026,Bahia,14,9.9
-1365180,2025,Vitória-BA,4,1.6
+1275070,2026,Bahia,6,3.4
+1275070,2026,Avaí,8,2.9
 1355783,2026,CD Tondela,3,1.4
 1092705,2025,Bahia,2,1.0
 1420525,2026,Bahia,3,0.9
@@ -25091,8 +25093,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1498458,2026,Chapecoense,1,0.5
 1227917,2026,Operário-MT,3,0.3
 1556746,2026,Brasil de Pelotas,1,0.1
-1423021,2025,Bahia,1,1.2
-1423021,2026,Bahia,14,10.5
 898971,2025,Inter Toronto FC,5,4.2
 898971,2026,Inter Toronto FC,7,6.4
 1005576,2025,KF Vora,16,2.1
@@ -25129,7 +25129,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1500575,2026,Sporting CP B,6,3.8
 1500575,2026,Criciúma,2,0.9
 1355443,2026,FK Banik Most-Sous,6,1.3
-1363831,2026,Figueirense,4,1.1
 1351007,2025,Al-Ittifaq FC,1,0.3
 1351007,2026,Al-Ittifaq FC,5,0.3
 1355445,2026,Al-Bataeh CSC,2,0.2
@@ -25151,12 +25150,15 @@ tm_id,ano,clube,jogos_pro,pontos
 1223883,2026,Cuiabá,7,3.9
 1416517,2026,Cuiabá,3,1.6
 1364337,2026,Cuiabá,2,1.4
+1355834,2026,Cuiabá,2,1.4
 1220362,2026,Cuiabá,2,1.4
 1223242,2025,Cuiabá,1,0.2
 1223242,2026,Cuiabá,2,0.9
 1387052,2026,Cuiabá,1,0.7
 1360095,2025,Cuiabá,2,0.4
 1220101,2025,Cuiabá,1,0.2
+1363831,2026,Figueirense,4,1.1
+1355436,2026,Figueirense,4,1.1
 1321884,2025,Flamengo,2,2.6
 1321884,2026,Flamengo,4,3.2
 1220787,2025,Flamengo,2,3.3
@@ -25165,7 +25167,8 @@ tm_id,ano,clube,jogos_pro,pontos
 1363404,2026,Flamengo,3,2.7
 1332141,2025,Flamengo,2,2.1
 1332141,2026,Flamengo,3,1.5
-1355832,2026,Sport,7,3.1
+1477981,2025,Avaí,3,1.6
+1477981,2026,Avaí,5,1.5
 1355836,2025,Flamengo,1,1.6
 1355836,2026,Flamengo,3,1.5
 1355838,2025,Flamengo,1,1.6
@@ -25174,11 +25177,10 @@ tm_id,ano,clube,jogos_pro,pontos
 1355839,2026,Flamengo,2,1.0
 1124287,2024,Club Sol de América,7,1.3
 1124287,2026,Club Sol de América,12,1.1
+1275528,2026,Flamengo,2,1.0
+1275528,2026,Shakhtar Donetsk,2,0.9
 1355837,2026,Flamengo,3,1.5
 1370606,2026,Flamengo,3,1.5
-1355834,2026,Cuiabá,2,1.4
-1275528,2026,Flamengo,2,1.0
-1275528,2026,Shakhtar Donetsk,1,0.3
 1390331,2026,Flamengo,2,1.0
 1355831,2026,Flamengo,2,1.0
 1275143,2025,Flamengo,1,0.5
@@ -25197,6 +25199,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1355366,2026,Zalaegerszegi TE FC,14,4.5
 1355364,2025,Fluminense,1,2.0
 1119754,2026,Paide Linnameeskond,14,1.9
+1226605,2024,Novorizontino,2,1.0
 1089706,2024,Botafogo-SP,34,14.4
 1089706,2025,Botafogo-SP,2,1.0
 1089706,2026,Real Murcia Imperial,15,2.4
@@ -25227,7 +25230,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1224584,2026,Atlético-GO,3,2.1
 1355425,2025,Goiás,2,1.3
 1355425,2026,Goiás,1,0.5
-1355426,2026,Atlético-GO,2,1.4
 1139133,2024,Maringá,2,0.6
 1139133,2026,Goiás,3,0.6
 1278331,2024,Goiás,2,1.2
@@ -25253,8 +25255,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1221837,2025,FC Van,15,2.5
 1312046,2026,Internacional,5,2.3
 1362490,2026,Internacional,3,1.9
-1096854,2024,ABC,1,0.2
-1096854,2026,Atlético-GO,2,1.4
 1390054,2026,Internacional,1,0.4
 1387054,2026,Juventude,9,6.1
 1470544,2025,Juventude,1,0.7
@@ -25268,8 +25268,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1355358,2026,Juventude,1,0.7
 1355355,2026,Juventude,1,0.7
 1355354,2026,CD Subiza,2,0.2
-1360654,2026,Vila Nova,4,2.8
-1360701,2026,Novorizontino,4,2.8
 1360657,2024,Corumbaense,5,1.0
 1364072,2026,Novorizontino,27,17.6
 1137558,2023,Concórdia,9,0.8
@@ -25281,11 +25279,11 @@ tm_id,ano,clube,jogos_pro,pontos
 1226598,2026,Cascavel,15,2.3
 1363046,2026,Novorizontino,6,4.2
 1365259,2026,Novorizontino,5,3.5
+1360701,2026,Novorizontino,4,2.8
 1363047,2026,Novorizontino,4,2.8
 1226599,2024,PSTC,2,0.6
 1226599,2026,Novorizontino,2,1.4
 1095348,2026,Sport Sinop,7,1.4
-1226605,2024,Novorizontino,2,1.0
 1363037,2025,Cariri,6,1.8
 1363037,2026,Iguatu,20,3.5
 1363037,2026,Náutico,2,0.9
@@ -25299,6 +25297,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1226590,2025,Azuriz,1,0.1
 1226590,2026,Boavista,4,2.0
 1226590,2026,Operário-MT,7,0.2
+1221853,2026,Palmeiras,1,1.7
 1219031,2025,Ponte Preta,12,4.7
 1219031,2026,Ponte Preta,26,6.2
 1361961,2025,Ponte Preta,6,2.2
@@ -25321,7 +25320,6 @@ tm_id,ano,clube,jogos_pro,pontos
 1222482,2025,Oratório,5,0.9
 1362876,2025,Moto Club,6,2.2
 1362876,2026,Decisão,8,2.4
-1362870,2026,Vila Nova,3,2.1
 1094281,2026,Aquidauana,1,0.2
 1224591,2026,Portuguesa-SP,2,0.2
 1361332,2025,Santa Cruz,3,0.3
@@ -25345,7 +25343,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1365897,2026,Cruzeiro,14,20.4
 1365897,2026,Sport,23,12.4
 1355323,2026,Sport,48,24.3
-1497558,2026,Alashkert Yerevan FC,30,7.7
+1497558,2026,Alashkert Yerevan FC,31,8.0
 1497558,2026,Sport,2,0.6
 1365896,2025,Sport,12,3.9
 1365896,2026,Sport,2,1.2
@@ -25357,6 +25355,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1130054,2026,Sport,7,3.4
 1365898,2025,Sport,4,1.2
 1365898,2026,Sport,5,1.9
+1355832,2026,Sport,7,3.1
 1355331,2025,Paysandu,1,0.3
 1355331,2026,Paysandu,4,2.4
 1365895,2025,Sport,4,1.2
@@ -25395,9 +25394,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1221660,2026,Vasco,3,4.3
 1364577,2025,Vasco,3,1.5
 1364577,2026,Vasco,1,1.0
-1390330,2026,Vila Nova,3,2.1
 1355274,2026,Vasco,1,1.4
-1418346,2026,Vila Nova,1,0.7
 1423022,2026,Vasco,1,0.5
 1355264,2026,América SAF-RN,1,0.1
 1091040,2025,Vila Nova,4,2.3
@@ -25408,12 +25405,15 @@ tm_id,ano,clube,jogos_pro,pontos
 1355438,2025,Vila Nova,2,1.4
 1355438,2026,Vila Nova,3,2.1
 1355447,2025,Vila Nova,6,2.9
+1360654,2026,Vila Nova,4,2.8
+1390330,2026,Vila Nova,3,2.1
+1362870,2026,Vila Nova,3,2.1
 1220322,2025,Vila Nova,2,1.4
 1355437,2026,Vila Nova,2,1.4
 1220324,2025,Vila Nova,2,1.4
-1355436,2026,Figueirense,4,1.1
 1500830,2026,Vila Nova,1,0.7
 1355446,2025,Vila Nova,1,0.7
+1418346,2026,Vila Nova,1,0.7
 1478280,2025,Vila Nova,1,0.4
 1355448,2025,Birzebbuga St. Peter’s FC,1,0.1
 1261179,2024,Itabuna EC,10,1.1
@@ -25426,6 +25426,7 @@ tm_id,ano,clube,jogos_pro,pontos
 1362170,2026,Vitória-BA,5,2.5
 1362167,2025,Vitória-BA,2,1.0
 1362167,2026,Vitória-BA,2,1.0
+1365180,2025,Vitória-BA,4,1.6
 1364790,2025,Vitória-BA,2,1.0
 1364790,2026,Vitória-BA,1,0.3
 1222762,2026,Vitória-BA,3,0.9
@@ -25433,3 +25434,181 @@ tm_id,ano,clube,jogos_pro,pontos
 1427404,2026,Vitória-BA,1,0.3
 1265071,2024,Itabuna EC,1,0.1
 1223825,2026,Atlético de Alagoinhas,1,0.0
+1519883,2026,América-MG,13,3.7
+1538199,2026,América-MG,8,2.5
+1499004,2026,América-MG,4,1.9
+1498856,2026,América-MG,1,0.7
+1355449,2026,América-MG,1,0.7
+1226146,2024,São Joseense,1,0.3
+1083856,2026,Cascavel,1,0.1
+1500420,2026,Athletico-PR,20,15.1
+1500420,2026,Shakhtar Donetsk,5,3.0
+1508376,2026,Atlético-GO,5,2.5
+1386151,2026,Atlético-GO,2,1.4
+1513206,2026,Atlético-GO,2,1.4
+1538040,2026,Atlético-GO,1,0.7
+1531568,2026,Atlético-GO,1,0.7
+1531570,2026,Atlético-GO,1,0.5
+1308782,2024,Club Sportivo 2 de Mayo,12,3.1
+1308782,2025,Club Sportivo 2 de Mayo,1,0.2
+1371501,2026,Atlético-MG,2,2.1
+1498860,2026,Luverdense,9,1.8
+1383406,2026,Atlético-MG,1,1.1
+1499906,2026,Atlético-MG,1,1.1
+1363120,2026,Atlético-MG,1,0.4
+1223054,2026,Avaí,5,2.1
+1362096,2026,Avaí,5,1.9
+1365064,2026,Avaí,2,1.1
+1518685,2026,Avaí,1,0.7
+1518677,2026,Avaí,1,0.7
+1518683,2026,Avaí,1,0.7
+1518684,2026,Avaí,1,0.7
+1521833,2026,Avaí,1,0.4
+1497707,2026,Paysandu,1,0.7
+1426812,2025,Boavista,3,0.1
+1112486,2023,Millonarios FC,4,0.8
+1112486,2024,Millonarios FC,16,9.8
+1112486,2025,Millonarios FC,2,0.3
+1112486,2026,Botafogo-RJ,4,3.4
+1366727,2025,Jacuipense,1,0.3
+1366727,2026,Jacuipense,11,3.1
+1497905,2026,Botafogo-RJ,6,3.0
+1568045,2026,Botafogo-RJ,3,2.9
+1363516,2026,Botafogo-RJ,5,2.5
+1499426,2026,Maricá,3,1.5
+1502255,2026,Botafogo-RJ,1,0.5
+1502255,2026,Rio Ave FC,1,0.4
+1502693,2026,Botafogo-RJ,1,0.5
+1074501,2024,Independiente Juniors,2,0.3
+1433229,2025,Porto Velho EC,1,0.0
+1362912,2026,Bragantino-SP,3,3.7
+1096080,2026,Ceará,13,5.2
+1222558,2025,Pinheiro-MA,4,0.8
+1365152,2025,Azuriz,9,0.6
+1365152,2026,Chapecoense,2,1.4
+1365152,2026,Azuriz,2,0.6
+1535506,2026,Chapecoense,3,2.1
+1360766,2026,Chapecoense,2,1.4
+1498476,2026,Chapecoense,2,1.4
+1361356,2026,Chapecoense,1,0.7
+1497709,2026,Corinthians,2,1.7
+1533496,2026,Coritiba,1,0.9
+1341010,2023,Independiente Juniors,4,0.7
+1500574,2026,Marcílio Dias,2,0.4
+1210132,2024,FK Radnicki Belgrade,1,0.3
+1535061,2026,Cuiabá,4,2.5
+1500955,2026,Cuiabá,3,2.1
+1363530,2026,Cuiabá,3,2.1
+1500954,2026,Cuiabá,3,1.9
+1500953,2026,Cuiabá,3,1.4
+1535064,2026,Cuiabá,2,1.4
+1518583,2026,Cuiabá,2,1.4
+1500952,2026,Cuiabá,2,1.4
+1542888,2026,Cuiabá,1,0.7
+1518584,2026,Cuiabá,1,0.7
+1365396,2026,Cuiabá,1,0.7
+1518582,2026,Cuiabá,1,0.7
+1362088,2025,Azuriz,2,0.1
+1362088,2026,Azuriz,7,0.4
+1156323,2023,Cascavel,1,0.1
+1156323,2026,Cascavel,2,0.2
+1498191,2026,Figueirense,4,1.0
+1373176,2025,Figueirense,1,0.3
+1373176,2026,Monte Roraima,1,0.1
+1498193,2026,Figueirense,1,0.2
+1324003,2026,Flamengo,12,24.2
+1324003,2026,CA River Plate,9,8.2
+1324003,2026,Seleção argentina,1,1.1
+1011028,2024,CF América,2,1.6
+1430088,2026,Cuiabá,2,1.4
+1503651,2026,Flamengo,1,0.5
+1376049,2026,Flamengo,1,0.5
+1124286,2023,Club Olimpia,3,0.7
+1124286,2024,Club Olimpia,3,1.0
+1502244,2026,Fortaleza,2,1.0
+1222210,2025,Ituano,3,0.7
+1362178,2026,São José-RS,1,0.2
+1501412,2026,Jataiense,10,2.0
+1503090,2026,Guarany-SE,10,2.0
+1219642,2026,Inhumas,4,0.5
+1543554,2026,Goiás,1,0.5
+1446971,2026,Grêmio,1,0.8
+1501319,2026,Internacional,12,8.1
+1501320,2026,Internacional,1,0.4
+1502265,2026,Juventude,1,0.7
+1521501,2026,Juventude,1,0.7
+1223200,2025,Santa Cruz-RN,2,0.2
+1372017,2025,Londrina,1,0.3
+1372017,2026,Londrina,3,0.9
+1499969,2026,Londrina,2,0.6
+1501038,2026,Londrina,2,0.6
+1221845,2024,Guarani,2,0.6
+1221845,2026,Jalgpallikool Tammeka,39,4.4
+1498159,2026,Real Brasília,3,0.6
+1500733,2026,Novorizontino,7,4.9
+1500732,2026,Novorizontino,6,4.1
+1535466,2026,Novorizontino,5,3.5
+1535764,2026,Novorizontino,3,2.1
+1500730,2026,Novorizontino,3,2.1
+1363116,2026,Novorizontino,2,1.4
+1210996,2026,Novorizontino,1,0.7
+1303697,2026,Novorizontino,1,0.7
+1542858,2026,Novorizontino,1,0.7
+1224552,2024,Sergipe,5,0.2
+1224552,2025,Sergipe,1,0.2
+1224552,2026,Náutico,15,6.6
+1365173,2025,Londrina,8,2.4
+1365173,2026,CD Trofense,7,0.6
+1365173,2026,Náutico,1,0.3
+1271102,2024,Sergipe,5,0.2
+1271102,2025,Sergipe,4,0.8
+1271102,2026,AD Alcorcón,4,1.2
+1271102,2026,Náutico,2,0.9
+1501868,2026,Náutico,7,2.5
+1363752,2025,Falcon,6,1.2
+1363752,2026,Azuriz,8,0.5
+1363752,2026,Náutico,1,0.4
+1361299,2026,Náutico,2,0.9
+1578166,2026,Náutico,1,0.4
+1129952,2024,Santa Cruz-RN,1,0.1
+1129952,2025,Santa Cruz-RN,1,0.2
+1366323,2025,Náutico,1,0.3
+1517403,2026,Palmeiras,1,1.7
+1501300,2026,Ponte Preta,12,3.5
+1602369,2026,Ponte Preta,9,1.3
+1363182,2026,Ponte Preta,8,1.1
+1269157,2024,Rio Branco-AC,1,0.1
+1269157,2025,Rio Branco-AC,4,0.8
+1581095,2026,Ponte Preta,5,0.7
+1592760,2026,Ponte Preta,5,0.7
+1096539,2026,Ponte Preta,2,0.3
+1503349,2026,Ponte Preta,1,0.1
+1503436,2026,Ponte Preta,1,0.1
+1005579,2026,Amazonas,7,2.6
+1431792,2025,Portuguesa-SP,1,0.1
+1431792,2026,Portuguesa-SP,1,0.1
+1370148,2025,Viana,4,0.8
+1363044,2023,Genus,1,0.2
+1518675,2026,Santos,8,9.5
+1223876,2025,Red Bull New York II,2,0.5
+1361912,2025,Água Santa,1,0.1
+1376600,2026,Palmeiras,1,1.7
+1367320,2025,Aymorés,1,0.4
+1367320,2026,Vila Nova,13,8.2
+1386145,2026,Vila Nova,5,3.5
+1398434,2026,Vila Nova,5,3.4
+1500826,2026,Vila Nova,4,2.8
+1514006,2026,Vila Nova,4,2.3
+1500844,2026,Vila Nova,3,2.1
+1500827,2026,Vila Nova,2,1.4
+1529921,2026,Vila Nova,2,1.4
+1355439,2026,Vila Nova,2,1.4
+663241,2026,Inhumas,6,0.8
+1372183,2026,Vila Nova,1,0.6
+1501581,2026,Jacuipense,14,4.7
+1173829,2025,CA Nueva Chicago,13,4.6
+1498379,2026,Vitória-BA,1,0.7
+1498381,2026,Vitória-BA,1,0.7
+1498383,2024,Novo FC,2,0.4
+1501576,2026,Vitória-BA,1,0.3
+1386993,2026,Vitória-BA,1,0.3

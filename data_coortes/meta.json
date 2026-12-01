@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-30T06:27",
+ "gerado_em": "2026-12-01T06:44",
  "bases": [
   2016,
   2017,
@@ -10,7 +10,8 @@
   2022,
   2023,
   2024,
-  2025
+  2025,
+  2026
  ],
  "ano_incompleto": 2026,
  "regra_pesos": {
@@ -169,78 +170,108 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 518,
-   "com_jogo_pro": 322,
-   "pontos": 4251.4
+   "jogadores": 538,
+   "com_jogo_pro": 333,
+   "pontos": 4281.4
   },
   "2006": {
-   "situacao": "em andamento",
+   "situacao": "completa",
    "bases": [
     2022,
     2023,
     2024,
-    2025
-   ],
-   "bases_que_faltam": [
+    2025,
     2026
    ],
+   "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 499,
-   "com_jogo_pro": 255,
-   "pontos": 3102.0
+   "jogadores": 577,
+   "com_jogo_pro": 293,
+   "pontos": 3200.7
   },
   "2007": {
    "situacao": "em andamento",
    "bases": [
     2023,
     2024,
-    2025
+    2025,
+    2026
    ],
    "bases_que_faltam": [
-    2026,
     2027
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 369,
-   "com_jogo_pro": 151,
-   "pontos": 1454.2
+   "jogadores": 507,
+   "com_jogo_pro": 183,
+   "pontos": 1494.6
   },
   "2008": {
    "situacao": "em andamento",
    "bases": [
     2024,
-    2025
+    2025,
+    2026
    ],
    "bases_que_faltam": [
-    2026,
     2027,
     2028
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 127,
-   "com_jogo_pro": 42,
-   "pontos": 337.2
+   "jogadores": 407,
+   "com_jogo_pro": 91,
+   "pontos": 437.3
   },
   "2009": {
    "situacao": "em andamento",
    "bases": [
-    2025
+    2025,
+    2026
    ],
    "bases_que_faltam": [
-    2026,
     2027,
     2028,
     2029
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 16,
-   "com_jogo_pro": 9,
-   "pontos": 18.6
+   "jogadores": 105,
+   "com_jogo_pro": 27,
+   "pontos": 49.8
+  },
+  "2010": {
+   "situacao": "em andamento",
+   "bases": [
+    2026
+   ],
+   "bases_que_faltam": [
+    2027,
+    2028,
+    2029,
+    2030
+   ],
+   "bases_antes_da_coleta": [],
+   "jogadores": 11,
+   "com_jogo_pro": 1,
+   "pontos": 2.5
+  },
+  "2011": {
+   "situacao": "em andamento",
+   "bases": [],
+   "bases_que_faltam": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "bases_antes_da_coleta": [],
+   "jogadores": 1,
+   "com_jogo_pro": 0,
+   "pontos": 0.0
   }
  },
  "totais": {
-  "jogadores_publicados": 4551,
-  "linhas_pontos_por_ano": 19432,
-  "avisos_internos": 16
+  "jogadores_publicados": 4700,
+  "linhas_pontos_por_ano": 19603,
+  "avisos_internos": 17
  }
 }
