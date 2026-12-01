@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-01T06:44",
+ "gerado_em": "2026-12-01T13:52",
  "bases": [
   2016,
   2017,
@@ -32,9 +32,9 @@
     2014,
     2015
    ],
-   "jogadores": 314,
-   "com_jogo_pro": 301,
-   "pontos": 23505.3
+   "jogadores": 316,
+   "com_jogo_pro": 303,
+   "pontos": 23638.3
   },
   "1997": {
    "situacao": "completa",
@@ -110,9 +110,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 592,
-   "com_jogo_pro": 475,
-   "pontos": 19559.5
+   "jogadores": 593,
+   "com_jogo_pro": 476,
+   "pontos": 19642.1
   },
   "2002": {
    "situacao": "completa",
@@ -140,9 +140,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 534,
-   "com_jogo_pro": 401,
-   "pontos": 7426.4
+   "jogadores": 536,
+   "com_jogo_pro": 403,
+   "pontos": 7616.6
   },
   "2004": {
    "situacao": "completa",
@@ -170,9 +170,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 538,
-   "com_jogo_pro": 333,
-   "pontos": 4281.4
+   "jogadores": 541,
+   "com_jogo_pro": 334,
+   "pontos": 4281.7
   },
   "2006": {
    "situacao": "completa",
@@ -185,9 +185,9 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 577,
-   "com_jogo_pro": 293,
-   "pontos": 3200.7
+   "jogadores": 580,
+   "com_jogo_pro": 295,
+   "pontos": 3205.4
   },
   "2007": {
    "situacao": "em andamento",
@@ -201,7 +201,7 @@
     2027
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 507,
+   "jogadores": 513,
    "com_jogo_pro": 183,
    "pontos": 1494.6
   },
@@ -217,7 +217,7 @@
     2028
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 407,
+   "jogadores": 411,
    "com_jogo_pro": 91,
    "pontos": 437.3
   },
@@ -233,9 +233,9 @@
     2029
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 105,
-   "com_jogo_pro": 27,
-   "pontos": 49.8
+   "jogadores": 110,
+   "com_jogo_pro": 28,
+   "pontos": 50.0
   },
   "2010": {
    "situacao": "em andamento",
@@ -249,7 +249,7 @@
     2030
    ],
    "bases_antes_da_coleta": [],
-   "jogadores": 11,
+   "jogadores": 12,
    "com_jogo_pro": 1,
    "pontos": 2.5
   },
@@ -270,8 +270,8 @@
   }
  },
  "totais": {
-  "jogadores_publicados": 4700,
-  "linhas_pontos_por_ano": 19603,
+  "jogadores_publicados": 4709,
+  "linhas_pontos_por_ano": 19647,
   "avisos_internos": 17
  }
 }
