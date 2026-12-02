@@ -56,11 +56,11 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1997,Bahia-BA,8,7,0,594.8,594.8,17
 1997,Vila Nova-GO,11,11,0,570.0,570.0,18
 1997,Vitória-BA,12,11,0,461.7,461.7,19
-1997,Botafogo-RJ,11,9,2,459.2,459.2,20
+1997,Botafogo-RJ,10,9,1,459.2,459.2,20
 1997,Paraná-PR,8,8,0,435.5,435.5,21
 1997,Náutico-PE,10,10,0,396.9,396.9,22
 1997,Sport-PE,15,14,1,392.2,392.2,23
-1997,Goiás-GO,10,8,2,290.0,290.0,24
+1997,Goiás-GO,9,8,1,290.0,290.0,24
 1997,Vasco-RJ,12,12,0,286.0,286.0,25
 1997,Chapecoense-SC,8,8,0,228.8,228.8,26
 1997,Santa Cruz-PE,7,6,0,221.7,221.7,27
@@ -80,7 +80,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1998,Vasco-RJ,21,20,1,1795.8,1795.8,2
 1998,Corinthians-SP,17,16,0,1405.0,1405.0,3
 1998,Flamengo-RJ,15,14,0,1195.1,1195.1,4
-1998,Palmeiras-SP,19,16,3,1163.8,1163.8,5
+1998,Palmeiras-SP,18,16,2,1163.8,1163.8,5
 1998,Athletico-PR,18,17,0,1109.6,1109.6,6
 1998,Internacional-RS,17,16,0,995.5,995.5,7
 1998,Botafogo-RJ,18,18,0,883.9,883.9,8
@@ -94,7 +94,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1998,Santos-SP,18,16,1,541.6,541.6,16
 1998,Chapecoense-SC,14,14,0,495.7,495.7,17
 1998,Mirassol-SP,8,7,0,492.2,492.2,18
-1998,Goiás-GO,15,13,2,451.5,451.5,19
+1998,Goiás-GO,14,13,1,451.5,451.5,19
 1998,Vitória-BA,12,12,0,447.1,447.1,20
 1998,Atlético-MG,9,8,0,377.7,377.7,21
 1998,Londrina-PR,9,7,0,374.8,374.8,22
@@ -139,7 +139,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 1999,Vitória-BA,18,17,0,293.6,293.6,22
 1999,Ceará-CE,14,13,0,277.9,277.9,23
 1999,América-MG,13,11,0,254.0,254.0,24
-1999,Chapecoense-SC,15,11,2,218.7,218.7,25
+1999,Chapecoense-SC,14,11,1,218.7,218.7,25
 1999,Avaí-SC,13,11,0,215.1,215.1,26
 1999,Juventude-RS,10,10,0,196.3,196.3,27
 1999,Mirassol-SP,6,6,0,158.7,158.7,28
@@ -161,7 +161,7 @@ coorte,clube,jogadores,com_jogo_pro,sem_tm,pontos,pontos_top20,posicao
 2000,Corinthians-SP,19,19,0,1236.3,1236.3,4
 2000,Grêmio-RS,22,20,0,1147.3,1147.3,5
 2000,Atlético-MG,28,25,0,1070.9,1060.8,6
-2000,Athletico-PR,16,11,2,911.6,911.6,7
+2000,Athletico-PR,15,11,1,911.6,911.6,7
 2000,Bahia-BA,16,16,0,887.0,887.0,8
 2000,Botafogo-RJ,15,15,0,665.8,665.8,9
 2000,Coritiba-PR,16,15,0,646.7,646.7,10

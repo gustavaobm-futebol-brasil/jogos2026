@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-01T13:52",
+ "gerado_em": "2026-12-02T13:06",
  "bases": [
   2016,
   2017,
@@ -48,7 +48,7 @@
     2014,
     2015
    ],
-   "jogadores": 410,
+   "jogadores": 408,
    "com_jogo_pro": 386,
    "pontos": 31340.4
   },
@@ -64,7 +64,7 @@
     2014,
     2015
    ],
-   "jogadores": 449,
+   "jogadores": 447,
    "com_jogo_pro": 415,
    "pontos": 20757.0
   },
@@ -80,7 +80,7 @@
    "bases_antes_da_coleta": [
     2015
    ],
-   "jogadores": 520,
+   "jogadores": 519,
    "com_jogo_pro": 486,
    "pontos": 22748.7
   },
@@ -95,7 +95,7 @@
    ],
    "bases_que_faltam": [],
    "bases_antes_da_coleta": [],
-   "jogadores": 537,
+   "jogadores": 536,
    "com_jogo_pro": 456,
    "pontos": 18904.6
   },
