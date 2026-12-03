@@ -104,20 +104,26 @@ export function pontosJogadorAno() {
 
 /** Carreira de cada jogador para /base/jogador: pontos de cada ano civil divididos pelo clube dos jogos (rótulo do site, "Botafogo-SP", para clube brasileiro; nome do TM para clube de fora;
  *  seleções ("Seleção brasileira", "Seleção paraguaia"...) e "Clube não informado" à parte). Só jogadores publicados e anos com ponto.
- *  { clubes: [nomes], j: { tm: [[ano, [[índice do clube, pontos, jogos], ...]], ...] } }. */
+ *  Em cada clube, as 2 competições de mais jogos no ano (fases e grupos somados no torneio).
+ *  { clubes: [nomes], comps: [nomes], j: { tm: [[ano, [[índice do clube, pontos, jogos, [[índice da competição, jogos], ...]], ...]], ...] } }. */
 export function carreirasPorClube() {
   const quem = new Set(jogadores.map((j) => j.tm));
-  const clubes = [], idx = new Map(), j = {};
+  const clubes = [], idx = new Map(), comps = [], ic = new Map(), j = {};
   for (const r of csv(ler('pontos_clube_ano.csv'))) {
     if (!quem.has(r.tm_id)) continue;
     if (!idx.has(r.clube)) { idx.set(r.clube, clubes.length); clubes.push(r.clube); }
     const anos = (j[r.tm_id] ??= []), ano = Number(r.ano);
     let a = anos.find((x) => x[0] === ano);
     if (!a) anos.push((a = [ano, []]));
-    a[1].push([idx.get(r.clube), Number(r.pontos), Number(r.jogos_pro)]);
+    const cs = (r.competicoes || '').split('|').filter(Boolean).map((x) => {
+      const k = x.lastIndexOf(':'), nome = x.slice(0, k);
+      if (!ic.has(nome)) { ic.set(nome, comps.length); comps.push(nome); }
+      return [ic.get(nome), Number(x.slice(k + 1))];
+    });
+    a[1].push([idx.get(r.clube), Number(r.pontos), Number(r.jogos_pro), cs]);
   }
   for (const anos of Object.values(j)) anos.sort((x, y) => x[0] - y[0]);
-  return { clubes, j };
+  return { clubes, comps, j };
 }
 
 export const fmtInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });

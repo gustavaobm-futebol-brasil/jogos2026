@@ -55,7 +55,7 @@ if (!BASE || !temDados) return Astro.redirect('/404');
     /** Carreira de um jogador: anos com pontos divididos por clube, e a categoria (cor) de cada clube. */
     function carreira(tm) {
       const j = JOG.get(tm);
-      const anos = (CAR.j[tm] || []).map(([ano, cs]) => ({ ano, idade: ano - j.ger, partes: cs.map(([ic, p, n]) => ({ clube: CAR.clubes[ic], p, n })) }));
+      const anos = (CAR.j[tm] || []).map(([ano, cs]) => ({ ano, idade: ano - j.ger, partes: cs.map(([ic, p, n, cp]) => ({ clube: CAR.clubes[ic], p, n, comps: (cp || []).map(([k, m]) => ({ nome: CAR.comps[k], n: m })) })) }));
       const total = new Map(), primeiro = new Map();
       anos.forEach((a, k) => a.partes.forEach((x) => {
         total.set(x.clube, (total.get(x.clube) || 0) + x.p);
@@ -112,6 +112,15 @@ if (!BASE || !temDados) return Astro.redirect('/404');
     }
     const rotIdade = (c, i) => `${i}${c.some((x) => x.idadeAtual === i) ? '*' : ''}`;
 
+    /** As 2 competições de mais jogos no trecho da barra ("Copa do Nordeste: 8 jogos"); em "Outros clubes" soma as dos clubes juntos. */
+    function principaisComps(partes) {
+      const m = new Map();
+      for (const x of partes) for (const q of x.comps) m.set(q.nome, (m.get(q.nome) || 0) + q.n);
+      return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 2)
+        .map(([nome, n]) => `${nome}: ${nJogos(n)}`);
+    }
+    const nJogos = (n) => `${fmtInt.format(n)} ${n === 1 ? 'jogo' : 'jogos'}`;
+
     /** Barras empilhadas por clube, uma por idade. */
     function barrasClubes(c, idades, max, passo, acumulado, alvo) {
       const m = medidas(alvo), { largura, altura, mt, mb, mr } = m;
@@ -139,7 +148,8 @@ if (!BASE || !temDados) return Astro.redirect('/404');
           const linhas = acumulado
             ? [`${fmtDec.format(v)} pontos até os ${idade} anos`, ct.nome, `total até ${ano}: ${fmtDec.format(valor(c, idade, true))}`]
             : [`${fmtDec.format(v)} pontos aos ${idade} anos`, ct.nome + (ct.chave === '_outros' ? `: ${partes.map((x) => x.clube).join(', ')}` : ''),
-              `${fmtInt.format(partes.reduce((t, x) => t + x.n, 0))} jogos em ${ano}${idade === c.idadeAtual ? ' (ano em curso)' : ''}`];
+              `${nJogos(partes.reduce((t, x) => t + x.n, 0))} em ${ano}${idade === c.idadeAtual ? ' (ano em curso)' : ''}`,
+              ...principaisComps(partes)];
           svg.append(comDica(s('rect', { class: `cl-seg ${ct.cls}`, x: xc - bw / 2, y: y1, width: bw, height: Math.max(0.5, y0 - y1), tabindex: 0 }), linhas));
         }
       });
