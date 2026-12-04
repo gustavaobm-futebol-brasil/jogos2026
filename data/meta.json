@@ -1,10 +1,10 @@
 {
- "gerado_em": "2026-12-01 17:21",
- "sha256": "b7be9c09eae5eb4b4cefbf4d099af2a5fad9e62f77840d315ba5230218e39c2f",
+ "gerado_em": "2026-12-04 13:21",
+ "sha256": "c1afe95623f1909181505ae2525efe80c5a5af428f028b31764ca56ac1d0e900",
  "jogos": 5821,
- "realizados": 5682,
- "com_sumula": 5417,
- "com_bordero": 5405,
+ "realizados": 5692,
+ "com_sumula": 5427,
+ "com_bordero": 5416,
  "por_fonte": {
   "cbf": 1918,
   "faf": 77,
