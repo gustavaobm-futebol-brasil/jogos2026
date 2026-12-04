@@ -40,10 +40,14 @@ export const geracoes = Object.entries(metaCoortes.coortes).map(([ano, m]) => ({
 })).sort((a, b) => a.ano - b.ano);
 export const completas = geracoes.filter((g) => g.completa);
 
+/** Anos civis com jogo pro de cada jogador (linhas de pontos_por_ano.csv, que só traz anos com jogo): divisor de jogos/ano e pontos/ano. */
+const anosComJogo = new Map();
+for (const r of csv(ler('pontos_por_ano.csv'))) anosComJogo.set(r.tm_id, (anosComJogo.get(r.tm_id) || 0) + 1);
+
 export const jogadores = csv(ler('jogadores.csv')).map((r) => ({
   tm: r.tm_id, nome: r.nome, ger: Number(r.coorte), clube: nomeClube(r.clube), posGer: Number(r.posicao_coorte),
   posClube: Number(r.posicao_clube), pts: Number(r.pontos), jogos: Number(r.jogos_pro), estreia: r.primeiro_jogo_pro,
-  principais: r.principais_clubes, bases: textoBases(r.bases),
+  principais: r.principais_clubes, bases: textoBases(r.bases), anos: anosComJogo.get(r.tm_id) || 0,
 }));
 
 /** "2016: copinha, sub20 | 2017: serie_a" -> "Copinha e Sub-20 2016 · Série A 2017". */

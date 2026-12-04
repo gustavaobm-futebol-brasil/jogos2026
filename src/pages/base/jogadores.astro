@@ -38,6 +38,8 @@ if (!BASE || !temDados) return Astro.redirect('/404');
           <th data-ord="clube">Clube</th>
           <th class="n desc" data-ord="pts">Pontos</th>
           <th class="n" data-ord="jogos">Jogos pro</th>
+          <th class="n" data-ord="jogosAno" title="Jogos pro divididos pelos anos em que ele teve jogo pro">Jogos/ano</th>
+          <th class="n" data-ord="ptsAno" title="Pontos divididos pelos anos em que ele teve jogo pro">Pontos/ano</th>
           <th class="n esconde-celular" data-ord="estreia">Estreia</th>
           <th class="esconde-celular">Principais clubes</th>
         </tr>
@@ -48,7 +50,8 @@ if (!BASE || !temDados) return Astro.redirect('/404');
   <div class="paginacao"><button type="button" class="acao" id="mais" hidden>Mostrar mais 100</button></div>
   <p class="legenda">
     #: posição do jogador na sua geração. Clube: o clube em que ele tem mais minutos no Brasileiro Sub-20 (sem Sub-20, na Copinha; sem os dois,
-    o primeiro clube em que jogou nas Séries A/B). Jogos pro e principais clubes: carreira no Transfermarkt. O nome leva à página do jogador, com os pontos idade a idade e a comparação com outro jogador.
+    o primeiro clube em que jogou nas Séries A/B). Jogos pro e principais clubes: carreira no Transfermarkt.
+    Jogos/ano e pontos/ano: o total dividido pelos anos em que ele teve jogo pro (ano parado não conta; o ano em curso conta se ele já jogou), para comparar gerações diferentes. O nome leva à página do jogador, com os pontos idade a idade e a comparação com outro jogador.
   </p>
 
   <script type="application/json" id="dados-escudos" set:html={jsonEmbutido(escudosDosClubes)}></script>
@@ -92,6 +95,8 @@ if (!BASE || !temDados) return Astro.redirect('/404');
           h('td', null, cl),
           h('td', { class: 'n', text: fmtDec.format(j.pts) }),
           h('td', { class: 'n', text: fmtInt.format(j.jogos) }),
+          h('td', { class: 'n', text: j.jogosAno == null ? '' : fmtDec.format(j.jogosAno) }),
+          h('td', { class: 'n', text: j.ptsAno == null ? '' : fmtDec.format(j.ptsAno) }),
           h('td', { class: 'n esconde-celular', text: j.estreia ?? '' }),
           h('td', { class: 'principais esconde-celular', text: j.principais }));
       });
@@ -112,8 +117,9 @@ if (!BASE || !temDados) return Astro.redirect('/404');
     $('f-nome').addEventListener('input', filtrar);
 
     fetch('/base/jogadores.json').then((r) => r.json()).then((ls) => {
-      todos = ls.map(([tm, nome, ger, clube, posGer, posClube, pts, jogos, estreia, principais, bases]) =>
-        ({ tm, nome, ger, clube, posGer, posClube, pts, jogos, estreia, principais, bases, busca: semAcento(nome) }));
+      todos = ls.map(([tm, nome, ger, clube, posGer, posClube, pts, jogos, estreia, principais, bases, anos]) =>
+        ({ tm, nome, ger, clube, posGer, posClube, pts, jogos, estreia, principais, bases, busca: semAcento(nome),
+           jogosAno: anos ? jogos / anos : null, ptsAno: anos ? pts / anos : null }));
       filtrar();
     });
   </script>
