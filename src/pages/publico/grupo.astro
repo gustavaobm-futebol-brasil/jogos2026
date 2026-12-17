@@ -57,6 +57,7 @@ if (!PUBLICO || !temDados) return Astro.redirect('/404');
 
   <script>
     import { h, fmtInt } from '../../scripts/util.js';
+    import { definirEscudos, escudoEl } from '../../scripts/escudos.js';
     import { agregar, media, categorias, decadaDe } from '../../scripts/publico_calc.js';
     import { desenhar, legenda, cartaoGrafico, fmtPub } from '../../scripts/publico_graf.js';
     const $ = (id) => document.getElementById(id);
@@ -72,6 +73,7 @@ if (!PUBLICO || !temDados) return Astro.redirect('/404');
 
     fetch('/publico/jogos.json').then((r) => r.json()).then((d) => {
       D = d;
+      definirEscudos(d.escudos);
       idx = new Map(d.clubes.map((c, i) => [c, i]));
       grupo = grupo.filter((c) => idx.has(c));
       $('f-add').replaceChildren(h('option', { value: '', text: 'Escolha um clube…' }), ...d.clubes.map((c) => h('option', { value: c, text: c })));
@@ -104,7 +106,7 @@ if (!PUBLICO || !temDados) return Astro.redirect('/404');
       $('escolhidos').replaceChildren(...(grupo.length ? grupo.map((c, i) => {
         const x = h('button', { type: 'button', 'aria-label': `Tirar ${c}`, title: 'Tirar do grupo', text: '×' });
         x.addEventListener('click', () => { grupo.splice(i, 1); atualizar(); });
-        return h('span', { class: 'pg-chip' }, c, x);
+        return h('span', { class: 'pg-chip' }, escudoEl(c, 'p'), c, x);
       }) : [h('span', { class: 'muted small', text: 'Grupo vazio: adicione clubes abaixo.' })]));
       desenharGrafico();
     }

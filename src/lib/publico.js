@@ -2,6 +2,7 @@
 // "Público Brasileirão" por scratch/exportar_site.py; não é tocada pelo Job B).
 import fs from 'node:fs';
 import path from 'node:path';
+import { ESCUDOS } from '../config.js';
 
 const DIR = path.join(process.cwd(), 'data_publico');
 const ler = (nome) => { try { return fs.readFileSync(path.join(DIR, nome), 'utf-8').replace(/^﻿/, ''); } catch { return ''; } };
@@ -10,15 +11,27 @@ export const meta = JSON.parse(ler('meta.json') || '{}');
 const linhas = ler('jogos.csv').split('\n').slice(1).filter(Boolean).map((l) => l.split(','));
 export const temDados = linhas.length > 0;
 
+// Clubes cujo nome aqui difere do nome no índice de escudos do site (mesmo clube; só os casos conhecidos, o resto fica com o monograma).
+const ALIAS = {
+  'Atlético-PR': 'Athletico-PR', 'Botafogo': 'Botafogo-RJ', 'Bragantino': 'Bragantino-SP', 'Portuguesa': 'Portuguesa-SP', 'Vitória': 'Vitória-BA',
+  'Villa Nova-MG': 'Villa Nova', 'Auto Esporte': 'Auto Esporte-PB', 'Brasil': 'Brasil de Pelotas', 'Sampaio Corrêa': 'Sampaio Correa-MA',
+  'XV de Jaú': 'XV Jaú', 'Fast': 'Fast Clube', 'Moto Clube': 'Moto Club', 'Desportiva': 'Desportiva Ferroviária', 'Colatina': 'CTE Colatina',
+  'América-RN': 'América SAF-RN', 'Barueri': 'Grêmio Prudente', 'Inter de Santa Maria': 'Internacional-SM', 'River': 'River-PI',
+};
+let indiceEscudos = {};
+try { indiceEscudos = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'escudos.json'), 'utf-8')); } catch { /* sem índice */ }
+
 const CONF = { '': 0, boa: 1, media: 2, fraca: 3 };
 
-/** Dados para o navegador: { clubes: [nomes], jogos: [[ano, mandante, visitante, público|null, projeção|null, confiança 0-3]] }.
+/** Dados para o navegador: { clubes: [nomes], escudos: { nome: [slug, escuro] }, jogos: [[ano, mandante, visitante, público|null, projeção|null, confiança 0-3]] }.
  *  Público 0 = portão fechado. Clubes em ordem alfabética; mandante e visitante viram índices dessa lista. */
 export function jogosCompactos() {
   const nomes = [...new Set(linhas.flatMap((l) => [l[2], l[3]]))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const idx = new Map(nomes.map((n, i) => [n, i]));
   const num = (x) => (x === '' ? null : Number(x));
-  return { clubes: nomes, jogos: linhas.map((l) => [Number(l[0]), idx.get(l[2]), idx.get(l[3]), num(l[4]), num(l[5]), CONF[l[6]] ?? 0]) };
+  // escudos: { nome usado aqui: [slug, escuro] }, só dos clubes que têm; vazio com o interruptor ESCUDOS desligado
+  const escudos = ESCUDOS ? Object.fromEntries(nomes.map((n) => [n, indiceEscudos[ALIAS[n] ?? n]]).filter(([, e]) => e)) : {};
+  return { clubes: nomes, escudos, jogos: linhas.map((l) => [Number(l[0]), idx.get(l[2]), idx.get(l[3]), num(l[4]), num(l[5]), CONF[l[6]] ?? 0]) };
 }
 
 /** Cobertura por década para a página "Como é feito": jogos, com público, projetados, portões fechados e sem dado. */

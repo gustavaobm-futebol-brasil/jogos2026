@@ -69,6 +69,7 @@ const fmt = new Intl.NumberFormat('pt-BR');
 
   <script>
     import { h, fmtInt, fmtPct, semAcento } from '../../scripts/util.js';
+    import { definirEscudos, escudoEl } from '../../scripts/escudos.js';
     import { agregar, media, categorias, decadaDe } from '../../scripts/publico_calc.js';
     import { desenhar, legenda, cartaoGrafico, fmtPub } from '../../scripts/publico_graf.js';
     const $ = (id) => document.getElementById(id);
@@ -88,6 +89,7 @@ const fmt = new Intl.NumberFormat('pt-BR');
 
     fetch('/publico/jogos.json').then((r) => r.json()).then((d) => {
       D = d;
+      definirEscudos(d.escudos);
       idx = new Map(d.clubes.map((c, i) => [c, i]));
       escolhidos = escolhidos.filter((c) => idx.has(c)).slice(0, MAX);
       const casa = porClube();
@@ -146,7 +148,7 @@ const fmt = new Intl.NumberFormat('pt-BR');
       $('escolhidos').replaceChildren(...(escolhidos.length ? escolhidos.map((c, i) => {
         const x = h('button', { type: 'button', 'aria-label': `Tirar ${c}`, title: 'Tirar do gráfico', text: '×' });
         x.addEventListener('click', () => { escolhidos.splice(i, 1); atualizar(); });
-        return h('span', { class: 'pg-chip' }, h('span', { class: `sw p${i}` }), c, x);
+        return h('span', { class: 'pg-chip' }, h('span', { class: `sw p${i}` }), escudoEl(c, 'p'), c, x);
       }) : [h('span', { class: 'muted small', text: 'Nenhum clube escolhido: adicione um abaixo.' })]));
       desenharGrafico();
       if (linhasClubes.length) desenharTabela();
@@ -162,7 +164,7 @@ const fmt = new Intl.NumberFormat('pt-BR');
       const ponto = (ag, c) => { const a = ag.get(c); const v = media(a, proj); return v == null ? null : { v, vazado: proj && a.pr > 0, txt: textoPonto(a, proj) }; };
       const series = escolhidos.map((nome, i) => {
         const ag = agregar(D.jogos, (j) => j[1] === idx.get(nome), chave);
-        return { nome, cls: `p${i}`, ag, pontos: cats.map((c) => ponto(ag, c)) };
+        return { nome, clube: nome, cls: `p${i}`, ag, pontos: cats.map((c) => ponto(ag, c)) };
       });
       const refAg = $('f-geral').checked ? agregar(D.jogos, () => true, chave) : null;
       const ref = refAg ? { nome: 'Média de todos os clubes', pontos: cats.map((c) => ponto(refAg, c)) } : null;
@@ -203,7 +205,7 @@ const fmt = new Intl.NumberFormat('pt-BR');
           const add = h('button', { type: 'button', class: 'acao pequeno', text: 'Comparar', disabled: escolhidos.includes(r.nome) || escolhidos.length >= MAX });
           add.addEventListener('click', () => { escolhidos.push(r.nome); atualizar(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
           return h('tr', null,
-            h('td', { text: r.nome }), h('td', { text: r.a.ano0 === r.a.ano1 ? String(r.a.ano0) : `${r.a.ano0}–${r.a.ano1}` }),
+            h('td', null, h('span', { class: 'eq' }, escudoEl(r.nome, 'p'), r.nome)), h('td', { text: r.a.ano0 === r.a.ano1 ? String(r.a.ano0) : `${r.a.ano0}–${r.a.ano1}` }),
             h('td', { class: 'n', text: fmtInt.format(r.a.n) }), h('td', { class: 'n', text: fmtInt.format(r.a.c + r.a.z) }), h('td', { class: 'n', text: fmtInt.format(r.a.pr) }),
             h('td', { class: 'n', text: fmtPct.format(r.cobP) }), h('td', { class: 'n', text: fmtPub(r.mc) }), h('td', { class: 'n', text: fmtPub(r.mp) }), h('td', null, add));
         })));

@@ -2,6 +2,7 @@
 // Tudo montado por DOM/textContent. Cores: classes p0..p7 (publico.css); a 2ª pista além da cor é o tracejado (linhas) e a posição na barra.
 import { h, s, fmtInt, mostrarDica, esconderDica, escalaBonita, comDica } from './util.js';
 import { cartao } from './graficos.js';
+import { escudoEl } from './escudos.js';
 
 export const fmtPub = (v) => (v == null ? '—' : fmtInt.format(Math.round(v)));
 
@@ -81,12 +82,13 @@ export function desenhar({ largura, categorias, series, ref, tipo, rotuloEixo })
 
 /** Legenda: linha (com o tracejado da série) ou quadrado (barras); a série de referência é a linha tracejada cinza. */
 export function legenda(series, tipo, ref, notaProj) {
-  const item = (cls, nome, ehRef) => h('span', { class: 'item' },
+  const item = (cls, nome, ehRef, clube) => h('span', { class: 'item' },
     tipo === 'barras' && !ehRef ? h('span', { class: `sw ${cls}` })
       : s('svg', { width: 24, height: 10, 'aria-hidden': 'true' }, s('line', { class: ehRef ? 'pg-ref' : `pg-linha ${cls}`, x1: 1, x2: 23, y1: 5, y2: 5 })),
+    clube ? escudoEl(clube, 'p') : null,
     nome);
   return h('div', { class: 'gr-legenda' },
-    series.map((sr) => item(sr.cls, sr.nome)),
+    series.map((sr) => item(sr.cls, sr.nome, false, sr.clube)),
     ref ? item('', ref.nome, true) : null,
     notaProj ? h('span', { class: 'item' },
       tipo === 'barras' ? h('span', { class: 'sw proj-amostra' })
