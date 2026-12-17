@@ -1,0 +1,13 @@
+---
+// Abas da seção Público (componente: o "_" no nome tira este arquivo das rotas).
+import '../../styles/publico.css';
+const { atual } = Astro.props;
+const abas = [
+  ['/publico', 'Clubes'],
+  ['/publico/grupo', 'Grupo de clubes'],
+  ['/publico/metodologia', 'Como é feito'],
+];
+---
+<nav class="pg-abas" aria-label="Seção Público">
+  {abas.map(([href, nome]) => <a href={href} aria-current={atual === href ? 'page' : undefined}>{nome}</a>)}
+</nav>

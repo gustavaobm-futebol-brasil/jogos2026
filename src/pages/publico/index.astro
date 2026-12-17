@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { PUBLICO } from '../../config.js';
+import { meta, temDados } from '../../lib/publico.js';
+
+if (!PUBLICO || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+---
+<BaseLayout titulo="Público: série histórica por clube" descricao="Média de público de cada clube como mandante no Campeonato Brasileiro, de 1972 a 2025, por ano e por década, com os números confirmados e as projeções.">
+  <Secao atual="/publico" />
+  <h1>Público dos clubes, de {meta.anos[0]} a {meta.anos[1]}</h1>
+  <p class="lead">
+    Média de público de cada clube nos jogos em casa da Série A do Campeonato Brasileiro. São {fmt.format(meta.jogos)} jogos: {fmt.format(meta.com_publico)} com
+    público confirmado em súmulas, boletins e na imprensa da época, e {fmt.format(meta.projetados)} com público projetado a partir da renda.
+  </p>
+
+  <div class="filtros">
+    <label>Ver por
+      <select id="f-grao">
+        <option value="ano">Ano</option>
+        <option value="decada">Década</option>
+      </select>
+    </label>
+    <label>Público
+      <select id="f-proj">
+        <option value="proj">Confirmado + projeção</option>
+        <option value="conf">Só confirmado</option>
+      </select>
+    </label>
+    <label class="marcar-linha"><input type="checkbox" id="f-geral" checked /> Mostrar a média de todos os clubes</label>
+    <div class="pg-clubes">
+      <div class="pg-escolhidos" id="escolhidos" aria-live="polite"></div>
+      <div class="pg-adicionar">
+        <label>Adicionar clube
+          <select id="f-add"></select>
+        </label>
+        <div class="pg-atalhos" id="atalhos"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="grafico"><p class="muted small">Carregando os jogos…</p></div>
+
+  <div class="aviso" id="aviso-proj">
+    <b>Projeção não é número oficial.</b> Em jogos que só têm a renda registrada (quase todos entre 1972 e 1987), o público é projetado: a renda é dividida
+    pelo preço médio do ingresso da época, do estádio e do tamanho do jogo. O erro típico é de 5% a 11%. Em "Só confirmado" nada disso entra na conta.
+    <a href="/publico/metodologia">Como é feito</a>.
+  </div>
+
+  <h2 class="pg-secao">Todos os clubes</h2>
+  <p class="muted small">Jogos como mandante na Série A desde 1972. Clique em "Comparar" para pôr o clube no gráfico.</p>
+  <div class="filtros">
+    <label>Buscar clube<input type="search" id="t-busca" placeholder="ex.: Fortaleza" autocomplete="off" /></label>
+    <label>Mínimo de jogos em casa
+      <select id="t-min"><option value="1">Todos os clubes</option><option value="20">20 ou mais</option><option value="50">50 ou mais</option><option value="100">100 ou mais</option><option value="300">300 ou mais</option></select>
+    </label>
+    <label>Ordenar por
+      <select id="t-ord">
+        <option value="media">Média de público</option>
+        <option value="jogos">Jogos em casa</option>
+        <option value="nome">Nome</option>
+        <option value="cob">Cobertura</option>
+      </select>
+    </label>
+  </div>
+  <div class="tabela pg-tabela"><table id="tabela"></table></div>
+  <p class="legenda" id="t-contagem" role="status"></p>
+
+  <script>
+    import { h, fmtInt, fmtPct, semAcento } from '../../scripts/util.js';
+    import { agregar, media, categorias, decadaDe } from '../../scripts/publico_calc.js';
+    import { desenhar, legenda, cartaoGrafico, fmtPub } from '../../scripts/publico_graf.js';
+    const $ = (id) => document.getElementById(id);
+    const MAX = 8;
+    const PRESETS = [
+      ['Cruzeiro e Atlético-MG', ['Cruzeiro', 'Atlético-MG']],
+      ['Rio: Flamengo, Fluminense, Botafogo e Vasco', ['Flamengo', 'Fluminense', 'Botafogo', 'Vasco']],
+      ['São Paulo: Corinthians, Palmeiras, São Paulo e Santos', ['Corinthians', 'Palmeiras', 'São Paulo', 'Santos']],
+      ['Sul: Grêmio e Internacional', ['Grêmio', 'Internacional']],
+    ];
+    const params = new URLSearchParams(location.search);
+    let D, idx, escolhidos = params.getAll('c');
+    if (!escolhidos.length) escolhidos = PRESETS[0][1];
+    if (params.get('g') === 'decada') $('f-grao').value = 'decada';
+    if (params.get('p') === 'conf') $('f-proj').value = 'conf';
+    if (params.get('m') === '0') $('f-geral').checked = false;
+
+    fetch('/publico/jogos.json').then((r) => r.json()).then((d) => {
+      D = d;
+      idx = new Map(d.clubes.map((c, i) => [c, i]));
+      escolhidos = escolhidos.filter((c) => idx.has(c)).slice(0, MAX);
+      const casa = porClube();
+      $('f-add').replaceChildren(h('option', { value: '', text: 'Escolha um clube…' }),
+        d.clubes.filter((c) => casa.get(idx.get(c))).map((c) => h('option', { value: c, text: `${c} (${fmtInt.format(casa.get(idx.get(c)).n)} jogos em casa)` })));
+      $('atalhos').replaceChildren(...PRESETS.map(([nome, cs]) => {
+        const b = h('button', { type: 'button', class: 'acao pequeno', text: nome });
+        b.addEventListener('click', () => { escolhidos = [...cs]; atualizar(); });
+        return b;
+      }), (() => { const b = h('button', { type: 'button', class: 'acao pequeno', text: 'Limpar' }); b.addEventListener('click', () => { escolhidos = []; atualizar(); }); return b; })());
+      atualizar();
+      montarTabela();
+    });
+
+    /** Agregação de todos os anos de cada clube como mandante (para o seletor e a tabela). */
+    function porClube() {
+      const m = new Map();
+      for (const j of D.jogos) {
+        let a = m.get(j[1]);
+        if (!a) m.set(j[1], (a = { n: 0, c: 0, sc: 0, pr: 0, sp: 0, z: 0, ano0: j[0], ano1: j[0] }));
+        a.n++; a.ano0 = Math.min(a.ano0, j[0]); a.ano1 = Math.max(a.ano1, j[0]);
+        if (j[3] != null) { if (j[3] > 0) { a.c++; a.sc += j[3]; } else a.z++; } else if (j[4] != null) { a.pr++; a.sp += j[4]; }
+      }
+      return m;
+    }
+
+    $('f-add').addEventListener('change', () => {
+      const c = $('f-add').value;
+      if (c && !escolhidos.includes(c) && escolhidos.length < MAX) escolhidos.push(c);
+      $('f-add').value = '';
+      atualizar();
+    });
+    for (const id of ['f-grao', 'f-proj', 'f-geral']) $(id).addEventListener('change', () => atualizar());
+
+    const anosDados = () => { const a = D.jogos.map((j) => j[0]); return [Math.min(...a), Math.max(...a)]; };
+    function titulosDecada(d) {
+      const a = D.jogos.filter((j) => decadaDe(j[0]) === d).map((j) => j[0]);
+      const ini = Math.min(...a), fim = Math.max(...a);
+      return ini === d && fim === d + 9 ? `Anos ${d}` : `Anos ${d} (${ini}–${String(fim).slice(2)})`;
+    }
+    function textoPonto(a, proj) {
+      const com = proj ? a.c + a.pr : a.c;
+      return `${com} de ${a.n} jogos${proj && a.pr ? `, ${a.pr} projetados` : ''}${a.z ? `, ${a.z} sem torcida` : ''}`;
+    }
+
+    function atualizar() {
+      if (!D) return;
+      const p = new URLSearchParams();
+      escolhidos.forEach((c) => p.append('c', c));
+      if ($('f-grao').value === 'decada') p.set('g', 'decada');
+      if ($('f-proj').value === 'conf') p.set('p', 'conf');
+      if (!$('f-geral').checked) p.set('m', '0');
+      history.replaceState(null, '', `?${p}`);
+      $('aviso-proj').hidden = $('f-proj').value === 'conf';
+      $('f-add').disabled = escolhidos.length >= MAX;
+      $('escolhidos').replaceChildren(...(escolhidos.length ? escolhidos.map((c, i) => {
+        const x = h('button', { type: 'button', 'aria-label': `Tirar ${c}`, title: 'Tirar do gráfico', text: '×' });
+        x.addEventListener('click', () => { escolhidos.splice(i, 1); atualizar(); });
+        return h('span', { class: 'pg-chip' }, h('span', { class: `sw p${i}` }), c, x);
+      }) : [h('span', { class: 'muted small', text: 'Nenhum clube escolhido: adicione um abaixo.' })]));
+      desenharGrafico();
+      if (linhasClubes.length) desenharTabela();
+    }
+
+    function desenharGrafico() {
+      const alvo = $('grafico');
+      const porDecada = $('f-grao').value === 'decada', proj = $('f-proj').value === 'proj';
+      const chave = porDecada ? (j) => decadaDe(j[0]) : (j) => j[0];
+      const [a0, a1] = anosDados();
+      const cats = categorias(a0, a1, porDecada);
+      const categoriasEixo = cats.map((c) => (porDecada ? { rot: `Anos ${String(c).slice(c < 2000 ? 2 : 0)}`, titulo: titulosDecada(c) } : { rot: c % 5 === 0 ? String(c) : '', titulo: String(c), ano: c }));
+      const ponto = (ag, c) => { const a = ag.get(c); const v = media(a, proj); return v == null ? null : { v, vazado: proj && a.pr > 0, txt: textoPonto(a, proj) }; };
+      const series = escolhidos.map((nome, i) => {
+        const ag = agregar(D.jogos, (j) => j[1] === idx.get(nome), chave);
+        return { nome, cls: `p${i}`, ag, pontos: cats.map((c) => ponto(ag, c)) };
+      });
+      const refAg = $('f-geral').checked ? agregar(D.jogos, () => true, chave) : null;
+      const ref = refAg ? { nome: 'Média de todos os clubes', pontos: cats.map((c) => ponto(refAg, c)) } : null;
+      if (!series.length) { alvo.replaceChildren(h('p', { class: 'muted', text: 'Escolha ao menos um clube para ver o gráfico.' })); return; }
+      const tipo = porDecada ? 'barras' : 'linhas';
+      const largura = Math.max(300, Math.min(alvo.clientWidth || 700, 1060) - 34);
+      const svg = desenhar({ largura, categorias: categoriasEixo, series, ref, tipo });
+      const algumProj = proj && series.some((sr) => sr.pontos.some((q) => q && q.vazado));
+      const leg = legenda(series, tipo, ref, algumProj);
+      const todas = ref ? [...series, ref] : series;
+      const tabela = { colunas: [porDecada ? 'Década' : 'Ano', ...todas.map((sr) => sr.nome)],
+        linhas: cats.map((c, k) => [categoriasEixo[k].titulo, ...todas.map((sr) => { const q = sr.pontos[k]; return q ? `${fmtPub(q.v)}${q.vazado ? '*' : ''}` : '—'; })]) };
+      const titulo = `Média de público como mandante, por ${porDecada ? 'década' : 'ano'}`;
+      const frase = proj
+        ? 'Pagantes por jogo em casa. Onde só há renda, entra o público projetado (marcado com * na tabela).'
+        : 'Pagantes por jogo em casa, só com os jogos de público confirmado.';
+      alvo.replaceChildren(cartaoGrafico(titulo, frase, svg, leg, tabela));
+    }
+
+    // ── tabela de todos os clubes ──
+    let linhasClubes = [];
+    function montarTabela() {
+      linhasClubes = [...porClube()].map(([ci, a]) => ({ nome: D.clubes[ci], a,
+        cob: (a.c + a.z) / a.n, cobP: (a.c + a.z + a.pr) / a.n,
+        mc: a.c ? a.sc / a.c : null, mp: a.c + a.pr ? (a.sc + a.sp) / (a.c + a.pr) : null }));
+      for (const id of ['t-busca', 't-min', 't-ord']) $(id).addEventListener('input', desenharTabela);
+      desenharTabela();
+    }
+    function desenharTabela() {
+      const q = semAcento($('t-busca').value.trim()), min = Number($('t-min').value), ord = $('t-ord').value;
+      const val = { media: (r) => r.mp ?? -1, jogos: (r) => r.a.n, cob: (r) => r.cobP };
+      const ls = linhasClubes.filter((r) => r.a.n >= min && (!q || semAcento(r.nome).includes(q)))
+        .sort((x, y) => (ord === 'nome' ? x.nome.localeCompare(y.nome, 'pt-BR') : val[ord](y) - val[ord](x)));
+      const cab = ['Clube', 'Período', 'Jogos em casa', 'Com público', 'Projetados', 'Cobertura', 'Média confirmada', 'Média com projeção', ''];
+      $('tabela').replaceChildren(
+        h('thead', null, h('tr', null, cab.map((c, i) => h('th', { class: i > 1 && i < 8 ? 'n' : '', text: c })))),
+        h('tbody', null, ls.map((r) => {
+          const add = h('button', { type: 'button', class: 'acao pequeno', text: 'Comparar', disabled: escolhidos.includes(r.nome) || escolhidos.length >= MAX });
+          add.addEventListener('click', () => { escolhidos.push(r.nome); atualizar(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+          return h('tr', null,
+            h('td', { text: r.nome }), h('td', { text: r.a.ano0 === r.a.ano1 ? String(r.a.ano0) : `${r.a.ano0}–${r.a.ano1}` }),
+            h('td', { class: 'n', text: fmtInt.format(r.a.n) }), h('td', { class: 'n', text: fmtInt.format(r.a.c + r.a.z) }), h('td', { class: 'n', text: fmtInt.format(r.a.pr) }),
+            h('td', { class: 'n', text: fmtPct.format(r.cobP) }), h('td', { class: 'n', text: fmtPub(r.mc) }), h('td', { class: 'n', text: fmtPub(r.mp) }), h('td', null, add));
+        })));
+      $('t-contagem').textContent = `${ls.length} clube${ls.length === 1 ? '' : 's'}. Cobertura = jogos com público (confirmado ou projetado) sobre os jogos em casa. Média só dos jogos com público; portões fechados ficam de fora.`;
+    }
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => D && desenharGrafico(), 150); });
+  </script>
+</BaseLayout>

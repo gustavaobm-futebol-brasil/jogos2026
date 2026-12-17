@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { PUBLICO } from '../../config.js';
+import { meta, temDados, coberturaPorDecada, coberturaPorAno } from '../../lib/publico.js';
+
+if (!PUBLICO || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+const pct = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 0 });
+const decadas = coberturaPorDecada();
+const porAno = coberturaPorAno();
+const rotDecada = (d) => { const [a, b] = [d.anos[0], d.anos.at(-1)]; return a === d.decada && b === d.decada + 9 ? `Anos ${d.decada}` : `Anos ${d.decada} (${a}–${String(b).slice(2)})`; };
+const baixos = Object.entries(porAno).filter(([, a]) => (a.publico + a.projetados) / a.jogos < 0.85).map(([ano, a]) => `${ano} (${pct.format((a.publico + a.projetados) / a.jogos)})`);
+const dataGerado = meta.gerado_em ? meta.gerado_em.slice(0, 10).split('-').reverse().join('/') : '';
+const fontes = meta.fontes_por_decada || {};
+---
+<BaseLayout titulo="Público: como é feito" descricao="De onde vêm os números de público do Brasileirão desde 1972, o que é confirmado, o que é projeção e quais são os limites.">
+  <Secao atual="/publico/metodologia" />
+  <h1>Como é feito</h1>
+  <div class="prosa">
+    <p class="lead">Cada número de público desta seção vem de um documento da época, ou de uma projeção que o site marca como tal.</p>
+
+    <h2>O que é medido</h2>
+    <p>
+      O <b>público</b> é o número de pagantes de cada jogo da Série A do Campeonato Brasileiro. A média de um clube é a média dos jogos
+      em que ele foi <b>mandante</b>, ano a ano ou década a década, e só entram jogos com público conhecido. Jogos de portões fechados
+      (283, a maioria em 2021) ficam de fora da média. Os anos 1970 e 1971 não estão aqui: as fontes daquele período só trazem a renda.
+      O campeonato de 2020 ainda não foi coletado.
+    </p>
+
+    <h2>De onde vêm os números confirmados</h2>
+    <ul>
+      <li><b>Revista Placar</b>, nas tabelas do campeonato publicadas a cada ano, é a fonte principal de 1972 a 1999 e de boa parte dos anos 2000.</li>
+      <li><b>Boletins financeiros da CBF</b> (os borderôs dos jogos), a fonte de 2010 em diante.</li>
+      <li>Nos anos 2000, completam o quadro o site <i>Bola na Área</i>, a Futpédia (Globo), sites de torcedores e a Wikipédia (em jogos decisivos).</li>
+    </ul>
+    <p>
+      Quando há uma segunda fonte com número diferente, a base guarda os dois. Os números lidos de páginas digitalizadas por leitura
+      automática foram conferidos: numa amostra de 50 leituras comparadas com a imagem da página, as 50 estavam certas.
+    </p>
+
+    <h2>O que é projeção</h2>
+    <p>
+      Em {fmt.format(meta.projetados)} jogos (quase todos de 1972 a 1987) a fonte traz a renda, mas não o público. Nesses casos o site projeta o público:
+      divide a renda pelo preço médio do ingresso, que é calculado com os jogos da mesma época em que se conhece os dois números (isso já embute a inflação),
+      ajustado pelo estádio, pelo tamanho do jogo e pela fase do campeonato. Testado em jogos de público conhecido, o erro típico é de 5% quando o estádio
+      tem bons jogos de referência, 8% quando tem poucos e 11% quando não tem nenhum.
+    </p>
+    <p>
+      Jogos de mata-mata (quartas, semifinais e finais) não são projetados: o preço do ingresso sobe nesses jogos e a projeção ficava acima do real.
+      Eles entram só quando há um público publicado.
+    </p>
+    <p>Nos gráficos, a opção <b>Só confirmado</b> tira todas as projeções. Com <b>Confirmado + projeção</b>, os pontos e as barras que incluem projeção aparecem vazados ou com contorno tracejado, e a dica mostra quantos jogos foram projetados.</p>
+
+    <h2>Cobertura por época</h2>
+  </div>
+  <div class="tabela pg-tabela" style="max-width: 760px">
+    <table>
+      <thead><tr><th>Época</th><th class="n">Jogos</th><th class="n">Público confirmado</th><th class="n">Projetados</th><th class="n">Sem dado</th><th class="n">Portões fechados</th></tr></thead>
+      <tbody>
+        {decadas.map((d) => (
+          <tr><td>{rotDecada(d)}</td><td class="n">{fmt.format(d.jogos)}</td>
+            <td class="n">{fmt.format(d.publico)} <small class="pg-cob">({pct.format(d.publico / d.jogos)})</small></td>
+            <td class="n">{fmt.format(d.projetados)}</td><td class="n">{fmt.format(d.sem)}</td><td class="n">{fmt.format(d.fechados)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="prosa">
+    <p class="legenda">Fontes dos públicos confirmados, por época: {Object.entries(fontes).map(([d, c]) => `anos ${d}: ${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${fmt.format(n)})`).join(', ')}`).join('; ')}.</p>
+
+    <h2>Limites</h2>
+    <ul>
+      <li>{baixos.length ? `Os anos com menos de 85% dos jogos com público (confirmado ou projetado) pedem cautela: ${baixos.join(', ')}. ` : ''}Nesses anos a média vem de uma parte dos jogos, e clubes pequenos tendem a ficar sub-representados. Em 2021 a lacuna é quase toda de jogos sem torcida.</li>
+      <li>Um clube com poucos jogos num ano (ou numa década) tem média instável: a dica do gráfico sempre informa quantos jogos entraram.</li>
+      <li>A média é por jogo em casa. Ela não mede o tamanho da torcida: depende do estádio, do preço, do adversário e da fase.</li>
+      <li>Os números não estão corrigidos por capacidade dos estádios nem por preço do ingresso.</li>
+      <li>A renda de cada jogo (em cruzeiros, cruzados e reais da época) existe na base, mas não é mostrada aqui.</li>
+    </ul>
+    <p class="muted small">Dados atualizados em {dataGerado}. Os jogos estão em <code>data_publico/jogos.csv</code>, no repositório do site.</p>
+  </div>
+</BaseLayout>

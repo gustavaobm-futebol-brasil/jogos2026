@@ -12,6 +12,10 @@ export const DESTAQUES = true;
 // de /base passam a responder como a 404. Os dados ficam onde estão.
 export const BASE = true;
 
+// Interruptor da seção Público (série histórica de público do Brasileirão, 1972-2025: src/pages/publico/, dados em data_publico/). `false` tira o
+// item do menu e as páginas de /publico passam a responder como a 404. Os dados ficam onde estão.
+export const PUBLICO = true;
+
 // Nome do site: marca no topo e título das abas. Trocar aqui quando houver um nome sem o ano.
 export const NOME_SITE = 'Jogos 2026';
 

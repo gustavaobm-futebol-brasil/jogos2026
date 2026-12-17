@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { PUBLICO } from '../../config.js';
+import { meta, temDados } from '../../lib/publico.js';
+
+if (!PUBLICO || !temDados) return Astro.redirect('/404');
+---
+<BaseLayout titulo="Público: grupo de clubes" descricao="Média de público de um grupo de clubes (por padrão, os 12 grandes) e dos confrontos entre eles e os demais, por ano e por década.">
+  <Secao atual="/publico/grupo" />
+  <h1>Grupo de clubes</h1>
+  <p class="lead">
+    Junte vários clubes num grupo (por padrão, os 12 grandes) e veja a média de público do grupo como mandante e o que muda conforme o adversário
+    também seja, ou não, do grupo.
+  </p>
+
+  <div class="filtros">
+    <label>Mostrar
+      <select id="f-modo">
+        <option value="tipos">Quatro tipos de confronto</option>
+        <option value="resto">Grupo contra os demais, como mandantes</option>
+      </select>
+    </label>
+    <label>Ver por
+      <select id="f-grao"><option value="ano">Ano</option><option value="decada">Década</option></select>
+    </label>
+    <label>Público
+      <select id="f-proj"><option value="proj">Confirmado + projeção</option><option value="conf">Só confirmado</option></select>
+    </label>
+    <div class="pg-clubes">
+      <div class="muted small" id="rot-grupo"></div>
+      <div class="pg-escolhidos" id="escolhidos" aria-live="polite"></div>
+      <div class="pg-adicionar">
+        <label>Adicionar clube ao grupo<select id="f-add"></select></label>
+        <div class="pg-atalhos">
+          <button type="button" class="acao pequeno" id="b-grandes">Os 12 grandes</button>
+          <button type="button" class="acao pequeno" id="b-limpar">Limpar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="grafico"><p class="muted small">Carregando os jogos…</p></div>
+
+  <h2 class="pg-secao">Média por época</h2>
+  <p class="muted small">Média de todos os jogos de cada época (não a média das médias anuais), nas mesmas séries do gráfico.</p>
+  <div class="tabela pg-tabela"><table id="tabela-epocas"></table></div>
+
+  <div class="aviso" id="aviso-proj">
+    <b>Projeção não é número oficial.</b> Em jogos que só têm a renda registrada (quase todos entre 1972 e 1987), o público é projetado a partir dela;
+    o erro típico é de 5% a 11%. Em "Só confirmado" nada disso entra na conta. <a href="/publico/metodologia">Como é feito</a>.
+  </div>
+  <p class="legenda">
+    O grupo é fixo: um clube que estava na Série B num ano simplesmente não aparece naquele ano. As comparações entre épocas pedem cuidado, porque
+    os clubes "de fora" mudam muito: nos anos 70 eram dezenas de clubes pequenos. Os jogos de portões fechados (como em 2021) ficam fora das médias.
+  </p>
+
+  <script>
+    import { h, fmtInt } from '../../scripts/util.js';
+    import { agregar, media, categorias, decadaDe } from '../../scripts/publico_calc.js';
+    import { desenhar, legenda, cartaoGrafico, fmtPub } from '../../scripts/publico_graf.js';
+    const $ = (id) => document.getElementById(id);
+    const GRANDES = ['Flamengo', 'Fluminense', 'Botafogo', 'Vasco', 'Corinthians', 'São Paulo', 'Santos', 'Palmeiras', 'Internacional', 'Grêmio', 'Cruzeiro', 'Atlético-MG'];
+    const EPOCAS = [['1972–87', 1972, 1987], ['1988–2002', 1988, 2002], ['2003–19', 2003, 2019], ['2021–25', 2021, 2025]];
+    const params = new URLSearchParams(location.search);
+    let D, idx, grupo = params.getAll('c');
+    const padrao = !grupo.length;
+    if (padrao) grupo = [...GRANDES];
+    if (params.get('v') === 'resto') $('f-modo').value = 'resto';
+    if (params.get('g') === 'decada') $('f-grao').value = 'decada';
+    if (params.get('p') === 'conf') $('f-proj').value = 'conf';
+
+    fetch('/publico/jogos.json').then((r) => r.json()).then((d) => {
+      D = d;
+      idx = new Map(d.clubes.map((c, i) => [c, i]));
+      grupo = grupo.filter((c) => idx.has(c));
+      $('f-add').replaceChildren(h('option', { value: '', text: 'Escolha um clube…' }), d.clubes.map((c) => h('option', { value: c, text: c })));
+      atualizar();
+    });
+    $('f-add').addEventListener('change', () => { const c = $('f-add').value; if (c && !grupo.includes(c)) grupo.push(c); $('f-add').value = ''; atualizar(); });
+    $('b-grandes').addEventListener('click', () => { grupo = [...GRANDES]; atualizar(); });
+    $('b-limpar').addEventListener('click', () => { grupo = []; atualizar(); });
+    for (const id of ['f-modo', 'f-grao', 'f-proj']) $(id).addEventListener('change', () => atualizar());
+
+    const iguaisAosGrandes = () => grupo.length === GRANDES.length && GRANDES.every((c) => grupo.includes(c));
+    function titulosDecada(d) {
+      const a = D.jogos.filter((j) => decadaDe(j[0]) === d).map((j) => j[0]);
+      const ini = Math.min(...a), fim = Math.max(...a);
+      return ini === d && fim === d + 9 ? `Anos ${d}` : `Anos ${d} (${ini}–${String(fim).slice(2)})`;
+    }
+    const textoPonto = (a, proj) => `${proj ? a.c + a.pr : a.c} de ${a.n} jogos${proj && a.pr ? `, ${a.pr} projetados` : ''}${a.z ? `, ${a.z} sem torcida` : ''}`;
+
+    function atualizar() {
+      if (!D) return;
+      const p = new URLSearchParams();
+      if (!iguaisAosGrandes()) grupo.forEach((c) => p.append('c', c));
+      if ($('f-modo').value === 'resto') p.set('v', 'resto');
+      if ($('f-grao').value === 'decada') p.set('g', 'decada');
+      if ($('f-proj').value === 'conf') p.set('p', 'conf');
+      history.replaceState(null, '', String(p) ? `?${p}` : location.pathname);
+      $('aviso-proj').hidden = $('f-proj').value === 'conf';
+      $('rot-grupo').textContent = iguaisAosGrandes() ? 'Grupo: os 12 grandes (Flamengo, Fluminense, Botafogo, Vasco, Corinthians, São Paulo, Santos, Palmeiras, Internacional, Grêmio, Cruzeiro e Atlético-MG).'
+        : `Grupo: ${grupo.length} clube${grupo.length === 1 ? '' : 's'}.`;
+      $('escolhidos').replaceChildren(...(grupo.length ? grupo.map((c, i) => {
+        const x = h('button', { type: 'button', 'aria-label': `Tirar ${c}`, title: 'Tirar do grupo', text: '×' });
+        x.addEventListener('click', () => { grupo.splice(i, 1); atualizar(); });
+        return h('span', { class: 'pg-chip' }, c, x);
+      }) : [h('span', { class: 'muted small', text: 'Grupo vazio: adicione clubes abaixo.' })]));
+      desenharGrafico();
+    }
+
+    function seriesDef() {
+      const g = new Set(grupo.map((c) => idx.get(c)));
+      const m = (j) => g.has(j[1]), v = (j) => g.has(j[2]);
+      if ($('f-modo').value === 'resto') return [
+        { nome: 'Mandante do grupo (contra qualquer adversário)', quais: (j) => m(j) },
+        { nome: 'Mandante de fora do grupo', quais: (j) => !m(j) }];
+      return [
+        { nome: 'Os dois do grupo', quais: (j) => m(j) && v(j) },
+        { nome: 'Só o mandante do grupo', quais: (j) => m(j) && !v(j) },
+        { nome: 'Só o visitante do grupo', quais: (j) => !m(j) && v(j) },
+        { nome: 'Nenhum dos dois do grupo', quais: (j) => !m(j) && !v(j) }];
+    }
+
+    function desenharGrafico() {
+      const alvo = $('grafico');
+      if (!grupo.length) { alvo.replaceChildren(h('p', { class: 'muted', text: 'Adicione ao menos um clube ao grupo para ver o gráfico.' })); $('tabela-epocas').replaceChildren(); return; }
+      const porDecada = $('f-grao').value === 'decada', proj = $('f-proj').value === 'proj';
+      const chave = porDecada ? (j) => decadaDe(j[0]) : (j) => j[0];
+      const anos = D.jogos.map((j) => j[0]);
+      const cats = categorias(Math.min(...anos), Math.max(...anos), porDecada);
+      const eixo = cats.map((c) => (porDecada ? { rot: `Anos ${String(c).slice(c < 2000 ? 2 : 0)}`, titulo: titulosDecada(c) } : { rot: c % 5 === 0 ? String(c) : '', titulo: String(c), ano: c }));
+      const defs = seriesDef();
+      const series = defs.map((d, i) => {
+        const ag = agregar(D.jogos, d.quais, chave);
+        return { nome: d.nome, cls: `p${i}`, pontos: cats.map((c) => { const a = ag.get(c); const val = media(a, proj); return val == null ? null : { v: val, vazado: proj && a.pr > 0, txt: textoPonto(a, proj) }; }) };
+      });
+      const tipo = porDecada ? 'barras' : 'linhas';
+      const largura = Math.max(300, Math.min(alvo.clientWidth || 700, 1060) - 34);
+      const svg = desenhar({ largura, categorias: eixo, series, tipo });
+      const leg = legenda(series, tipo, null, proj && series.some((sr) => sr.pontos.some((q) => q && q.vazado)));
+      const tabela = { colunas: [porDecada ? 'Década' : 'Ano', ...series.map((sr) => sr.nome)],
+        linhas: cats.map((c, k) => [eixo[k].titulo, ...series.map((sr) => { const q = sr.pontos[k]; return q ? `${fmtPub(q.v)}${q.vazado ? '*' : ''}` : '—'; })]) };
+      const titulo = `Média de público por ${porDecada ? 'década' : 'ano'}: ${$('f-modo').value === 'resto' ? 'grupo contra os demais' : 'quatro tipos de confronto'}`;
+      alvo.replaceChildren(cartaoGrafico(titulo, proj ? 'Pagantes por jogo. Onde só há renda, entra o público projetado (marcado com * na tabela).' : 'Pagantes por jogo, só com os jogos de público confirmado.', svg, leg, tabela));
+
+      // média por época
+      const epoca = (j) => { const a = EPOCAS.find(([, i, f]) => j[0] >= i && j[0] <= f); return a ? a[0] : null; };
+      const cab = ['Série', ...EPOCAS.map(([n]) => n), 'Todos os anos'];
+      $('tabela-epocas').replaceChildren(
+        h('thead', null, h('tr', null, cab.map((c, i) => h('th', { class: i ? 'n' : '', text: c })))),
+        h('tbody', null, defs.map((d) => {
+          const ag = agregar(D.jogos, d.quais, epoca);
+          const t = agregar(D.jogos, d.quais, () => 'todos').get('todos');
+          return h('tr', null, h('td', { text: d.nome }), ...EPOCAS.map(([n]) => h('td', { class: 'n', text: fmtPub(media(ag.get(n), proj)) })),
+            h('td', { class: 'n', text: fmtPub(media(t, proj)) }));
+        })));
+    }
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => D && desenharGrafico(), 150); });
+  </script>
+</BaseLayout>

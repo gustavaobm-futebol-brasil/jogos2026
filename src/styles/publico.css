@@ -1,0 +1,48 @@
+/* Seção Público (série histórica de público). Usa os tokens de global.css; nada aqui muda as outras páginas. */
+.pg-abas { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 0 0 18px; overflow-x: auto; overflow-y: hidden; }
+.pg-abas a { font-size: .95rem; font-weight: 600; text-decoration: none; color: var(--muted); padding: 8px 14px; border-bottom: 3px solid transparent; white-space: nowrap; }
+.pg-abas a:hover { color: var(--fg); }
+.pg-abas a[aria-current='page'] { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* paleta categórica validada (a mesma de /base), na ordem; claro e escuro */
+:root { --p0: #2a78d6; --p1: #eb6834; --p2: #1baf7a; --p3: #eda100; --p4: #e87ba4; --p5: #008300; --p6: #6250d6; --p7: #e34948; }
+@media (prefers-color-scheme: dark) { :root { --p0: #3987e5; --p1: #d95926; --p2: #199e70; --p3: #c98500; --p4: #d55181; --p5: #0ca30c; --p6: #9085e9; --p7: #e66767; } }
+.pg-linha { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.pg-linha.p0 { stroke: var(--p0); } .pg-linha.p1 { stroke: var(--p1); } .pg-linha.p2 { stroke: var(--p2); } .pg-linha.p3 { stroke: var(--p3); }
+.pg-linha.p4 { stroke: var(--p4); stroke-dasharray: 2 3; } .pg-linha.p5 { stroke: var(--p5); stroke-dasharray: 10 3; }
+.pg-linha.p6 { stroke: var(--p6); stroke-dasharray: 8 3 2 3; } .pg-linha.p7 { stroke: var(--p7); stroke-dasharray: 1 3 5 3; }
+.pg-ponto { stroke: var(--card); stroke-width: 2; }
+.pg-ponto.p0 { fill: var(--p0); } .pg-ponto.p1 { fill: var(--p1); } .pg-ponto.p2 { fill: var(--p2); } .pg-ponto.p3 { fill: var(--p3); }
+.pg-ponto.p4 { fill: var(--p4); } .pg-ponto.p5 { fill: var(--p5); } .pg-ponto.p6 { fill: var(--p6); } .pg-ponto.p7 { fill: var(--p7); }
+.pg-ponto.vazado { fill: var(--card); stroke-width: 2; }
+.pg-ponto.vazado.p0 { stroke: var(--p0); } .pg-ponto.vazado.p1 { stroke: var(--p1); } .pg-ponto.vazado.p2 { stroke: var(--p2); } .pg-ponto.vazado.p3 { stroke: var(--p3); }
+.pg-ponto.vazado.p4 { stroke: var(--p4); } .pg-ponto.vazado.p5 { stroke: var(--p5); } .pg-ponto.vazado.p6 { stroke: var(--p6); } .pg-ponto.vazado.p7 { stroke: var(--p7); }
+.pg-barra { outline: none; }
+.pg-barra.p0 { fill: var(--p0); } .pg-barra.p1 { fill: var(--p1); } .pg-barra.p2 { fill: var(--p2); } .pg-barra.p3 { fill: var(--p3); }
+.pg-barra.p4 { fill: var(--p4); } .pg-barra.p5 { fill: var(--p5); } .pg-barra.p6 { fill: var(--p6); } .pg-barra.p7 { fill: var(--p7); }
+.pg-barra.proj { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.pg-barra:hover, .pg-barra:focus-visible { opacity: .75; }
+.pg-ref { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.sw.p0 { background: var(--p0); } .sw.p1 { background: var(--p1); } .sw.p2 { background: var(--p2); } .sw.p3 { background: var(--p3); }
+.sw.p4 { background: var(--p4); } .sw.p5 { background: var(--p5); } .sw.p6 { background: var(--p6); } .sw.p7 { background: var(--p7); }
+.sw.proj-amostra { background: var(--bar-bg); border: 1.5px dashed var(--fg); }
+.gr-mira { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+
+/* escolha de clubes */
+.pg-clubes { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
+.pg-escolhidos { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; align-items: center; }
+.pg-chip { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; border: 1px solid var(--border); border-radius: 999px; padding: 3px 4px 3px 9px; background: var(--bg); color: var(--fg); }
+.pg-chip .sw { width: 10px; height: 10px; border-radius: 2px; }
+.pg-chip button { font: inherit; font-size: 1rem; line-height: 1; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 6px; }
+.pg-chip button:hover { color: var(--fg); }
+.pg-atalhos { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-adicionar { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.pg-adicionar label { flex: 1 1 220px; max-width: 320px; }
+.filtros .marcar-linha { flex-direction: row; align-items: center; gap: 8px; font-size: .9rem; color: var(--fg); }
+.filtros .marcar-linha input { width: auto; }
+
+.pg-tabela td.n, .pg-tabela th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.pg-tabela td small { display: inline; margin-left: 4px; }
+.pg-tabela button.link-filtro { font-weight: 600; }
+.pg-cob { color: var(--muted); }
+.pg-secao { margin: 28px 0 8px; font-size: 1.15rem; }

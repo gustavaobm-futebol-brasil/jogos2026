@@ -1,0 +1,38 @@
+{
+ "gerado_em": "2026-12-17T07:36:47",
+ "anos": [
+  1972,
+  2025
+ ],
+ "jogos": 20090,
+ "com_publico": 18231,
+ "projetados": 876,
+ "portoes_fechados": 283,
+ "fontes_por_decada": {
+  "1970": {
+   "Placar": 3094,
+   "Outras": 2
+  },
+  "1980": {
+   "Placar": 3142
+  },
+  "1990": {
+   "Placar": 2630,
+   "Futpédia": 17
+  },
+  "2000": {
+   "Outras": 267,
+   "Futpédia": 499,
+   "Placar": 2354,
+   "Wikipédia": 9,
+   "Bola na Área": 802
+  },
+  "2010": {
+   "CBF": 3660,
+   "Outras": 138
+  },
+  "2020": {
+   "CBF": 1900
+  }
+ }
+}
