@@ -17,6 +17,8 @@ const ALIAS = {
   'Villa Nova-MG': 'Villa Nova', 'Auto Esporte': 'Auto Esporte-PB', 'Brasil': 'Brasil de Pelotas', 'Sampaio Corrêa': 'Sampaio Correa-MA',
   'XV de Jaú': 'XV Jaú', 'Fast': 'Fast Clube', 'Moto Clube': 'Moto Club', 'Desportiva': 'Desportiva Ferroviária', 'Colatina': 'CTE Colatina',
   'América-RN': 'América SAF-RN', 'Barueri': 'Grêmio Prudente', 'Inter de Santa Maria': 'Internacional-SM', 'River': 'River-PI',
+  'Campo Grande': 'Campo Grande-RJ', 'Nacional': 'Nacional-AM', 'Rio Branco': 'Rio Branco-ES', 'São José': 'São José-SP', 'Juventus': 'Juventus-SP',
+  'Guarany': 'Guarany de Sobral',
 };
 let indiceEscudos = {};
 try { indiceEscudos = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'escudos.json'), 'utf-8')); } catch { /* sem índice */ }
