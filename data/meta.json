@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-12-16 17:39",
- "sha256": "72e9e9d479b3dfce68d812e5c9b7fcc8550ed0eac95065b92e20048e76fd079f",
- "jogos": 5821,
- "realizados": 5695,
- "com_sumula": 5431,
+ "gerado_em": "2026-12-17 15:09",
+ "sha256": "cb54413f642fb6acd956b379733013a017acdee0602cde3bdad66a945d01719f",
+ "jogos": 5891,
+ "realizados": 5765,
+ "com_sumula": 5501,
  "com_bordero": 5440,
  "por_fonte": {
   "cbf": 1918,
@@ -29,7 +29,7 @@
   "fpfpara": 126,
   "fpfpe": 116,
   "fpfpr_2026": 193,
-  "fsf": 74,
+  "fsf": 144,
   "ftf": 67,
   "ge": 123
  }
