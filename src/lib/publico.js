@@ -18,10 +18,12 @@ const ALIAS = {
   'XV de Jaú': 'XV Jaú', 'Fast': 'Fast Clube', 'Moto Clube': 'Moto Club', 'Desportiva': 'Desportiva Ferroviária', 'Colatina': 'CTE Colatina',
   'América-RN': 'América SAF-RN', 'Barueri': 'Grêmio Prudente', 'Inter de Santa Maria': 'Internacional-SM', 'River': 'River-PI',
   'Campo Grande': 'Campo Grande-RJ', 'Nacional': 'Nacional-AM', 'Rio Branco': 'Rio Branco-ES', 'São José': 'São José-SP', 'Juventus': 'Juventus-SP',
-  'Guarany': 'Guarany de Sobral',
+  'Guarany': 'Guarany de Sobral', 'Fluminense-BA': 'Fluminense de Feira',
 };
 let indiceEscudos = {};
 try { indiceEscudos = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'escudos.json'), 'utf-8')); } catch { /* sem índice */ }
+// Escudos só desta seção (clubes que o índice do site não tem), com o nome usado aqui: { nome: [slug, escuro] }; imagens em public/escudos/.
+try { Object.assign(indiceEscudos, JSON.parse(ler('escudos_extra.json'))); } catch { /* sem extras */ }
 
 const CONF = { '': 0, boa: 1, media: 2, fraca: 3 };
 
