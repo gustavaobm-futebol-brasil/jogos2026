@@ -1,7 +1,7 @@
 // Leitura dos dados em tempo de build (data/*.csv e data/meta.json, escritos pelo Job B) e agregações usadas pelas páginas.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ESCUDOS, LOGOS, TEMPORADA_PADRAO } from '../config.js';
+import { ESCUDOS, LOGOS, TEMPORADA_PADRAO as PADRAO_CONFIG, TEMPORADA_MINIMA, JOGOS_PARA_VIRAR } from '../config.js';
 import { definirEscudos, escudoHtml, nomeComEscudo, jogoComEscudos } from '../scripts/escudos.js';
 
 const DIR = path.join(process.cwd(), 'data');
@@ -58,7 +58,7 @@ export const jogos = parseCsv(ler('jogos.csv')).map((r) => {
     fonte: r.fonte, uf: r.uf, federacao: r.federacao,
     comp: r.competicao_nome, compUrl: r.competicao_url, divisao: r.divisao, nivel: r.nivel, fase: r.fase, rodada: r.rodada,
     data: r.data, horario: r.horario,
-    temporada: num(r.temporada) ?? (num(r.data.slice(0, 4)) || TEMPORADA_PADRAO),
+    temporada: num(r.temporada) ?? (num(r.data.slice(0, 4)) || TEMPORADA_MINIMA),
     mandante: r.mandante_canonico || r.mandante, visitante: r.visitante_canonico || r.visitante,
     estadio: r.estadio.trim() === '/' ? '' : r.estadio, ufJogo: estadoDoJogo(r.estadio, r.uf), status: r.status,
     pm: num(r.placar_mandante), pv: num(r.placar_visitante),
@@ -72,14 +72,20 @@ export const jogos = parseCsv(ler('jogos.csv')).map((r) => {
 export const realizados = jogos.filter((j) => j.status === 'realizado');
 
 // ── temporadas ──
-// Além da padrão, uma temporada só aparece (seletor e endereços /<ano>/...) quando tiver ao menos um jogo disputado.
-export const TEMPORADAS = [...new Set([TEMPORADA_PADRAO, ...realizados.map((j) => j.temporada)])].sort((a, b) => b - a);
+// A temporada padrão (endereços sem prefixo) vem de src/config.js: fixa (número) ou 'auto' = a mais recente com JOGOS_PARA_VIRAR jogos
+// disputados. Além dela, uma temporada só aparece (seletor e endereços /<ano>/...) quando tiver ao menos um jogo disputado.
+const disputadosPorAno = new Map();
+for (const j of realizados) disputadosPorAno.set(j.temporada, (disputadosPorAno.get(j.temporada) ?? 0) + 1);
+export const PADRAO = typeof PADRAO_CONFIG === 'number'
+  ? PADRAO_CONFIG
+  : Math.max(TEMPORADA_MINIMA, ...[...disputadosPorAno].filter(([, n]) => n >= JOGOS_PARA_VIRAR).map(([ano]) => ano));
+export const TEMPORADAS = [...new Set([PADRAO, ...realizados.map((j) => j.temporada)])].sort((a, b) => b - a);
 export const daTemporada = (ano) => jogos.filter((j) => j.temporada === ano);
 export const realizadosDe = (ano) => realizados.filter((j) => j.temporada === ano);
 /** getStaticPaths das páginas em pages/[...temporada]/: a temporada padrão sem prefixo e, havendo mais de uma, /<ano>/... */
 export function rotasTemporada() {
   const rota = (temporada, ano) => ({ params: { temporada }, props: { ano, prefixo: temporada ? `/${temporada}` : '' } });
-  return [rota(undefined, TEMPORADA_PADRAO), ...(TEMPORADAS.length > 1 ? TEMPORADAS.map((a) => rota(String(a), a)) : [])];
+  return [rota(undefined, PADRAO), ...(TEMPORADAS.length > 1 ? TEMPORADAS.map((a) => rota(String(a), a)) : [])];
 }
 
 // ── escudos (data/escudos.json, gerado por publicar_escudos.py; desligáveis em src/config.js) ──
@@ -121,7 +127,7 @@ export const soma = (xs) => xs.reduce((a, b) => a + (b ?? 0), 0);
 
 // ── agregações ──────────────────────────────────────────────────────────────────────────────────────────────────────
 /** Estatísticas por competição (só jogos realizados). */
-export function porCompeticao(ano = TEMPORADA_PADRAO) {
+export function porCompeticao(ano = PADRAO) {
   const mapa = new Map();
   for (const j of realizadosDe(ano)) {
     const k = `${j.fonte}/${j.comp}`;
@@ -140,7 +146,7 @@ export function porCompeticao(ano = TEMPORADA_PADRAO) {
 }
 
 /** Estatísticas por clube como MANDANTE (jogos realizados com público). */
-export function porClube(minimo = 3, ano = TEMPORADA_PADRAO) {
+export function porClube(minimo = 3, ano = PADRAO) {
   const mapa = new Map();
   for (const j of realizadosDe(ano)) {
     if (j.pub == null) continue;
@@ -291,7 +297,7 @@ function agruparEstadios(lista_ = jogos) {
   return { estadios, estIdPorJogo: chaveDoJogo.map((c) => (c == null ? -1 : ids.get(raiz(c)))), membros: finais };
 }
 
-export function jogosCompactos(ano = TEMPORADA_PADRAO) {
+export function jogosCompactos(ano = PADRAO) {
   const daAno = daTemporada(ano);
   const { estadios, estIdPorJogo } = agruparEstadios(daAno);
   const comId = daAno.map((j, i) => ({ ...j, estId: estIdPorJogo[i] }));
@@ -303,7 +309,7 @@ export function jogosCompactos(ano = TEMPORADA_PADRAO) {
 /** Público/renda dos clubes COMO MANDANTE, por competição (jogos disputados com público). Alimenta /clubes (/dados/clubes.json):
  *  o navegador soma as linhas de todas as competições, só as da competição escolhida, ou (opção) as de todas as competições dos
  *  clubes que participam da escolhida (`participantes`). `brasileiro` lista, por série (A–D), os clubes que a jogaram. */
-export function clubesPorCompeticao(ano = TEMPORADA_PADRAO) {
+export function clubesPorCompeticao(ano = PADRAO) {
   const disputados = realizadosDe(ano);
   const grupos = new Map(); // `${clube} ${comp}` -> jogos
   const doClube = new Map(); // clube -> jogos em casa (todas as competições), para descobrir a UF

@@ -19,6 +19,13 @@ export const PUBLICO = true;
 // Nome do site: marca no topo e título das abas. Trocar aqui quando houver um nome sem o ano.
 export const NOME_SITE = 'Jogos 2026';
 
-// Temporada mostrada nos endereços sem prefixo (/, /jogos, /clubes...). Quando outra temporada tiver ao menos um jogo disputado,
-// aparecem o seletor no topo e os endereços /<ano>/... de cada uma. Virar o site para 2027 = trocar este número.
-export const TEMPORADA_PADRAO = 2026;
+// Temporada mostrada nos endereços sem prefixo (/, /jogos, /clubes...). 'auto' = a mais recente que já tenha JOGOS_PARA_VIRAR jogos
+// disputados: a virada de ano acontece sozinha, no primeiro Job B depois do começo dos estaduais, e a temporada anterior continua em
+// /<ano>/... Um número (ex.: 2026) fixa a temporada e desliga a virada automática.
+// Qualquer outra temporada com ao menos um jogo disputado ganha o seletor no topo e os endereços /<ano>/...
+export const TEMPORADA_PADRAO = 'auto';
+// Piso do 'auto': a temporada padrão nunca é anterior a esta (e é a usada quando um jogo vem sem a coluna temporada).
+export const TEMPORADA_MINIMA = 2026;
+// Quantos jogos disputados uma temporada precisa ter para virar a padrão (o primeiro fim de semana dos estaduais não deixa a
+// página inicial vazia).
+export const JOGOS_PARA_VIRAR = 20;

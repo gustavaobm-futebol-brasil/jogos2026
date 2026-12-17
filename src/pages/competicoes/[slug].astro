@@ -1,0 +1,27 @@
+---
+// Endereços antigos (sem prefixo) de competições que só existem em outra temporada. Depois da virada de ano a temporada padrão passa
+// a ser a nova, e /competicoes/<slug> de uma competição que só houve antes deixaria de existir: este arquivo redireciona para
+// /<ano>/competicoes/<slug>. Enquanto a padrão for a única temporada, não gera página nenhuma.
+import { porCompeticao, TEMPORADAS, PADRAO } from '../../lib/dados.js';
+import { slugComp } from '../../scripts/slug.js';
+
+export function getStaticPaths() {
+  const naPadrao = new Set(porCompeticao(PADRAO).map((c) => slugComp(c.comp)));
+  const vistos = new Set();
+  const rotas = [];
+  for (const ano of TEMPORADAS) {
+    if (ano === PADRAO) continue;
+    for (const c of porCompeticao(ano)) {
+      const slug = slugComp(c.comp);
+      if (naPadrao.has(slug) || vistos.has(slug)) continue;
+      vistos.add(slug);
+      rotas.push({ params: { slug }, props: { ano } });
+    }
+  }
+  return rotas;
+}
+
+const { slug } = Astro.params;
+const { ano } = Astro.props;
+return Astro.redirect(`/${ano}/competicoes/${slug}`);
+---
