@@ -16,8 +16,8 @@ export const BASE = true;
 // item do menu e as páginas de /publico passam a responder como a 404. Os dados ficam onde estão.
 export const PUBLICO = true;
 
-// Nome do site: marca no topo e título das abas. Trocar aqui quando houver um nome sem o ano.
-export const NOME_SITE = 'Jogos 2026';
+// Nome do site: marca no topo e título das abas.
+export const NOME_SITE = 'Público e Renda';
 
 // Temporada mostrada nos endereços sem prefixo (/, /jogos, /clubes...). 'auto' = a mais recente que já tenha JOGOS_PARA_VIRAR jogos
 // disputados: a virada de ano acontece sozinha, no primeiro Job B depois do começo dos estaduais, e a temporada anterior continua em
