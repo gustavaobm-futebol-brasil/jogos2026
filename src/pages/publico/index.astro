@@ -92,7 +92,7 @@ const fmt = new Intl.NumberFormat('pt-BR');
       escolhidos = escolhidos.filter((c) => idx.has(c)).slice(0, MAX);
       const casa = porClube();
       $('f-add').replaceChildren(h('option', { value: '', text: 'Escolha um clube…' }),
-        d.clubes.filter((c) => casa.get(idx.get(c))).map((c) => h('option', { value: c, text: `${c} (${fmtInt.format(casa.get(idx.get(c)).n)} jogos em casa)` })));
+        ...d.clubes.filter((c) => casa.get(idx.get(c))).map((c) => h('option', { value: c, text: `${c} (${fmtInt.format(casa.get(idx.get(c)).n)} jogos em casa)` })));
       $('atalhos').replaceChildren(...PRESETS.map(([nome, cs]) => {
         const b = h('button', { type: 'button', class: 'acao pequeno', text: nome });
         b.addEventListener('click', () => { escolhidos = [...cs]; atualizar(); });

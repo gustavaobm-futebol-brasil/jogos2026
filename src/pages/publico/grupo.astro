@@ -74,7 +74,7 @@ if (!PUBLICO || !temDados) return Astro.redirect('/404');
       D = d;
       idx = new Map(d.clubes.map((c, i) => [c, i]));
       grupo = grupo.filter((c) => idx.has(c));
-      $('f-add').replaceChildren(h('option', { value: '', text: 'Escolha um clube…' }), d.clubes.map((c) => h('option', { value: c, text: c })));
+      $('f-add').replaceChildren(h('option', { value: '', text: 'Escolha um clube…' }), ...d.clubes.map((c) => h('option', { value: c, text: c })));
       atualizar();
     });
     $('f-add').addEventListener('change', () => { const c = $('f-add').value; if (c && !grupo.includes(c)) grupo.push(c); $('f-add').value = ''; atualizar(); });
