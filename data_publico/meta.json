@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-18T13:22:36",
+ "gerado_em": "2026-12-18T13:38:49",
  "anos": [
   1972,
   2025
  ],
  "jogos": 20090,
- "com_publico": 18231,
+ "com_publico": 18230,
  "projetados": 876,
  "portoes_fechados": 283,
  "fontes_por_decada": {
@@ -28,7 +28,7 @@
    "Bola na Área": 802
   },
   "2010": {
-   "CBF": 3660,
+   "CBF": 3659,
    "Outras": 138
   },
   "2020": {
