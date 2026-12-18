@@ -38,6 +38,17 @@ export function jogosCompactos() {
   return { clubes: nomes, escudos, jogos: linhas.map((l) => [Number(l[0]), idx.get(l[2]), idx.get(l[3]), num(l[4]), num(l[5]), CONF[l[6]] ?? 0]) };
 }
 
+/** Explorador de jogos: os dados compactos mais placar, estádio, fase, renda e fonte de cada jogo (data_publico/detalhes.json, na mesma ordem
+ *  do jogos.csv). Cada jogo: [ano, mandante, visitante, público, projeção, confiança, data, gols mandante, gols visitante, estádio, grupo de fase,
+ *  fase, renda, moeda, público total, fonte]; estádio, grupo de fase e fonte são índices das listas de mesmo nome. */
+export function jogosDetalhados() {
+  const d = JSON.parse(ler('detalhes.json') || '{"estadios":[],"fases":[],"fontes":[],"jogos":[]}');
+  if (d.jogos.length !== linhas.length) throw new Error(`data_publico: detalhes.json (${d.jogos.length}) e jogos.csv (${linhas.length}) fora de sincronia; reexporte os dois`);
+  const base = jogosCompactos();
+  return { clubes: base.clubes, escudos: base.escudos, estadios: d.estadios, fases: d.fases, fontes: d.fontes,
+    jogos: base.jogos.map((j, i) => [...j, linhas[i][1], ...d.jogos[i]]) };
+}
+
 /** Cobertura por década para a página "Como é feito": jogos, com público, projetados, portões fechados e sem dado. */
 export function coberturaPorDecada() {
   const por = {};

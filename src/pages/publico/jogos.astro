@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { PUBLICO } from '../../config.js';
+import { meta, temDados } from '../../lib/publico.js';
+
+if (!PUBLICO || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+---
+<BaseLayout titulo="Público: jogo a jogo" descricao="Todos os jogos da Série A do Campeonato Brasileiro de 1972 a 2025: placar, estádio, público, renda e fonte de cada um.">
+  <Secao atual="/publico/jogos" />
+  <h1>Jogo a jogo, de {meta.anos[0]} a {meta.anos[1]}</h1>
+  <p class="lead">Os {fmt.format(meta.jogos)} jogos da Série A, com placar, estádio, público, renda e a fonte do número. Escolha um clube, um confronto, um estádio ou um período.</p>
+
+  <form class="filtros" id="filtros" autocomplete="off" onsubmit="return false">
+    <label>Clube<select id="f-clube"><option value="">Todos</option></select></label>
+    <label>Contra<select id="f-adv" disabled><option value="">Qualquer adversário</option></select></label>
+    <label>Mando do clube
+      <select id="f-mando" disabled><option value="">Em casa ou fora</option><option value="casa">Só como mandante</option><option value="fora">Só como visitante</option></select>
+    </label>
+    <label>Estádio<select id="f-estadio"><option value="">Todos</option></select></label>
+    <label>De<select id="f-de"></select></label>
+    <label>Até<select id="f-ate"></select></label>
+    <label>Fase<select id="f-fase"><option value="">Todas</option></select></label>
+    <label>Público
+      <select id="f-proj"><option value="proj">Confirmado + projeção</option><option value="conf">Só confirmado</option></select>
+    </label>
+    <label>Ordenar por
+      <select id="f-ord">
+        <option value="novos">Mais recentes</option>
+        <option value="antigos">Mais antigos</option>
+        <option value="maior">Maior público</option>
+        <option value="menor">Menor público</option>
+      </select>
+    </label>
+  </form>
+  <p class="pg-limpar"><button type="button" class="acao pequeno" id="limpar">Limpar filtros</button></p>
+
+  <div class="kpis" id="resumo" aria-live="polite"></div>
+  <div class="tabela pg-jogos"><table id="tabela"><tbody><tr><td class="muted">Carregando os jogos…</td></tr></tbody></table></div>
+  <div class="paginacao">
+    <button type="button" class="acao" id="mais" hidden>Mostrar mais</button>
+    <span class="legenda" id="contagem" role="status"></span>
+  </div>
+  <p class="muted small">
+    <b>*</b> público projetado a partir da renda (não é número oficial; veja <a href="/publico/metodologia">como é feito</a>). A renda aparece na moeda da época, sem
+    correção, e por isso não serve para comparar anos diferentes. Os nomes de estádio foram padronizados a partir de várias fontes; grafias raras podem ter escapado.
+  </p>
+
+  <script>
+    import '../../scripts/publico_jogos.js';
+  </script>
+</BaseLayout>

@@ -46,3 +46,26 @@
 .pg-tabela button.link-filtro { font-weight: 600; }
 .pg-cob { color: var(--muted); }
 .pg-secao { margin: 28px 0 8px; font-size: 1.15rem; }
+
+/* explorador jogo a jogo (/publico/jogos) */
+.pg-limpar { margin: 0 0 8px; }
+.pg-jogos td { vertical-align: middle; }
+.pg-jogos .pg-data { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-jogos .pg-placar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.pg-jogos .pg-placar > span { display: flex; align-items: center; }
+.pg-jogos .pg-placar .link-filtro { display: flex; align-items: center; }
+.pg-jogos .pg-mand { justify-content: flex-end; text-align: right; }
+.pg-jogos .pg-jogo > small { text-align: center; }
+.pg-jogos .link-filtro { text-decoration-color: transparent; }
+.pg-jogos .link-filtro:hover { text-decoration-color: var(--accent); }
+@media (max-width: 640px) {
+  .pg-jogos thead { display: none; }
+  .pg-jogos table, .pg-jogos tbody { display: block; }
+  .pg-jogos tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .pg-jogos tr:last-child { border-bottom: 0; }
+  .pg-jogos td { display: block; border: 0; padding: 0; text-align: left; }
+  .pg-jogos .pg-jogo { grid-column: 1 / -1; order: -1; }
+  .pg-jogos td.n { text-align: right; }
+  .pg-jogos .pg-renda { text-align: left; font-size: .85rem; }
+  .pg-jogos .pg-fonte { text-align: right; }
+}
