@@ -1,0 +1,297 @@
+copa,data,fase,a,ga,gb,b,penaltis,media_a,media_b
+2014,2014-06-12,Grupos,Brasil,3,1,Croácia,,123.3,66.0
+2014,2014-06-13,Grupos,México,1,0,Camarões,,69.4,53.3
+2014,2014-06-17,Grupos,Brasil,0,0,México,,123.3,69.4
+2014,2014-06-18,Grupos,Camarões,0,4,Croácia,,53.3,66.0
+2014,2014-06-23,Grupos,Camarões,1,4,Brasil,,53.3,123.3
+2014,2014-06-23,Grupos,Croácia,1,3,México,,66.0,69.4
+2014,2014-06-13,Grupos,Espanha,1,5,Holanda,,177.4,69.9
+2014,2014-06-13,Grupos,Chile,3,1,Austrália,,56.7,26.7
+2014,2014-06-18,Grupos,Austrália,2,3,Holanda,,26.7,69.9
+2014,2014-06-18,Grupos,Espanha,0,2,Chile,,177.4,56.7
+2014,2014-06-23,Grupos,Austrália,0,3,Espanha,,26.7,177.4
+2014,2014-06-23,Grupos,Holanda,2,0,Chile,,69.9,56.7
+2014,2014-06-14,Grupos,Colômbia,3,0,Grécia,,57.5,46.8
+2014,2014-06-14,Grupos,Costa do Marfim,2,1,Japão,,47.5,46.0
+2014,2014-06-19,Grupos,Colômbia,2,1,Costa do Marfim,,57.5,47.5
+2014,2014-06-19,Grupos,Japão,0,0,Grécia,,46.0,46.8
+2014,2014-06-24,Grupos,Japão,1,4,Colômbia,,46.0,57.5
+2014,2014-06-24,Grupos,Grécia,2,1,Costa do Marfim,,46.8,47.5
+2014,2014-06-14,Grupos,Uruguai,1,3,Costa Rica,,60.2,27.4
+2014,2014-06-14,Grupos,Inglaterra,1,2,Itália,,99.8,100.2
+2014,2014-06-19,Grupos,Uruguai,2,1,Inglaterra,,60.2,99.8
+2014,2014-06-20,Grupos,Itália,0,1,Costa Rica,,100.2,27.4
+2014,2014-06-24,Grupos,Itália,0,1,Uruguai,,100.2,60.2
+2014,2014-06-24,Grupos,Costa Rica,0,0,Inglaterra,,27.4,99.8
+2014,2014-06-15,Grupos,Suíça,2,1,Equador,,66.3,36.2
+2014,2014-06-15,Grupos,França,3,0,Honduras,,108.0,17.2
+2014,2014-06-20,Grupos,Suíça,2,5,França,,66.3,108.0
+2014,2014-06-20,Grupos,Honduras,1,2,Equador,,17.2,36.2
+2014,2014-06-25,Grupos,Honduras,0,3,Suíça,,17.2,66.3
+2014,2014-06-25,Grupos,Equador,0,0,França,,36.2,108.0
+2014,2014-06-15,Grupos,Argentina,2,1,Bósnia e Herzegovina,,105.1,45.1
+2014,2014-06-16,Grupos,Irã,0,0,Nigéria,,25.9,32.6
+2014,2014-06-21,Grupos,Argentina,1,0,Irã,,105.1,25.9
+2014,2014-06-21,Grupos,Nigéria,1,0,Bósnia e Herzegovina,,32.6,45.1
+2014,2014-06-25,Grupos,Nigéria,2,3,Argentina,,32.6,105.1
+2014,2014-06-25,Grupos,Bósnia e Herzegovina,3,1,Irã,,45.1,25.9
+2014,2014-06-16,Grupos,Alemanha,4,0,Portugal,,148.4,86.2
+2014,2014-06-16,Grupos,Gana,1,2,Estados Unidos,,42.7,48.2
+2014,2014-06-21,Grupos,Alemanha,2,2,Gana,,148.4,42.7
+2014,2014-06-22,Grupos,Estados Unidos,2,2,Portugal,,48.2,86.2
+2014,2014-06-26,Grupos,Estados Unidos,0,1,Alemanha,,48.2,148.4
+2014,2014-06-26,Grupos,Portugal,2,1,Gana,,86.2,42.7
+2014,2014-06-17,Grupos,Bélgica,2,1,Argélia,,93.3,31.9
+2014,2014-06-17,Grupos,Rússia,1,1,Coreia do Sul,,52.5,37.4
+2014,2014-06-22,Grupos,Bélgica,1,0,Rússia,,93.3,52.5
+2014,2014-06-22,Grupos,Coreia do Sul,2,4,Argélia,,37.4,31.9
+2014,2014-06-26,Grupos,Coreia do Sul,0,1,Bélgica,,37.4,93.3
+2014,2014-06-26,Grupos,Argélia,1,1,Rússia,,31.9,52.5
+2014,2014-06-28,Oitavas,Brasil,1,1,Chile,3-2,123.3,56.7
+2014,2014-06-28,Oitavas,Colômbia,2,0,Uruguai,,57.5,60.2
+2014,2014-06-29,Oitavas,Holanda,2,1,México,,69.9,69.4
+2014,2014-06-29,Oitavas,Costa Rica,1,1,Grécia,5-3,27.4,46.8
+2014,2014-06-30,Oitavas,França,2,0,Nigéria,,108.0,32.6
+2014,2014-06-30,Oitavas,Alemanha,2,1,Argélia,,148.4,31.9
+2014,2014-07-01,Oitavas,Argentina,1,0,Suíça,,105.1,66.3
+2014,2014-07-01,Oitavas,Bélgica,2,1,Estados Unidos,,93.3,48.2
+2014,2014-07-04,Quartas,França,0,1,Alemanha,,108.0,148.4
+2014,2014-07-04,Quartas,Brasil,2,1,Colômbia,,123.3,57.5
+2014,2014-07-05,Quartas,Argentina,1,0,Bélgica,,105.1,93.3
+2014,2014-07-05,Quartas,Holanda,0,0,Costa Rica,4-3,69.9,27.4
+2014,2014-07-08,Semifinal,Brasil,1,7,Alemanha,,123.3,148.4
+2014,2014-07-09,Semifinal,Holanda,0,0,Argentina,2-4,69.9,105.1
+2014,2014-07-12,3º lugar,Brasil,0,3,Holanda,,123.3,69.9
+2014,2014-07-13,Final,Alemanha,1,0,Argentina,,148.4,105.1
+2018,2018-06-14,Grupos,Rússia,5,0,Arábia Saudita,,57.1,25.5
+2018,2018-06-15,Grupos,Egito,0,1,Uruguai,,41.6,77.0
+2018,2018-06-19,Grupos,Rússia,3,1,Egito,,57.1,41.6
+2018,2018-06-20,Grupos,Uruguai,1,0,Arábia Saudita,,77.0,25.5
+2018,2018-06-25,Grupos,Uruguai,3,0,Rússia,,77.0,57.1
+2018,2018-06-25,Grupos,Arábia Saudita,2,1,Egito,,25.5,41.6
+2018,2018-06-15,Grupos,Marrocos,0,1,Irã,,36.7,26.8
+2018,2018-06-15,Grupos,Portugal,3,3,Espanha,,76.2,159.4
+2018,2018-06-20,Grupos,Portugal,1,0,Marrocos,,76.2,36.7
+2018,2018-06-20,Grupos,Irã,0,1,Espanha,,26.8,159.4
+2018,2018-06-25,Grupos,Irã,1,1,Portugal,,26.8,76.2
+2018,2018-06-25,Grupos,Espanha,2,2,Marrocos,,159.4,36.7
+2018,2018-06-16,Grupos,França,2,1,Austrália,,120.3,26.9
+2018,2018-06-16,Grupos,Peru,0,1,Dinamarca,,26.6,61.2
+2018,2018-06-21,Grupos,Dinamarca,1,1,Austrália,,61.2,26.9
+2018,2018-06-21,Grupos,França,1,0,Peru,,120.3,26.6
+2018,2018-06-26,Grupos,Dinamarca,0,0,França,,61.2,120.3
+2018,2018-06-26,Grupos,Austrália,0,2,Peru,,26.9,26.6
+2018,2018-06-16,Grupos,Argentina,1,1,Islândia,,102.0,23.4
+2018,2018-06-16,Grupos,Croácia,2,0,Nigéria,,82.4,30.7
+2018,2018-06-21,Grupos,Argentina,0,3,Croácia,,102.0,82.4
+2018,2018-06-22,Grupos,Nigéria,2,0,Islândia,,30.7,23.4
+2018,2018-06-26,Grupos,Nigéria,1,2,Argentina,,30.7,102.0
+2018,2018-06-26,Grupos,Islândia,1,2,Croácia,,23.4,82.4
+2018,2018-06-17,Grupos,Costa Rica,0,1,Sérvia,,36.1,55.1
+2018,2018-06-17,Grupos,Brasil,1,1,Suíça,,122.3,55.7
+2018,2018-06-22,Grupos,Brasil,2,0,Costa Rica,,122.3,36.1
+2018,2018-06-22,Grupos,Sérvia,1,2,Suíça,,55.1,55.7
+2018,2018-06-27,Grupos,Sérvia,0,2,Brasil,,55.1,122.3
+2018,2018-06-27,Grupos,Suíça,2,2,Costa Rica,,55.7,36.1
+2018,2018-06-17,Grupos,Alemanha,0,1,México,,109.2,56.0
+2018,2018-06-18,Grupos,Suécia,1,0,Coreia do Sul,,44.3,32.1
+2018,2018-06-23,Grupos,Coreia do Sul,1,2,México,,32.1,56.0
+2018,2018-06-23,Grupos,Alemanha,2,1,Suécia,,109.2,44.3
+2018,2018-06-27,Grupos,Coreia do Sul,2,0,Alemanha,,32.1,109.2
+2018,2018-06-27,Grupos,México,0,3,Suécia,,56.0,44.3
+2018,2018-06-18,Grupos,Bélgica,3,0,Panamá,,86.5,13.2
+2018,2018-06-18,Grupos,Tunísia,1,2,Inglaterra,,32.3,89.7
+2018,2018-06-23,Grupos,Bélgica,5,2,Tunísia,,86.5,32.3
+2018,2018-06-24,Grupos,Inglaterra,6,1,Panamá,,89.7,13.2
+2018,2018-06-28,Grupos,Inglaterra,0,1,Bélgica,,89.7,86.5
+2018,2018-06-28,Grupos,Panamá,1,2,Tunísia,,13.2,32.3
+2018,2018-06-19,Grupos,Colômbia,1,2,Japão,,59.2,44.9
+2018,2018-06-19,Grupos,Polônia,1,2,Senegal,,53.3,42.9
+2018,2018-06-24,Grupos,Japão,2,2,Senegal,,44.9,42.9
+2018,2018-06-24,Grupos,Polônia,0,3,Colômbia,,53.3,59.2
+2018,2018-06-28,Grupos,Japão,0,1,Polônia,,44.9,53.3
+2018,2018-06-28,Grupos,Senegal,0,1,Colômbia,,42.9,59.2
+2018,2018-06-30,Oitavas,França,4,3,Argentina,,120.3,102.0
+2018,2018-06-30,Oitavas,Uruguai,2,1,Portugal,,77.0,76.2
+2018,2018-07-01,Oitavas,Espanha,1,1,Rússia,3-4,159.4,57.1
+2018,2018-07-01,Oitavas,Croácia,1,1,Dinamarca,3-2,82.4,61.2
+2018,2018-07-02,Oitavas,Brasil,2,0,México,,122.3,56.0
+2018,2018-07-02,Oitavas,Bélgica,3,2,Japão,,86.5,44.9
+2018,2018-07-03,Oitavas,Suécia,1,0,Suíça,,44.3,55.7
+2018,2018-07-03,Oitavas,Colômbia,1,1,Inglaterra,3-4,59.2,89.7
+2018,2018-07-06,Quartas,Uruguai,0,2,França,,77.0,120.3
+2018,2018-07-06,Quartas,Brasil,1,2,Bélgica,,122.3,86.5
+2018,2018-07-07,Quartas,Suécia,0,2,Inglaterra,,44.3,89.7
+2018,2018-07-07,Quartas,Rússia,2,2,Croácia,3-4,57.1,82.4
+2018,2018-07-10,Semifinal,França,1,0,Bélgica,,120.3,86.5
+2018,2018-07-11,Semifinal,Croácia,2,1,Inglaterra,,82.4,89.7
+2018,2018-07-14,3º lugar,Bélgica,2,0,Inglaterra,,86.5,89.7
+2018,2018-07-15,Final,França,4,2,Croácia,,120.3,82.4
+2022,2022-11-20,Grupos,Catar,0,2,Equador,,16.0,34.3
+2022,2022-11-21,Grupos,Senegal,0,2,Holanda,,51.4,91.0
+2022,2022-11-25,Grupos,Catar,1,3,Senegal,,16.0,51.4
+2022,2022-11-25,Grupos,Holanda,1,1,Equador,,91.0,34.3
+2022,2022-11-29,Grupos,Equador,1,2,Senegal,,34.3,51.4
+2022,2022-11-29,Grupos,Holanda,2,0,Catar,,91.0,16.0
+2022,2022-11-21,Grupos,Inglaterra,6,2,Irã,,150.0,26.3
+2022,2022-11-21,Grupos,Estados Unidos,1,1,País de Gales,,57.2,42.1
+2022,2022-11-25,Grupos,País de Gales,0,2,Irã,,42.1,26.3
+2022,2022-11-25,Grupos,Inglaterra,0,0,Estados Unidos,,150.0,57.2
+2022,2022-11-29,Grupos,País de Gales,0,3,Inglaterra,,42.1,150.0
+2022,2022-11-29,Grupos,Irã,0,1,Estados Unidos,,26.3,57.2
+2022,2022-11-22,Grupos,Argentina,1,2,Arábia Saudita,,103.1,25.9
+2022,2022-11-22,Grupos,México,0,0,Polônia,,64.2,53.2
+2022,2022-11-26,Grupos,Polônia,2,0,Arábia Saudita,,53.2,25.9
+2022,2022-11-26,Grupos,Argentina,2,0,México,,103.1,64.2
+2022,2022-11-30,Grupos,Polônia,0,2,Argentina,,53.2,103.1
+2022,2022-11-30,Grupos,Arábia Saudita,1,2,México,,25.9,64.2
+2022,2022-11-22,Grupos,Dinamarca,0,0,Tunísia,,67.4,25.8
+2022,2022-11-22,Grupos,França,4,1,Austrália,,122.6,17.6
+2022,2022-11-26,Grupos,Tunísia,0,1,Austrália,,25.8,17.6
+2022,2022-11-26,Grupos,França,2,1,Dinamarca,,122.6,67.4
+2022,2022-11-30,Grupos,Austrália,1,0,Dinamarca,,17.6,67.4
+2022,2022-11-30,Grupos,Tunísia,1,0,França,,25.8,122.6
+2022,2022-11-23,Grupos,Alemanha,1,2,Japão,,119.4,46.5
+2022,2022-11-23,Grupos,Espanha,7,0,Costa Rica,,124.7,15.3
+2022,2022-11-27,Grupos,Japão,0,1,Costa Rica,,46.5,15.3
+2022,2022-11-27,Grupos,Espanha,1,1,Alemanha,,124.7,119.4
+2022,2022-12-01,Grupos,Japão,2,1,Espanha,,46.5,124.7
+2022,2022-12-01,Grupos,Costa Rica,2,4,Alemanha,,15.3,119.4
+2022,2022-11-23,Grupos,Marrocos,0,0,Croácia,,59.0,77.6
+2022,2022-11-23,Grupos,Bélgica,1,0,Canadá,,90.5,39.8
+2022,2022-11-27,Grupos,Bélgica,0,2,Marrocos,,90.5,59.0
+2022,2022-11-27,Grupos,Croácia,4,1,Canadá,,77.6,39.8
+2022,2022-12-01,Grupos,Croácia,0,0,Bélgica,,77.6,90.5
+2022,2022-12-01,Grupos,Canadá,1,2,Marrocos,,39.8,59.0
+2022,2022-11-24,Grupos,Suíça,1,0,Camarões,,66.0,33.5
+2022,2022-11-24,Grupos,Brasil,2,0,Sérvia,,146.3,61.3
+2022,2022-11-28,Grupos,Camarões,3,3,Sérvia,,33.5,61.3
+2022,2022-11-28,Grupos,Brasil,1,0,Suíça,,146.3,66.0
+2022,2022-12-02,Grupos,Sérvia,2,3,Suíça,,61.3,66.0
+2022,2022-12-02,Grupos,Camarões,1,0,Brasil,,33.5,146.3
+2022,2022-11-24,Grupos,Uruguai,0,0,Coreia do Sul,,67.6,41.0
+2022,2022-11-24,Grupos,Portugal,3,2,Gana,,124.2,40.0
+2022,2022-11-28,Grupos,Coreia do Sul,2,3,Gana,,41.0,40.0
+2022,2022-11-28,Grupos,Portugal,2,0,Uruguai,,124.2,67.6
+2022,2022-12-02,Grupos,Gana,0,2,Uruguai,,40.0,67.6
+2022,2022-12-02,Grupos,Coreia do Sul,2,1,Portugal,,41.0,124.2
+2022,2022-12-03,Oitavas,Holanda,3,1,Estados Unidos,,91.0,57.2
+2022,2022-12-03,Oitavas,Argentina,2,1,Austrália,,103.1,17.6
+2022,2022-12-04,Oitavas,França,3,1,Polônia,,122.6,53.2
+2022,2022-12-04,Oitavas,Inglaterra,3,0,Senegal,,150.0,51.4
+2022,2022-12-05,Oitavas,Japão,1,1,Croácia,1-3,46.5,77.6
+2022,2022-12-05,Oitavas,Brasil,4,1,Coreia do Sul,,146.3,41.0
+2022,2022-12-06,Oitavas,Marrocos,0,0,Espanha,3-0,59.0,124.7
+2022,2022-12-06,Oitavas,Portugal,6,1,Suíça,,124.2,66.0
+2022,2022-12-09,Quartas,Croácia,1,1,Brasil,4-2,77.6,146.3
+2022,2022-12-09,Quartas,Holanda,2,2,Argentina,3-4,91.0,103.1
+2022,2022-12-10,Quartas,Marrocos,1,0,Portugal,,59.0,124.2
+2022,2022-12-10,Quartas,Inglaterra,1,2,França,,150.0,122.6
+2022,2022-12-13,Semifinal,Argentina,3,0,Croácia,,103.1,77.6
+2022,2022-12-14,Semifinal,França,2,0,Marrocos,,122.6,59.0
+2022,2022-12-17,3º lugar,Croácia,2,1,Marrocos,,77.6,59.0
+2022,2022-12-18,Final,Argentina,3,3,França,4-2,103.1,122.6
+2026,2026-06-11,Grupos,México,2,0,África do Sul,,52.6,29.7
+2026,2026-06-11,Grupos,Coreia do Sul,2,1,Tchéquia,,44.2,61.1
+2026,2026-06-18,Grupos,Tchéquia,1,1,África do Sul,,61.1,29.7
+2026,2026-06-18,Grupos,México,1,0,Coreia do Sul,,52.6,44.2
+2026,2026-06-24,Grupos,Tchéquia,0,3,México,,61.1,52.6
+2026,2026-06-24,Grupos,África do Sul,1,0,Coreia do Sul,,29.7,44.2
+2026,2026-06-12,Grupos,Canadá,1,1,Bósnia e Herzegovina,,42.2,40.1
+2026,2026-06-13,Grupos,Catar,1,1,Suíça,,12.0,68.0
+2026,2026-06-18,Grupos,Suíça,4,1,Bósnia e Herzegovina,,68.0,40.1
+2026,2026-06-18,Grupos,Canadá,6,0,Catar,,42.2,12.0
+2026,2026-06-24,Grupos,Suíça,2,1,Canadá,,68.0,42.2
+2026,2026-06-24,Grupos,Bósnia e Herzegovina,3,1,Catar,,40.1,12.0
+2026,2026-06-13,Grupos,Brasil,1,1,Marrocos,,110.0,59.8
+2026,2026-06-13,Grupos,Haiti,0,1,Escócia,,19.1,44.0
+2026,2026-06-19,Grupos,Escócia,0,1,Marrocos,,44.0,59.8
+2026,2026-06-19,Grupos,Brasil,3,0,Haiti,,110.0,19.1
+2026,2026-06-24,Grupos,Escócia,0,3,Brasil,,44.0,110.0
+2026,2026-06-24,Grupos,Marrocos,4,2,Haiti,,59.8,19.1
+2026,2026-06-12,Grupos,Estados Unidos,4,1,Paraguai,,66.8,43.1
+2026,2026-06-13,Grupos,Austrália,2,0,Turquia,,23.5,73.2
+2026,2026-06-19,Grupos,Estados Unidos,2,0,Austrália,,66.8,23.5
+2026,2026-06-19,Grupos,Turquia,0,1,Paraguai,,73.2,43.1
+2026,2026-06-25,Grupos,Turquia,3,2,Estados Unidos,,73.2,66.8
+2026,2026-06-25,Grupos,Paraguai,0,0,Austrália,,43.1,23.5
+2026,2026-06-14,Grupos,Alemanha,7,1,Curaçao,,133.9,17.3
+2026,2026-06-14,Grupos,Costa do Marfim,1,0,Equador,,57.4,62.2
+2026,2026-06-20,Grupos,Alemanha,2,1,Costa do Marfim,,133.9,57.4
+2026,2026-06-20,Grupos,Equador,0,0,Curaçao,,62.2,17.3
+2026,2026-06-25,Grupos,Curaçao,0,2,Costa do Marfim,,17.3,57.4
+2026,2026-06-25,Grupos,Equador,2,1,Alemanha,,62.2,133.9
+2026,2026-06-14,Grupos,Holanda,2,2,Japão,,115.3,50.5
+2026,2026-06-14,Grupos,Suécia,5,1,Tunísia,,62.1,26.0
+2026,2026-06-20,Grupos,Holanda,5,1,Suécia,,115.3,62.1
+2026,2026-06-20,Grupos,Tunísia,0,4,Japão,,26.0,50.5
+2026,2026-06-25,Grupos,Japão,1,1,Suécia,,50.5,62.1
+2026,2026-06-25,Grupos,Tunísia,1,3,Holanda,,26.0,115.3
+2026,2026-06-15,Grupos,Bélgica,1,1,Egito,,105.9,49.3
+2026,2026-06-15,Grupos,Irã,2,2,Nova Zelândia,,20.8,20.3
+2026,2026-06-21,Grupos,Bélgica,0,0,Irã,,105.9,20.8
+2026,2026-06-21,Grupos,Nova Zelândia,1,3,Egito,,20.3,49.3
+2026,2026-06-26,Grupos,Egito,1,1,Irã,,49.3,20.8
+2026,2026-06-26,Grupos,Nova Zelândia,1,5,Bélgica,,20.3,105.9
+2026,2026-06-15,Grupos,Espanha,0,0,Cabo Verde,,130.4,26.2
+2026,2026-06-15,Grupos,Arábia Saudita,1,1,Uruguai,,30.2,74.5
+2026,2026-06-21,Grupos,Espanha,4,0,Arábia Saudita,,130.4,30.2
+2026,2026-06-21,Grupos,Uruguai,2,2,Cabo Verde,,74.5,26.2
+2026,2026-06-26,Grupos,Cabo Verde,0,0,Arábia Saudita,,26.2,30.2
+2026,2026-06-26,Grupos,Uruguai,0,1,Espanha,,74.5,130.4
+2026,2026-06-16,Grupos,França,3,1,Senegal,,152.8,61.3
+2026,2026-06-16,Grupos,Iraque,1,4,Noruega,,14.3,78.0
+2026,2026-06-22,Grupos,França,3,0,Iraque,,152.8,14.3
+2026,2026-06-22,Grupos,Noruega,3,2,Senegal,,78.0,61.3
+2026,2026-06-26,Grupos,Noruega,1,4,França,,78.0,152.8
+2026,2026-06-26,Grupos,Senegal,5,0,Iraque,,61.3,14.3
+2026,2026-06-16,Grupos,Argentina,3,0,Argélia,,106.9,49.0
+2026,2026-06-16,Grupos,Áustria,3,1,Jordânia,,56.9,11.1
+2026,2026-06-22,Grupos,Argentina,2,0,Áustria,,106.9,56.9
+2026,2026-06-22,Grupos,Jordânia,1,2,Argélia,,11.1,49.0
+2026,2026-06-27,Grupos,Argélia,3,3,Áustria,,49.0,56.9
+2026,2026-06-27,Grupos,Jordânia,1,3,Argentina,,11.1,106.9
+2026,2026-06-17,Grupos,Portugal,1,1,RD Congo,,123.8,38.5
+2026,2026-06-17,Grupos,Uzbequistão,1,3,Colômbia,,17.1,67.8
+2026,2026-06-23,Grupos,Portugal,5,0,Uzbequistão,,123.8,17.1
+2026,2026-06-23,Grupos,Colômbia,1,0,RD Congo,,67.8,38.5
+2026,2026-06-27,Grupos,Colômbia,0,0,Portugal,,67.8,123.8
+2026,2026-06-27,Grupos,RD Congo,3,1,Uzbequistão,,38.5,17.1
+2026,2026-06-17,Grupos,Inglaterra,4,2,Croácia,,138.3,75.2
+2026,2026-06-17,Grupos,Gana,1,0,Panamá,,47.6,21.5
+2026,2026-06-23,Grupos,Inglaterra,0,0,Gana,,138.3,47.6
+2026,2026-06-23,Grupos,Panamá,0,1,Croácia,,21.5,75.2
+2026,2026-06-27,Grupos,Panamá,0,2,Inglaterra,,21.5,138.3
+2026,2026-06-27,Grupos,Croácia,2,1,Gana,,75.2,47.6
+2026,2026-06-28,16 avos,África do Sul,0,1,Canadá,,29.7,42.2
+2026,2026-06-29,16 avos,Alemanha,1,1,Paraguai,3-4,133.9,43.1
+2026,2026-06-29,16 avos,Holanda,1,1,Marrocos,2-3,115.3,59.8
+2026,2026-06-29,16 avos,Brasil,2,1,Japão,,110.0,50.5
+2026,2026-06-30,16 avos,França,3,0,Suécia,,152.8,62.1
+2026,2026-06-30,16 avos,Costa do Marfim,1,2,Noruega,,57.4,78.0
+2026,2026-06-30,16 avos,México,2,0,Equador,,52.6,62.2
+2026,2026-07-01,16 avos,Inglaterra,2,1,RD Congo,,138.3,38.5
+2026,2026-07-01,16 avos,Estados Unidos,2,0,Bósnia e Herzegovina,,66.8,40.1
+2026,2026-07-01,16 avos,Bélgica,3,2,Senegal,,105.9,61.3
+2026,2026-07-02,16 avos,Portugal,2,1,Croácia,,123.8,75.2
+2026,2026-07-02,16 avos,Espanha,3,0,Áustria,,130.4,56.9
+2026,2026-07-02,16 avos,Suíça,2,0,Argélia,,68.0,49.0
+2026,2026-07-03,16 avos,Argentina,3,2,Cabo Verde,,106.9,26.2
+2026,2026-07-03,16 avos,Colômbia,1,0,Gana,,67.8,47.6
+2026,2026-07-03,16 avos,Austrália,1,1,Egito,2-4,23.5,49.3
+2026,2026-07-04,Oitavas,Paraguai,0,1,França,,43.1,152.8
+2026,2026-07-04,Oitavas,Canadá,0,3,Marrocos,,42.2,59.8
+2026,2026-07-05,Oitavas,Brasil,1,2,Noruega,,110.0,78.0
+2026,2026-07-05,Oitavas,México,2,3,Inglaterra,,52.6,138.3
+2026,2026-07-06,Oitavas,Portugal,0,1,Espanha,,123.8,130.4
+2026,2026-07-06,Oitavas,Estados Unidos,1,4,Bélgica,,66.8,105.9
+2026,2026-07-07,Oitavas,Argentina,3,2,Egito,,106.9,49.3
+2026,2026-07-07,Oitavas,Suíça,0,0,Colômbia,4-3,68.0,67.8
+2026,2026-07-09,Quartas,França,2,0,Marrocos,,152.8,59.8
+2026,2026-07-10,Quartas,Espanha,2,1,Bélgica,,130.4,105.9
+2026,2026-07-11,Quartas,Noruega,1,2,Inglaterra,,78.0,138.3
+2026,2026-07-11,Quartas,Argentina,3,1,Suíça,,106.9,68.0
+2026,2026-07-14,Semifinal,França,0,2,Espanha,,152.8,130.4
+2026,2026-07-15,Semifinal,Inglaterra,1,2,Argentina,,138.3,106.9
+2026,2026-07-18,3º lugar,França,4,6,Inglaterra,,152.8,138.3
+2026,2026-07-19,Final,Espanha,1,0,Argentina,,130.4,106.9

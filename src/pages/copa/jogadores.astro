@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { COPA } from '../../config.js';
+import { meta, temDados, resumo } from '../../lib/copa.js';
+
+if (!COPA || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+const r = resumo();
+---
+<BaseLayout titulo="Copa do Mundo: jogadores" descricao="Os pontos de cada convocado das Copas de 2014 a 2026 pela carreira de clube nos 24 meses antes do torneio.">
+  <Secao atual="/copa/jogadores" />
+  <h1>Os {fmt.format(r.jogadores)} convocados</h1>
+  <p class="lead">Pontos de cada jogador pelos jogos de clube nos 24 meses antes da Copa. Jogos pela seleção aparecem à parte e não entram nos pontos.</p>
+
+  <form class="filtros" autocomplete="off" onsubmit="return false">
+    <label>Copa<select id="f-copa"></select></label>
+    <label>Seleção<select id="f-sel"></select></label>
+    <label>Posição<select id="f-pos"><option value="">Todas</option><option value="GOL">Goleiros</option><option value="DEF">Defensores</option><option value="MEI">Meio-campistas</option><option value="ATA">Atacantes</option></select></label>
+    <label>Buscar jogador ou clube<input type="search" id="f-busca" placeholder="ex.: Casemiro" /></label>
+  </form>
+
+  <div class="tabela cp-tabela"><table id="tabela"></table></div>
+  <p class="legenda" id="nota" role="status"></p>
+  <p><button type="button" class="acao" id="mais" hidden>Mostrar mais</button></p>
+
+  <script>
+    import { carregar, opcoes, J, f1, f0, h } from '../../scripts/copa.js';
+    import { semAcento } from '../../scripts/util.js';
+    const $ = (id) => document.getElementById(id);
+    const url = new URL(location.href);
+    const PASSO = 100;
+    const COLS = [['#', 'n', null], ['Jogador', '', J.NOME], ['Seleção', '', J.SEL], ['Copa', 'n', J.COPA], ['Pos.', '', J.POS], ['Clube na Copa', '', J.CLUBE],
+      ['Jogos', 'n', J.JOGOS], ['Minutos', 'n', J.MIN], ['Pontos', 'n', J.PTS], ['Por 90 min', 'n', J.P90], ['Jogos pela seleção', 'n', J.JSEL]];
+    let ord = J.PTS, dir = -1, mostrar = PASSO;
+
+    carregar().then((d) => {
+      opcoes($('f-copa'), [['', 'Todas'], ...[...d.copas].reverse().map((c) => [c, String(c)])], url.searchParams.get('copa') ?? String(d.copas.at(-1)));
+      opcoes($('f-sel'), [['', 'Todas'], ...d.selecoes.map((x) => [x, x])], url.searchParams.get('sel') ?? '');
+      $('f-pos').value = url.searchParams.get('pos') ?? '';
+      const busca = d.jog.map((j) => semAcento(`${j[J.NOME]} ${j[J.CLUBE]}`));
+
+      function desenhar() {
+        const c = $('f-copa').value, sel = $('f-sel').value, pos = $('f-pos').value, q = semAcento($('f-busca').value.trim());
+        const ls = d.jog.map((j, i) => [j, i]).filter(([j, i]) => (!c || j[J.COPA] === Number(c)) && (!sel || j[J.SEL] === sel) && (!pos || j[J.POS] === pos) && (!q || busca[i].includes(q)))
+          .map(([j]) => j).sort((a, b) => {
+            const x = a[ord], y = b[ord];
+            return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR')) * dir || b[J.PTS] - a[J.PTS];
+          });
+        $('tabela').replaceChildren(
+          h('thead', null, h('tr', null, COLS.map(([t, cl, k]) => h('th', { class: `${cl}${k === ord ? (dir > 0 ? ' asc' : ' desc') : ''}`, text: t, 'data-ord': k == null ? null : '',
+            onclick: k == null ? null : () => { if (ord === k) dir = -dir; else { ord = k; dir = typeof d.jog[0][k] === 'number' ? -1 : 1; } desenhar(); } })))),
+          h('tbody', null, ls.slice(0, mostrar).map((j, i) => h('tr', null,
+            h('td', { class: 'n', text: String(i + 1) }), h('td', { text: j[J.NOME] }), h('td', { text: j[J.SEL] }), h('td', { class: 'n', text: String(j[J.COPA]) }),
+            h('td', { text: j[J.POS] }), h('td', { text: j[J.CLUBE] }), h('td', { class: 'n', text: f0.format(j[J.JOGOS]) }), h('td', { class: 'n', text: f0.format(j[J.MIN]) }),
+            h('td', { class: 'n', text: f1.format(j[J.PTS]) }), h('td', { class: 'n', text: j[J.MIN] ? f1.format(j[J.P90]) : '—' }), h('td', { class: 'n', text: f0.format(j[J.JSEL]) })))));
+        $('nota').textContent = `${f0.format(ls.length)} ${ls.length === 1 ? 'jogador' : 'jogadores'}${ls.length > mostrar ? `; mostrando os ${f0.format(mostrar)} primeiros` : ''}. Clique no cabeçalho para ordenar.`;
+        $('mais').hidden = ls.length <= mostrar;
+      }
+      const salvar = () => {
+        const u = new URL(location.href);
+        for (const [k, id] of [['copa', 'f-copa'], ['sel', 'f-sel'], ['pos', 'f-pos']]) u.searchParams.set(k, $(id).value);
+        history.replaceState(null, '', u);
+      };
+      ['f-copa', 'f-sel', 'f-pos'].forEach((id) => $(id).addEventListener('change', () => { mostrar = PASSO; desenhar(); salvar(); }));
+      $('f-busca').addEventListener('input', () => { mostrar = PASSO; desenhar(); });
+      $('mais').addEventListener('click', () => { mostrar += PASSO * 5; desenhar(); });
+      desenhar();
+    });
+  </script>
+</BaseLayout>

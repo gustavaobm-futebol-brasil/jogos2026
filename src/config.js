@@ -16,6 +16,10 @@ export const BASE = true;
 // item do menu e as páginas de /publico passam a responder como a 404. Os dados ficam onde estão.
 export const PUBLICO = true;
 
+// Interruptor da seção Copa do Mundo (pontos dos convocados de 2014 a 2026 pela carreira de clube: src/pages/copa/, dados em data_copa/). `false`
+// tira o item do menu e as páginas de /copa passam a responder como a 404. Os dados ficam onde estão.
+export const COPA = true;
+
 // Nome do site: marca no topo e título das abas.
 export const NOME_SITE = 'Público e Renda';
 

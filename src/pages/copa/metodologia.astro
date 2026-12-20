@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { COPA } from '../../config.js';
+import { meta, temDados, resumo } from '../../lib/copa.js';
+
+if (!COPA || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+const r = resumo();
+const dataGerado = meta.gerado_em ? meta.gerado_em.split('-').reverse().join('/') : '';
+---
+<BaseLayout titulo="Copa do Mundo: como é feito" descricao="Como os convocados das Copas de 2014 a 2026 foram pontuados pela carreira de clube: fontes, pesos e limitações.">
+  <Secao atual="/copa/metodologia" />
+  <h1>Como é feito</h1>
+  <div class="prosa">
+    <p class="lead">A pergunta: pelo que os convocados jogaram nos clubes antes da Copa, qual seleção chegou mais forte?</p>
+
+    <h2>Quem entra</h2>
+    <p>
+      Todos os convocados das Copas de {meta.copas.join(', ').replace(/, (\d+)$/, ' e $1')}, pelas listas oficiais publicadas na Wikipédia em inglês. Cada jogador foi
+      ligado ao seu perfil no Transfermarkt pelo elenco da seleção, pelo nome e pela data de nascimento; os poucos casos em que as datas não batiam foram resolvidos à mão.
+      Todos os {fmt.format(r.jogadores)} convocados têm perfil.
+    </p>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Copa</th><th class="n">Seleções</th><th class="n">Convocados</th><th>Jogos de clube contados</th></tr></thead>
+        <tbody>
+          {meta.copas.map((c) => (
+            <tr><td>{c}</td><td class="n">{r.porCopa[c].selecoes}</td><td class="n">{fmt.format(r.porCopa[c].jogadores)}</td><td>de {meta.janela[c]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pontos de um jogador</h2>
+    <p>
+      Conta cada jogo de clube nos 24 meses que terminam na véspera da Copa. Cada jogo vale o seu <b>peso</b> vezes a fração do jogo que o jogador ficou em campo:
+      90 minutos ou mais valem o peso inteiro; 45 minutos, a metade. Os pontos do jogador são a soma.
+    </p>
+    <ul>
+      <li><b>Jogos de base</b> (sub-21, sub-23, times B e de reservas em competições de base) valem zero.</li>
+      <li><b>Jogos pela seleção</b> não entram nos pontos. Aparecem à parte, na página de jogadores.</li>
+    </ul>
+
+    <h2>O peso de um jogo</h2>
+    <p>É o produto de três partes:</p>
+    <ol>
+      <li>
+        <b>A força da liga.</b> Vem do coeficiente da confederação (UEFA, Conmebol, Concacaf, CAF e AFC) na versão que valia na véspera de cada Copa.
+        A liga mais forte de cada confederação tem um valor fixo: Inglaterra ou Espanha (a 1ª da UEFA) 2; Brasil 1; México 1; a 1ª da Ásia e a 1ª da África 0,6.
+        As demais ligas valem em proporção ao coeficiente, com piso de 0,05. Cada divisão abaixo vale a metade da de cima.
+      </li>
+      <li>
+        <b>A campanha do clube.</b> Os pontos por jogo do clube no campeonato, divididos pelos do 3º colocado da 1ª divisão (ou do 1º, nas divisões de baixo).
+        Um jogo do líder vale um pouco mais que o peso da liga; um jogo do lanterna, bem menos. Jogos de copa nacional valem como um jogo do 6º colocado da 1ª divisão.
+      </li>
+      <li>
+        <b>As copas continentais.</b> Um jogo de Liga dos Campeões ou de Libertadores vale o peso da liga do clube, vezes a campanha do clube nela, vezes 2.
+        As copas continentais secundárias multiplicam por menos (1,5 e 0,8), e o Mundial de Clubes por 2,5.
+      </li>
+    </ol>
+    <p>
+      Exemplo: na temporada em que foi 2º em Portugal, com 2,35 pontos por jogo, contra 2,12 do 3º colocado, um jogo do Benfica na Liga dos Campeões valia
+      1,27 (Portugal) × 1,11 (campanha) × 2 = 2,83.
+    </p>
+
+    <h2>Coeficientes que precisaram ser calculados</h2>
+    <ul>
+      <li><b>América do Sul em 2014 e 2022:</b> a Conmebol não publicava um ranking de países que servisse. O índice foi calculado pela fórmula do ranking de clubes
+        da Conmebol, com as Libertadores dos dez anos anteriores. Conferido contra o ranking oficial de 2018, o cálculo ficou muito próximo.</li>
+      <li><b>Ásia em 2014:</b> o primeiro ranking da AFC feito só com resultados é de dezembro de 2014, seis meses depois da Copa. Foi usado esse mesmo.</li>
+      <li><b>Concacaf:</b> pela campanha dos clubes de cada país nas últimas cinco Copas dos Campeões, como no ranking da CAF. Clubes canadenses da MLS contam como MLS.</li>
+    </ul>
+
+    <h2>Pontuação x resultado</h2>
+    <p>
+      A <b>posição esperada</b> é a colocação da seleção pela média de pontos dos convocados. A <b>posição final</b> é a da classificação oficial da FIFA
+      (os eliminados na mesma fase são ordenados por pontos, saldo e gols marcados). Os placares vêm da base aberta openfootball e as campanhas foram conferidas
+      com a classificação da FIFA na Wikipédia. Jogo decidido nos pênaltis conta como empate, como faz a FIFA.
+    </p>
+
+    <h2>Limites</h2>
+    <ul>
+      <li>Os pontos medem quanto e onde o jogador jogou, não a qualidade das atuações. Um reserva de time grande pode valer menos que um titular de time médio.</li>
+      <li>O Transfermarkt não tem os jogos de algumas ligas: Camarões (2014 e 2022), Costa do Marfim e Paraguai (2014), e tem só parte dos de Honduras (2014). Quem jogava nessas ligas tem pontos menores do que deveria.</li>
+      <li>Em 2018, o índice da América do Sul considera só a Libertadores.</li>
+      <li>Em 2014 e 2018 as seleções levaram 23 jogadores; desde 2022, 26. Compare as Copas pela média, não pela soma.</li>
+      <li>A divisão em quartis usa o ponto médio entre a última seleção de um quartil e a primeira do seguinte. Quando duas seleções vizinhas estão separadas por menos de um ponto, a troca de quartil não indica diferença real.</li>
+    </ul>
+    <p class="legenda">Dados gerados em {dataGerado}. Só os totais de cada jogador estão publicados; a lista de jogos de clube fica fora do site.</p>
+  </div>
+</BaseLayout>

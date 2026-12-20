@@ -1,0 +1,14 @@
+---
+// Abas da seção Copa do Mundo (componente: o "_" no nome tira este arquivo das rotas).
+import '../../styles/copa.css';
+const { atual } = Astro.props;
+const abas = [
+  ['/copa', 'Seleções'],
+  ['/copa/resultado', 'Pontuação x resultado'],
+  ['/copa/jogadores', 'Jogadores'],
+  ['/copa/metodologia', 'Como é feito'],
+];
+---
+<nav class="cp-abas" aria-label="Seção Copa do Mundo">
+  {abas.map(([href, nome]) => <a href={href} aria-current={atual === href ? 'page' : undefined}>{nome}</a>)}
+</nav>

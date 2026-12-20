@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { meta, TEMPORADAS, PADRAO } from '../lib/dados.js';
-import { BASE, PUBLICO, NOME_SITE } from '../config.js';
+import { BASE, PUBLICO, COPA, NOME_SITE } from '../config.js';
 import { prefixoDe } from '../scripts/temporada.js';
 const { titulo, ano, prefixo = '', descricao = 'Público e financeiro dos jogos do futebol brasileiro, extraídos de súmulas e borderôs das federações.' } = Astro.props;
 const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -19,6 +19,7 @@ const nav = [
   [`${prefixo}/clubes`, 'Clubes'],
   ...(BASE ? [['/base', 'Base']] : []),
   ...(PUBLICO ? [['/publico', 'Público Histórico']] : []),
+  ...(COPA ? [['/copa', 'Copa do Mundo']] : []),
   ['/ensaios', 'Ensaios'],
   ['/metodologia', 'Metodologia'],
 ];

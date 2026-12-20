@@ -1,0 +1,145 @@
+copa,selecao,convocados,media,soma,top11,jogos,minutos,posicao_esperada,posicao_final,fase_esperada,fase_final
+2014,Espanha,23,177.4,4081.1,2258.1,2064,160200,1,23,final,fase de grupos
+2014,Alemanha,23,148.4,3413.3,2284.6,1852,147047,2,1,final,final
+2014,Brasil,23,123.3,2835.2,1785.4,1926,156407,3,4,semifinal,semifinal
+2014,França,23,108.0,2484.4,1605.4,1813,146873,4,7,semifinal,quartas
+2014,Argentina,23,105.1,2418.0,1707.5,1740,138540,5,2,quartas,final
+2014,Itália,23,100.2,2305.3,1534.0,1750,140190,6,22,quartas,fase de grupos
+2014,Inglaterra,23,99.8,2295.1,1417.8,1707,131690,7,26,quartas,fase de grupos
+2014,Bélgica,23,93.3,2146.4,1398.4,1652,128735,8,6,quartas,quartas
+2014,Portugal,23,86.2,1981.8,1394.9,1565,124009,9,18,oitavas,fase de grupos
+2014,Holanda,23,69.9,1607.2,999.3,1551,125755,10,3,oitavas,semifinal
+2014,México,23,69.4,1596.7,927.0,1728,136785,11,10,oitavas,oitavas
+2014,Suíça,23,66.3,1524.9,987.5,1616,123145,12,11,oitavas,oitavas
+2014,Croácia,23,66.0,1518.9,1071.0,1582,120463,13,19,oitavas,fase de grupos
+2014,Uruguai,23,60.2,1383.6,1099.5,1318,98638,14,12,oitavas,oitavas
+2014,Colômbia,23,57.5,1321.9,894.9,1631,129822,15,5,oitavas,quartas
+2014,Chile,23,56.7,1303.7,935.1,1686,131191,16,9,oitavas,oitavas
+2014,Camarões,23,53.3,1226.7,937.8,1363,107387,17,32,fase de grupos,fase de grupos
+2014,Rússia,23,52.5,1207.6,762.4,1358,110264,18,24,fase de grupos,fase de grupos
+2014,Estados Unidos,23,48.2,1108.1,708.2,1479,120406,19,15,fase de grupos,oitavas
+2014,Costa do Marfim,23,47.5,1092.3,796.0,1331,103118,20,21,fase de grupos,fase de grupos
+2014,Grécia,23,46.8,1076.8,691.2,1463,111931,21,13,fase de grupos,oitavas
+2014,Japão,23,46.0,1058.8,728.8,1658,138038,22,29,fase de grupos,fase de grupos
+2014,Bósnia e Herzegovina,23,45.1,1037.6,779.7,1431,112270,23,20,fase de grupos,fase de grupos
+2014,Gana,23,42.7,982.2,784.0,1236,91451,24,25,fase de grupos,fase de grupos
+2014,Coreia do Sul,23,37.4,859.2,609.5,1420,109075,25,27,fase de grupos,fase de grupos
+2014,Equador,23,36.2,832.3,611.0,1709,136186,26,17,fase de grupos,fase de grupos
+2014,Nigéria,23,32.6,749.7,620.4,1119,80509,27,16,fase de grupos,oitavas
+2014,Argélia,23,31.9,734.2,535.4,1178,89058,28,14,fase de grupos,oitavas
+2014,Costa Rica,23,27.4,630.6,434.8,1461,117941,29,8,fase de grupos,quartas
+2014,Austrália,23,26.7,613.6,426.5,1309,107709,30,30,fase de grupos,fase de grupos
+2014,Irã,23,25.9,596.6,378.3,1363,112782,31,28,fase de grupos,fase de grupos
+2014,Honduras,23,17.2,394.9,327.7,850,66300,32,31,fase de grupos,fase de grupos
+2018,Espanha,23,159.4,3666.0,2263.6,1973,154281,1,10,final,oitavas
+2018,Brasil,23,122.3,2814.0,1728.7,1908,153698,2,6,final,quartas
+2018,França,23,120.3,2767.3,1778.3,1871,148201,3,1,semifinal,final
+2018,Alemanha,23,109.2,2511.8,1649.9,1661,131268,4,22,semifinal,fase de grupos
+2018,Argentina,23,102.0,2346.5,1608.8,1796,141191,5,16,quartas,oitavas
+2018,Inglaterra,23,89.7,2064.1,1374.9,1604,122848,6,4,quartas,semifinal
+2018,Bélgica,23,86.5,1988.7,1365.0,1667,127090,7,3,quartas,semifinal
+2018,Croácia,23,82.4,1895.2,1367.6,1585,122065,8,2,quartas,final
+2018,Uruguai,23,77.0,1770.0,1264.2,1678,136399,9,5,oitavas,quartas
+2018,Portugal,23,76.2,1752.5,1170.9,1689,133024,10,13,oitavas,oitavas
+2018,Dinamarca,23,61.2,1408.5,918.2,1756,139741,11,11,oitavas,oitavas
+2018,Colômbia,23,59.2,1362.6,903.2,1560,117977,12,9,oitavas,oitavas
+2018,Rússia,23,57.1,1313.7,777.1,1426,114645,13,8,oitavas,quartas
+2018,México,23,56.0,1287.7,778.8,1569,118912,14,12,oitavas,oitavas
+2018,Suíça,23,55.7,1281.6,923.0,1430,113204,15,14,oitavas,oitavas
+2018,Sérvia,23,55.1,1266.6,880.3,1547,121150,16,22,oitavas,fase de grupos
+2018,Polônia,23,53.3,1225.9,919.1,1587,121085,17,25,fase de grupos,fase de grupos
+2018,Japão,23,44.9,1033.3,628.7,1529,121031,18,15,fase de grupos,oitavas
+2018,Suécia,23,44.3,1018.9,709.9,1533,118258,19,7,fase de grupos,quartas
+2018,Senegal,23,42.9,987.0,724.6,1358,104070,20,17,fase de grupos,fase de grupos
+2018,Egito,23,41.6,955.9,670.5,1443,117353,21,31,fase de grupos,fase de grupos
+2018,Marrocos,23,36.7,844.2,589.9,1282,98191,22,27,fase de grupos,fase de grupos
+2018,Costa Rica,23,36.1,830.1,624.8,1402,110441,23,28,fase de grupos,fase de grupos
+2018,Tunísia,23,32.3,743.7,462.2,1274,102423,24,24,fase de grupos,fase de grupos
+2018,Coreia do Sul,23,32.1,738.8,515.4,1362,105522,25,19,fase de grupos,fase de grupos
+2018,Nigéria,23,30.7,705.6,519.4,1272,96976,26,21,fase de grupos,fase de grupos
+2018,Austrália,23,26.9,619.0,423.0,1407,112074,27,28,fase de grupos,fase de grupos
+2018,Irã,23,26.8,617.4,414.4,1267,101833,28,18,fase de grupos,fase de grupos
+2018,Peru,23,26.6,611.3,447.5,1463,115790,29,20,fase de grupos,fase de grupos
+2018,Arábia Saudita,23,25.5,586.3,384.3,1155,87723,30,26,fase de grupos,fase de grupos
+2018,Islândia,23,23.4,537.8,366.9,1302,99191,31,28,fase de grupos,fase de grupos
+2018,Panamá,23,13.2,303.3,233.8,1052,81420,32,32,fase de grupos,fase de grupos
+2022,Inglaterra,26,150.0,3900.3,2154.4,2251,178471,1,6,final,quartas
+2022,Brasil,26,146.3,3803.4,2320.3,2436,183896,2,7,final,quartas
+2022,Espanha,26,124.7,3243.0,1989.4,2135,154389,3,13,semifinal,oitavas
+2022,Portugal,26,124.2,3229.5,1928.5,2329,174826,4,8,semifinal,quartas
+2022,França,26,122.6,3187.3,1750.0,2277,174410,5,2,quartas,final
+2022,Alemanha,26,119.4,3105.5,1899.9,2246,165949,6,17,quartas,fase de grupos
+2022,Argentina,26,103.1,2679.4,1439.4,2219,163465,7,1,quartas,final
+2022,Holanda,26,91.0,2366.1,1384.4,2108,158021,8,5,quartas,quartas
+2022,Bélgica,26,90.5,2353.1,1519.6,2098,157463,9,23,oitavas,fase de grupos
+2022,Croácia,26,77.6,2016.5,1277.7,2189,164444,10,3,oitavas,semifinal
+2022,Uruguai,26,67.6,1756.9,1192.2,2014,145313,11,20,oitavas,fase de grupos
+2022,Dinamarca,26,67.4,1752.7,1138.5,1853,133666,12,28,oitavas,fase de grupos
+2022,Suíça,26,66.0,1715.1,1084.4,1914,141997,13,12,oitavas,oitavas
+2022,México,26,64.2,1669.1,901.5,1910,141724,14,22,oitavas,fase de grupos
+2022,Sérvia,26,61.3,1593.2,940.7,1930,145800,15,29,oitavas,fase de grupos
+2022,Marrocos,26,59.0,1534.4,1093.6,1899,140372,16,4,oitavas,semifinal
+2022,Estados Unidos,26,57.2,1486.7,904.0,1799,130798,17,14,fase de grupos,oitavas
+2022,Polônia,26,53.2,1384.1,952.8,1887,143734,18,15,fase de grupos,oitavas
+2022,Senegal,26,51.4,1337.0,880.6,1695,116919,19,10,fase de grupos,oitavas
+2022,Japão,26,46.5,1207.8,702.9,1954,143846,20,9,fase de grupos,oitavas
+2022,País de Gales,26,42.1,1094.8,722.9,1650,117215,21,30,fase de grupos,fase de grupos
+2022,Coreia do Sul,26,41.0,1067.1,699.2,1796,136967,22,16,fase de grupos,oitavas
+2022,Gana,26,40.0,1039.1,693.7,1642,115284,23,24,fase de grupos,fase de grupos
+2022,Canadá,26,39.8,1034.3,699.7,1652,121841,24,31,fase de grupos,fase de grupos
+2022,Equador,26,34.3,892.7,606.9,1528,108059,25,18,fase de grupos,fase de grupos
+2022,Camarões,26,33.5,870.7,639.6,1417,96346,26,19,fase de grupos,fase de grupos
+2022,Arábia Saudita,26,25.9,673.8,429.1,1347,93270,28,25,fase de grupos,fase de grupos
+2022,Tunísia,26,25.8,670.6,424.1,1457,113888,29,21,fase de grupos,fase de grupos
+2022,Irã,25,26.3,656.6,423.3,1543,111301,27,26,fase de grupos,fase de grupos
+2022,Austrália,26,17.6,458.2,320.2,1446,105278,30,11,fase de grupos,oitavas
+2022,Catar,26,16.0,415.2,257.7,1018,70744,31,32,fase de grupos,fase de grupos
+2022,Costa Rica,26,15.3,397.9,292.4,1615,120612,32,27,fase de grupos,fase de grupos
+2026,França,26,152.8,3973.1,2293.3,2374,178536,1,4,final,semifinal
+2026,Inglaterra,26,138.3,3596.6,2080.9,2246,168365,2,3,final,semifinal
+2026,Alemanha,26,133.9,3481.3,1968.1,2106,157632,3,18,semifinal,16 avos
+2026,Espanha,26,130.4,3389.8,2102.8,2249,161833,4,1,semifinal,final
+2026,Portugal,26,123.8,3218.2,1956.7,2240,170140,5,13,quartas,oitavas
+2026,Holanda,26,115.3,2997.6,1822.4,2082,148087,6,17,quartas,16 avos
+2026,Brasil,26,110.0,2860.1,1901.7,2081,161696,7,11,quartas,oitavas
+2026,Argentina,26,106.9,2778.9,1707.3,2067,151353,8,2,quartas,final
+2026,Bélgica,26,105.9,2752.2,1614.1,2073,155679,9,6,oitavas,quartas
+2026,Noruega,26,78.0,2027.3,1341.3,1973,145579,10,5,oitavas,quartas
+2026,Croácia,26,75.2,1954.8,1162.6,1953,140748,11,20,oitavas,16 avos
+2026,Uruguai,26,74.5,1936.1,1196.2,1970,137402,12,37,oitavas,fase de grupos
+2026,Turquia,26,73.2,1902.9,1260.8,1905,127273,13,35,oitavas,fase de grupos
+2026,Suíça,26,68.0,1767.7,1207.9,1745,125097,14,7,oitavas,quartas
+2026,Colômbia,26,67.8,1762.4,1216.9,2049,154657,15,10,oitavas,oitavas
+2026,Estados Unidos,26,66.8,1735.6,1000.1,1847,138332,16,12,oitavas,oitavas
+2026,Equador,26,62.2,1617.0,1193.0,1919,130189,17,25,16 avos,16 avos
+2026,Suécia,26,62.1,1614.6,1100.6,1856,132147,18,27,16 avos,16 avos
+2026,Senegal,26,61.3,1595.0,951.6,1708,123836,19,31,16 avos,16 avos
+2026,Tchéquia,26,61.1,1588.9,933.0,1782,127156,20,39,16 avos,fase de grupos
+2026,Marrocos,26,59.8,1554.0,1050.5,1729,124012,21,7,16 avos,quartas
+2026,Costa do Marfim,26,57.4,1493.1,945.4,1636,116278,22,19,16 avos,16 avos
+2026,Áustria,26,56.9,1478.4,945.3,1641,113891,23,28,16 avos,16 avos
+2026,México,26,52.6,1368.5,838.9,1818,135808,24,9,16 avos,oitavas
+2026,Japão,26,50.5,1312.0,810.5,1818,134046,25,21,16 avos,16 avos
+2026,Egito,26,49.3,1281.7,873.4,1724,131481,26,15,16 avos,oitavas
+2026,Argélia,26,49.0,1274.7,870.4,1695,127841,27,30,16 avos,16 avos
+2026,Gana,26,47.6,1236.6,813.3,1778,129999,28,24,16 avos,16 avos
+2026,Coreia do Sul,26,44.2,1149.1,758.2,1897,136546,29,34,16 avos,fase de grupos
+2026,Escócia,26,44.0,1145.1,894.3,1520,104039,30,36,16 avos,fase de grupos
+2026,Paraguai,26,43.1,1120.2,735.5,1875,136545,31,16,16 avos,oitavas
+2026,Canadá,26,42.2,1097.2,707.1,1606,108195,32,14,16 avos,oitavas
+2026,Bósnia e Herzegovina,26,40.1,1041.4,680.9,1788,126402,33,29,fase de grupos,16 avos
+2026,RD Congo,26,38.5,1000.4,716.7,1541,108775,34,23,fase de grupos,16 avos
+2026,Arábia Saudita,26,30.2,785.1,479.1,1723,105866,35,38,fase de grupos,fase de grupos
+2026,África do Sul,26,29.7,771.2,492.8,1676,125653,36,25,fase de grupos,16 avos
+2026,Cabo Verde,26,26.2,681.1,415.1,1656,116529,37,32,fase de grupos,16 avos
+2026,Tunísia,26,26.0,674.7,465.7,1573,112448,38,47,fase de grupos,fase de grupos
+2026,Austrália,26,23.5,611.4,400.2,1424,104730,39,22,fase de grupos,16 avos
+2026,Panamá,26,21.5,558.5,404.6,1671,127663,40,43,fase de grupos,fase de grupos
+2026,Irã,26,20.8,542.0,333.9,1567,121268,41,33,fase de grupos,fase de grupos
+2026,Nova Zelândia,26,20.3,528.1,391.4,1426,102746,42,40,fase de grupos,fase de grupos
+2026,Haiti,26,19.1,495.7,353.9,1385,92234,43,45,fase de grupos,fase de grupos
+2026,Curaçao,26,17.3,450.3,297.4,1301,87212,44,42,fase de grupos,fase de grupos
+2026,Uzbequistão,26,17.1,443.6,311.6,1456,109551,45,46,fase de grupos,fase de grupos
+2026,Iraque,26,14.3,372.1,242.7,1456,102729,46,48,fase de grupos,fase de grupos
+2026,Catar,26,12.0,311.7,207.8,1132,79219,47,41,fase de grupos,fase de grupos
+2026,Jordânia,26,11.1,288.5,187.2,1228,94272,48,44,fase de grupos,fase de grupos

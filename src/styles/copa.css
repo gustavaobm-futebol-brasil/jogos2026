@@ -1,0 +1,38 @@
+/* Seção Copa do Mundo. Usa os tokens de global.css; nada aqui muda as outras páginas. */
+.cp-abas { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 0 0 18px; overflow-x: auto; overflow-y: hidden; }
+.cp-abas a { font-size: .95rem; font-weight: 600; text-decoration: none; color: var(--muted); padding: 8px 14px; border-bottom: 3px solid transparent; white-space: nowrap; }
+.cp-abas a:hover { color: var(--fg); }
+.cp-abas a[aria-current='page'] { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* destaque (uma seleção) = azul; demais = cinza; subiu/caiu 10+ posições = azul/vermelho divergentes (os mesmos de global.css) */
+:root { --cp-dest: #2a78d6; --cp-cinza: #8a948e; }
+@media (prefers-color-scheme: dark) { :root { --cp-dest: #3987e5; --cp-cinza: #7d8a83; } }
+.cp-ponto { fill: var(--cp-cinza); fill-opacity: .6; stroke: var(--card); stroke-width: 1; }
+.cp-ponto.dest { fill: var(--cp-dest); fill-opacity: 1; stroke-width: 2; }
+.cp-ponto.sobe { fill: var(--div-pos); fill-opacity: 1; }
+.cp-ponto.cai { fill: var(--div-neg); fill-opacity: 1; }
+.cp-ponto.br { fill: var(--fg); fill-opacity: 1; stroke-width: 2; }
+.cp-hit { fill: transparent; cursor: pointer; outline: none; }
+.cp-hit:focus-visible { stroke: var(--fg); stroke-width: 2; }
+.cp-corte { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.cp-diag { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.cp-caixa { fill: var(--bar-bg); stroke: var(--cp-cinza); stroke-width: 1; }
+.cp-haste { stroke: var(--cp-cinza); stroke-width: 1.5; }
+.cp-mediana { stroke: var(--fg); stroke-width: 2.5; }
+.cp-extremo { fill: none; stroke: var(--cp-cinza); stroke-width: 2; }
+.cp-rot { fill: var(--fg); font-size: 11px; font-family: var(--font); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.cp-rot.forte { font-weight: 700; }
+.cp-tit { fill: var(--fg); font-size: 13px; font-weight: 700; font-family: var(--font); }
+.sw.cp-dest { background: var(--cp-dest); border-radius: 50%; }
+.sw.cp-cinza { background: var(--cp-cinza); opacity: .6; border-radius: 50%; }
+.sw { display: inline-block; width: 10px; height: 10px; }
+
+.cp-multi { display: grid; gap: 8px 18px; justify-content: start; }
+.cp-tabela td.n, .cp-tabela th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.cp-tabela tr.dest td { background: var(--accent-soft); }
+.cp-tabela .pos { color: var(--div-pos); font-weight: 600; }
+.cp-tabela .neg { color: var(--div-neg); font-weight: 600; }
+.cp-secao { margin: 28px 0 8px; font-size: 1.15rem; }
+.cp-placar { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cp-destaques { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 12px 0; }
+.cp-destaques .kpi .v { font-size: 1.25rem; }

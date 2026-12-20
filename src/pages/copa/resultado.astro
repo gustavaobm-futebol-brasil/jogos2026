@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { COPA } from '../../config.js';
+import { meta, temDados } from '../../lib/copa.js';
+
+if (!COPA || !temDados) return Astro.redirect('/404');
+---
+<BaseLayout titulo="Copa do Mundo: pontuação x resultado" descricao="A posição que a média de pontos dos convocados sugeria e a posição final de cada seleção nas Copas de 2014 a 2026; as maiores zebras, surpresas e decepções.">
+  <Secao atual="/copa/resultado" />
+  <h1>O que a pontuação previu e o que aconteceu</h1>
+  <p class="lead">
+    A posição esperada é a colocação da seleção pela média de pontos dos convocados. A posição final é a da classificação oficial da FIFA, em que
+    quem cai na mesma fase é ordenado por pontos, saldo e gols. Disputa de pênaltis conta como empate.
+  </p>
+
+  <h2 class="cp-secao">Zebras, surpresas e decepções</h2>
+  <div id="destaques"><p class="muted small">Carregando…</p></div>
+
+  <div class="filtros">
+    <label>Destacar a seleção<select id="f-sel"></select></label>
+  </div>
+  <div id="grafico"></div>
+
+  <h2 class="cp-secao">Todos os jogos</h2>
+  <p class="muted small">Diferença = média do favorito pela pontuação menos a do adversário. Zebra = vitória, no tempo normal ou na prorrogação, de quem tinha a média menor.</p>
+  <div class="filtros">
+    <label>Copa<select id="j-copa"></select></label>
+    <label>Fase<select id="j-fase"></select></label>
+    <label>Mostrar<select id="j-tipo"><option value="">Todos os jogos</option><option value="zebra">Só zebras</option><option value="pen">Só zebras e pênaltis vencidos pelo azarão</option></select></label>
+    <label>Ordenar por<select id="j-ord"><option value="dif">Maior diferença</option><option value="data">Data</option></select></label>
+  </div>
+  <div class="tabela cp-tabela"><table id="jogos"></table></div>
+  <p class="legenda" id="j-nota" role="status"></p>
+
+  <script>
+    import { carregar, esperadaFinal, cartaoCopa, opcoes, larguraDe, aoRedimensionar, campanha, ordFase, S, G, f1, fmtData, h } from '../../scripts/copa.js';
+    const $ = (id) => document.getElementById(id);
+    const url = new URL(location.href);
+
+    carregar().then((d) => {
+      // quem venceu cada jogo (pênaltis à parte) e se foi o de média menor
+      const jogos = d.jogos.map((j) => {
+        const vA = j[G.GA] > j[G.GB], vB = j[G.GB] > j[G.GA];
+        const [pa, pb] = j[G.PEN] ? j[G.PEN].split('-').map(Number) : [0, 0];
+        const fav = j[G.MA] >= j[G.MB] ? 'A' : 'B';
+        const venc = vA ? 'A' : vB ? 'B' : j[G.PEN] ? (pa > pb ? 'A' : 'B') : null;
+        return { j, dif: Math.abs(j[G.MA] - j[G.MB]), zebra: (vA || vB) && venc !== fav, zebraPen: !vA && !vB && venc && venc !== fav, venc };
+      });
+
+      // ── destaques por Copa ──
+      const linha = (rotulo, texto, sub) => h('div', { class: 'kpi sans' }, h('div', { class: 'l', text: rotulo }), h('div', { class: 'v', text: texto }), h('div', { class: 'd', text: sub }));
+      const nomeJogo = ({ j }) => `${j[G.A]} ${j[G.GA]} x ${j[G.GB]} ${j[G.B]}`;
+      $('destaques').replaceChildren(...[...d.copas].reverse().map((c) => {
+        const ls = d.porCopa[c], saldo = (t) => t[S.PE] - t[S.PF];
+        const z = jogos.filter((x) => x.j[G.COPA] === c && x.zebra).sort((a, b) => b.dif - a.dif)[0];
+        const sup = [...ls].sort((a, b) => saldo(b) - saldo(a))[0], dec = [...ls].sort((a, b) => saldo(a) - saldo(b))[0];
+        return h('div', null, h('h3', { text: `Copa de ${c}` }), h('div', { class: 'cp-destaques' },
+          linha('Maior zebra', nomeJogo(z), `${z.j[G.FASE] === 'Grupos' ? 'Fase de grupos' : z.j[G.FASE]}, ${fmtData(z.j[G.DATA])}. Médias ${f1.format(z.j[G.MA])} x ${f1.format(z.j[G.MB])}: diferença de ${f1.format(z.dif)}.`),
+          linha('Mais superou a pontuação', sup[S.SEL], `Esperada ${sup[S.PE]}º, terminou em ${sup[S.PF]}º: ${saldo(sup)} posições acima. ${campanha(sup)[0].toUpperCase()}${campanha(sup).slice(1)}.`),
+          linha('Mais decepcionou', dec[S.SEL], `Esperada ${dec[S.PE]}º, terminou em ${dec[S.PF]}º: ${-saldo(dec)} posições abaixo. ${campanha(dec)[0].toUpperCase()}${campanha(dec).slice(1)}.`)));
+      }));
+
+      // ── gráfico esperada x final ──
+      opcoes($('f-sel'), [['', 'Nenhuma'], ...d.selecoes.map((x) => [x, x])], url.searchParams.get('sel') ?? 'Brasil');
+      function grafico() {
+        const alvo = $('grafico'), dest = $('f-sel').value, w = larguraDe(alvo) - 34;
+        const cols = w >= 640 ? 2 : 1, cada = Math.floor((w - (cols - 1) * 18) / cols);
+        const corpo = h('div', { class: 'cp-multi', style: `grid-template-columns: repeat(${cols}, ${cada}px)` }, d.copas.map((c) => esperadaFinal(d.porCopa[c], c, dest, cada)));
+        const linhas = d.sel.map((t) => [String(t[S.COPA]), t[S.SEL], `${t[S.PE]}º`, `${t[S.PF]}º`, String(t[S.PE] - t[S.PF])]);
+        alvo.replaceChildren(cartaoCopa('Posição esperada pela média x posição final',
+          `Acima da diagonal, a seleção terminou melhor do que a média sugeria. Azul: 10 posições ou mais acima; vermelho: 10 ou mais abaixo${dest ? `; ${dest} em preto` : ''}.`,
+          corpo, ['Copa', 'Seleção', 'Esperada', 'Final', 'Diferença'], linhas));
+      }
+
+      // ── tabela de jogos ──
+      opcoes($('j-copa'), [['', 'Todas'], ...[...d.copas].reverse().map((c) => [c, String(c)])], url.searchParams.get('copa') ?? '');
+      const fases = [...new Set(d.jogos.map((j) => j[G.FASE]))];
+      opcoes($('j-fase'), [['', 'Todas'], ...fases.map((f) => [f, f === 'Grupos' ? 'Fase de grupos' : f])], '');
+      function tabela() {
+        const c = $('j-copa').value, f = $('j-fase').value, tipo = $('j-tipo').value;
+        let ls = jogos.filter((x) => (!c || x.j[G.COPA] === Number(c)) && (!f || x.j[G.FASE] === f) && (!tipo || x.zebra || (tipo === 'pen' && x.zebraPen)));
+        ls = $('j-ord').value === 'dif' ? ls.sort((a, b) => b.dif - a.dif) : ls.sort((a, b) => a.j[G.DATA].localeCompare(b.j[G.DATA]));
+        const cols = [['Copa', ''], ['Data', ''], ['Fase', ''], ['Jogo', ''], ['Médias', 'n'], ['Diferença', 'n'], ['', '']];
+        $('jogos').replaceChildren(h('thead', null, h('tr', null, cols.map(([t, cl]) => h('th', { class: cl, text: t })))),
+          h('tbody', null, ls.slice(0, 300).map((x) => {
+            const j = x.j, pen = j[G.PEN] ? ` (pên. ${j[G.PEN].replace('-', ' x ')})` : '';
+            return h('tr', null, h('td', { text: String(j[G.COPA]) }), h('td', { text: fmtData(j[G.DATA]) }), h('td', { text: j[G.FASE] === 'Grupos' ? 'Grupos' : j[G.FASE] }),
+              h('td', null, h('span', { text: `${j[G.A]} ` }), h('span', { class: 'cp-placar', text: `${j[G.GA]} x ${j[G.GB]}` }), h('span', { text: ` ${j[G.B]}${pen}` })),
+              h('td', { class: 'n', text: `${f1.format(j[G.MA])} x ${f1.format(j[G.MB])}` }), h('td', { class: 'n', text: f1.format(x.dif) }),
+              h('td', { class: x.zebra || x.zebraPen ? 'neg' : '', text: x.zebra ? 'zebra' : x.zebraPen ? 'zebra nos pênaltis' : '' }));
+          })));
+        $('j-nota').textContent = `${ls.length} ${ls.length === 1 ? 'jogo' : 'jogos'}${ls.length > 300 ? ' (mostrando os 300 primeiros)' : ''}.`;
+      }
+
+      const salvar = () => { const u = new URL(location.href); u.searchParams.set('sel', $('f-sel').value); if ($('j-copa').value) u.searchParams.set('copa', $('j-copa').value); else u.searchParams.delete('copa'); history.replaceState(null, '', u); };
+      $('f-sel').addEventListener('change', () => { grafico(); salvar(); });
+      ['j-copa', 'j-fase', 'j-tipo', 'j-ord'].forEach((id) => $(id).addEventListener('change', () => { tabela(); salvar(); }));
+      grafico(); tabela();
+      aoRedimensionar(grafico)($('grafico'));
+    });
+  </script>
+</BaseLayout>

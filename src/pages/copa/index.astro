@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { COPA } from '../../config.js';
+import { meta, temDados, resumo } from '../../lib/copa.js';
+
+if (!COPA || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+const r = resumo();
+---
+<BaseLayout titulo="Copa do Mundo: a força dos elencos" descricao="Pontos de cada convocado pela carreira de clube nos 24 meses antes da Copa, de 2014 a 2026: a média de cada seleção, os quartis e a comparação entre Copas.">
+  <Secao atual="/copa" />
+  <h1>A força dos elencos nas Copas de {meta.copas[0]} a {meta.copas.at(-1)}</h1>
+  <p class="lead">
+    Cada um dos {fmt.format(r.jogadores)} convocados recebeu pontos pelos jogos de clube nos 24 meses antes da Copa: um jogo vale mais numa liga forte, num time
+    bem colocado e nas copas continentais. A força de uma seleção é a média de pontos dos seus convocados.
+  </p>
+
+  <div class="filtros">
+    <label>Destacar a seleção<select id="f-sel"></select></label>
+  </div>
+
+  <div class="grade-graficos" id="graficos"><p class="muted small">Carregando…</p></div>
+
+  <div class="aviso">
+    <b>Média, não soma.</b> Em 2014 e 2018 cada seleção levou 23 jogadores; desde 2022 leva 26. A média por convocado deixa as Copas comparáveis.{' '}
+    <a href="/copa/metodologia">Como é feito</a>.
+  </div>
+
+  <h2 class="cp-secao">As seleções de cada Copa</h2>
+  <div class="filtros">
+    <label>Copa<select id="t-copa"></select></label>
+  </div>
+  <div class="tabela cp-tabela"><table id="tabela"></table></div>
+  <p class="legenda" id="t-nota"></p>
+
+  <script>
+    import { carregar, faixas, caixas, cartaoCopa, opcoes, larguraDe, aoRedimensionar, quartil, campanha, S, f1, f0, h } from '../../scripts/copa.js';
+    const $ = (id) => document.getElementById(id);
+    const url = new URL(location.href);
+
+    carregar().then((d) => {
+      const ultima = d.copas.at(-1);
+      opcoes($('f-sel'), [['', 'Nenhuma'], ...d.selecoes.map((x) => [x, x])], url.searchParams.get('sel') ?? 'Brasil');
+      opcoes($('t-copa'), d.copas.map((c) => [c, String(c)]), url.searchParams.get('copa') ?? ultima);
+
+      function graficos() {
+        const alvo = $('graficos'), dest = $('f-sel').value;
+        alvo.replaceChildren(h('p', { class: 'muted small', text: '…' }));
+        const w = larguraDe(alvo) - 34;
+        const linhasSel = d.sel.map((t) => [String(t[S.COPA]), t[S.SEL], f1.format(t[S.MEDIA]), `${t[S.PE]}º`, `${quartil(t[S.PE], d.porCopa[t[S.COPA]].length)}º`]);
+        const frase1 = dest
+          ? `Cada ponto é uma seleção. ${dest} em azul, ligada de uma Copa à outra. As linhas tracejadas são os cortes entre os quartis: de cima para baixo, entre o 1º e o 2º, a mediana e entre o 3º e o 4º.`
+          : 'Cada ponto é uma seleção. As linhas tracejadas são os cortes entre os quartis: de cima para baixo, entre o 1º e o 2º, a mediana e entre o 3º e o 4º.';
+        const linhasCortes = d.copas.map((c) => { const vs = d.porCopa[c].map((t) => t[S.MEDIA]); return [String(c), f1.format(Math.min(...vs)), ...[...d.cortes[c]].reverse().map((v) => f1.format(v)), f1.format(Math.max(...vs))]; });
+        alvo.replaceChildren(
+          cartaoCopa('Média de pontos por convocado, seleção a seleção', frase1, faixas(d, dest, w), ['Copa', 'Seleção', 'Média', 'Posição', 'Quartil'], linhasSel),
+          cartaoCopa('A distribuição em cada Copa', 'A caixa vai do corte do 3º para o 4º quartil até o do 1º para o 2º; o traço no meio é a mediana. Seleções muito acima das hastes aparecem com o nome.',
+            caixas(d, dest, w), ['Copa', 'Menor', '3º/4º quartil', 'Mediana', '1º/2º quartil', 'Maior'], linhasCortes),
+        );
+      }
+
+      function tabela() {
+        const c = Number($('t-copa').value), dest = $('f-sel').value, lista = d.porCopa[c], n = lista.length;
+        const cols = [['#', 'n'], ['Seleção', ''], ['Média', 'n'], ['Soma', 'n'], ['Top 11', 'n'], ['Quartil', 'n'], ['Campanha', ''], ['Final', 'n']];
+        $('tabela').replaceChildren(
+          h('thead', null, h('tr', null, cols.map(([t, cl]) => h('th', { class: cl, text: t })))),
+          h('tbody', null, [...lista].sort((a, b) => a[S.PE] - b[S.PE]).map((t) => h('tr', { class: t[S.SEL] === dest ? 'dest' : null },
+            h('td', { class: 'n', text: `${t[S.PE]}º` }), h('td', { text: t[S.SEL] }), h('td', { class: 'n', text: f1.format(t[S.MEDIA]) }),
+            h('td', { class: 'n', text: f0.format(t[S.SOMA]) }), h('td', { class: 'n', text: f0.format(t[S.TOP11]) }),
+            h('td', { class: 'n', text: `${quartil(t[S.PE], n)}º` }), h('td', { text: campanha(t) }), h('td', { class: 'n', text: `${t[S.PF]}º` })))));
+        const conv = [...new Set(lista.map((t) => t[S.CONV]))];
+        $('t-nota').textContent = `${n} seleções, ${conv.length === 1 ? `${conv[0]} convocados cada` : `de ${Math.min(...conv)} a ${Math.max(...conv)} convocados`}. Top 11 = soma dos 11 convocados com mais pontos. Final = posição na classificação oficial da FIFA. Pontos da janela de ${d.janela[c]}.`;
+      }
+
+      const salvar = () => { const u = new URL(location.href); u.searchParams.set('sel', $('f-sel').value); u.searchParams.set('copa', $('t-copa').value); history.replaceState(null, '', u); };
+      $('f-sel').addEventListener('change', () => { graficos(); tabela(); salvar(); });
+      $('t-copa').addEventListener('change', () => { tabela(); salvar(); });
+      graficos(); tabela();
+      aoRedimensionar(graficos)($('graficos'));
+    });
+  </script>
+</BaseLayout>
