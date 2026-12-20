@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-18T14:57:51",
+ "gerado_em": "2026-12-20T09:23:58",
  "anos": [
   1972,
   2025
  ],
- "jogos": 20090,
- "com_publico": 18232,
+ "jogos": 20105,
+ "com_publico": 18247,
  "projetados": 876,
  "portoes_fechados": 283,
  "fontes_por_decada": {
@@ -14,7 +14,7 @@
    "Outras": 2
   },
   "1980": {
-   "Placar": 3142
+   "Placar": 3157
   },
   "1990": {
    "Placar": 2630,
