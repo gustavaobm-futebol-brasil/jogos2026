@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { CALENDARIO } from '../../config.js';
+import { meta, temDados, totaisPorClube } from '../../lib/calendario.js';
+
+if (!CALENDARIO || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+const T = totaisPorClube();
+const lido = meta.lido_em.split('-').reverse().join('/');
+const atualizado = meta.gerado_em.slice(0, 10).split('-').reverse().join('/');
+---
+<BaseLayout titulo="Calendário Histórico: como é feito" descricao="De onde vêm os jogos do Calendário Histórico, como as competições foram classificadas e o que falta nos dados.">
+  <Secao atual="/calendario/metodologia" />
+  <h1>Como é feito</h1>
+  <div class="prosa">
+    <p class="lead">
+      Todos os jogos de 26 clubes brasileiros desde a fundação: os 12 grandes e mais 14 clubes do Nordeste, do Norte, do Paraná, de Goiás e de Campinas.
+      São {fmt.format(meta.jogos)} jogos, de {meta.primeiro} a {meta.ultimo}, {fmt.format(meta.oficiais)} deles oficiais.
+    </p>
+
+    <h2>De onde vêm os jogos</h2>
+    <p>
+      Até 2025, de <a href="https://www.futebol80.com.br/" rel="noopener">Futebol80</a>, que mantém a lista de todos os jogos de cada clube, com data, competição,
+      mando, placar e adversário. As páginas dos 26 clubes foram lidas em {lido}. O crédito pela pesquisa é todo dele; aqui os jogos só foram organizados e
+      classificados.
+    </p>
+    <p>
+      Em 2026, só o Palmeiras já estava completo no Futebol80. Os jogos dos outros 25 clubes vêm dos dados deste site (CBF e federações) e, na Libertadores,
+      na Sul-Americana, na Recopa e no Intercontinental, da Wikipédia. Faltam os amistosos desses 25 em 2026, e ficaram de fora a Taça Fares Lopes e a Copa
+      Paraná, que os clubes disputam com times de aspirantes.
+    </p>
+    <p><a href="/calendario/jogos_26_clubes_por_ano.xlsx" download>Baixe a planilha completa</a> (Excel, 1,8 MB): jogos por clube, ano e competição e o início e fim de cada edição.</p>
+
+    <h2>O que foi conferido</h2>
+    <ul>
+      <li>Placares contra os nossos arquivos do Brasileirão desde 1971: coincidem em quase todos os jogos encontrados com a mesma data. As poucas diferenças são, em geral, resultados decididos no tribunal ou jogos com prorrogação.</li>
+      <li>Jogos entre dois dos 26 clubes aparecem nas páginas dos dois. Nos 22.718 achados dos dois lados, o placar é o mesmo em todos.</li>
+      <li>2026: o Palmeiras foi montado também pelos dados do site e da Wikipédia e comparado com o Futebol80. Os 74 jogos têm a mesma data, o mesmo placar e o mesmo adversário.</li>
+      <li>Foram corrigidas 10 datas com erro de digitação na fonte, evidentes pela ordem dos jogos. Cinco mudam o ano: um jogo do Santos no Peru (1965 para 1955), Sport (1943 para 1953), Náutico (1958 para 1968), Ceará (1966 para 1968) e Paysandu (1981 para 1991).</li>
+    </ul>
+
+    <h2>Como contar</h2>
+    <ul>
+      <li>O ano é o da data do jogo, não o da temporada. O Brasileirão de 2020, por exemplo, aparece parte em 2020 e parte em 2021.</li>
+      <li>A semana vai de terça a segunda. A semana que junta dezembro e janeiro fica dividida entre os dois anos.</li>
+      <li><b>Jogos oficiais</b> são todos, menos amistosos, torneios amistosos e Torneio Início (partidas curtas, várias no mesmo dia).</li>
+      <li>W.O. não conta como jogo disputado ({fmt.format(meta.wo)} casos). Os {fmt.format(meta.sem_data)} jogos sem data na fonte contam nos totais, mas não aparecem no calendário.</li>
+      <li>Jogo que valia por duas competições ao mesmo tempo conta uma vez, na primeira. Jogo entre dois dos 26 clubes conta uma vez para cada um.</li>
+      <li>O mando e o placar são os da fonte. Quando o resultado foi decidido fora de campo, a observação traz o placar do jogo. O Futebol80 não registra pênaltis; em 2026, os jogos dos 25 clubes trazem.</li>
+      <li>
+        <b>Início e fim</b> são o primeiro e o último jogo do próprio clube em cada edição. Nos 12 grandes, as edições que viraram o ano foram separadas uma a uma,
+        pelos intervalos entre os jogos e pelo regulamento. Nos outros 14, a separação é automática (um bloco sem pausa de mais de 45 dias vira uma edição) e é
+        mais sujeita a erro, sobretudo nos estaduais antigos.
+      </li>
+    </ul>
+
+    <h2>Os tipos de competição</h2>
+    <p>A divisão em tipos não é da fonte: é deste site. Os casos mais discutíveis são os torneios curtos anteriores a 1970 e os interestaduais do Norte e do Nordeste (Bahia-Pernambuco, Ceará-Pará e outros), que ficaram como torneios amistosos.</p>
+  </div>
+  <div class="tabela cal-tabela">
+    <table>
+      <thead><tr><th>Tipo</th><th>O que entra</th></tr></thead>
+      <tbody>{meta.tipos.map((t, i) => <tr><td><i class="cal-ic" style={`background:var(--ct${i})`}></i> {t}</td><td>{meta.desc[i]}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <div class="prosa">
+    <h2>O que falta</h2>
+    <ul>
+      <li>Nos primeiros anos de alguns clubes há poucos jogos registrados (o Vitória antes de 1920, por exemplo). Não dá para saber se é falta de registro ou se o clube jogava pouco.</li>
+      <li>Alguns jogos não têm placar na fonte, sobretudo do Ceará, do Guarani, da Ponte Preta, do Remo e do Fortaleza.</li>
+      <li>Torneios com nome genérico na fonte (como "Torneio-RJ") podem juntar mais de um torneio.</li>
+    </ul>
+  </div>
+
+  <h2>Os 26 clubes</h2>
+  <div class="tabela cal-tabela">
+    <table>
+      <thead><tr><th>Clube</th><th>Grupo</th><th class="n">Primeiro ano</th><th class="n">Jogos</th><th class="n">Oficiais</th></tr></thead>
+      <tbody>{T.map((r) => <tr><td><a href={`/calendario?time=${r.c}&ano=${r.primeiro}`}>{r.n}</a></td><td>{meta.grupos[r.g]}</td><td class="n">{r.primeiro}</td><td class="n">{fmt.format(r.total)}</td><td class="n">{fmt.format(r.oficiais)}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="legenda">Dados atualizados em {atualizado}.</p>
+</BaseLayout>

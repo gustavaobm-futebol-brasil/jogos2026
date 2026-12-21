@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { CALENDARIO } from '../../config.js';
+import { meta, temDados } from '../../lib/calendario.js';
+
+if (!CALENDARIO || !temDados) return Astro.redirect('/404');
+const fmt = new Intl.NumberFormat('pt-BR');
+---
+<BaseLayout titulo="Calendário Histórico: semana a semana" descricao={`Todos os jogos de 26 clubes brasileiros desde a fundação, semana a semana: um quadradinho por jogo, colorido pela competição, com adversário e placar. ${fmt.format(meta.jogos)} jogos de ${meta.primeiro} a ${meta.ultimo}.`}>
+  <Secao atual="/calendario" />
+  <h1>Calendário Histórico</h1>
+  <p class="lead">
+    Cada quadradinho é um jogo. Cada coluna é uma semana, de terça a segunda. A cor mostra o tipo de competição; a letra, qual foi. Passe o mouse ou toque em um
+    quadradinho para ver o jogo e o placar. São {fmt.format(meta.jogos)} jogos de 26 clubes, de {meta.primeiro} a {meta.ultimo}.
+  </p>
+
+  <div class="filtros cal-ctl">
+    <label>Time<select id="time"></select></label>
+    <div class="cal-anos"><button id="ant" type="button" aria-label="Ano anterior">‹</button><label>Ano<select id="ano"></select></label><button id="prox" type="button" aria-label="Ano seguinte">›</button></div>
+  </div>
+
+  <h2 class="cal-tit" id="tit">Carregando os jogos…</h2>
+  <dl class="cal-kpis" id="nums"></dl>
+  <div class="cal-cartao">
+    <div class="cal-scroll" id="cx"><svg id="cal-g" class="cal-svg" tabindex="0" role="img"></svg></div>
+    <ul class="cal-leg" id="leg"></ul>
+  </div>
+  <div class="aviso" id="nota" hidden></div>
+  <details class="cal-det"><summary>Ver em tabela</summary><div class="tabela cal-tabela"><table><thead><tr><th>Semana</th><th>Data</th><th>Jogo</th><th>Competição</th></tr></thead><tbody id="tab"></tbody></table></div></details>
+
+  <h2 class="cal-secao">Comparar</h2>
+  <div class="cal-seg"><button id="mA" type="button" aria-pressed="true"></button><button id="mT" type="button" aria-pressed="false"></button></div>
+  <ul class="cal-tipos" id="tipos"></ul>
+  <div id="cal-mini"><p class="muted small">Carregando…</p></div>
+
+  <p class="legenda">
+    Fonte: <a href="https://www.futebol80.com.br/" rel="noopener">Futebol80</a>, lido em {meta.lido_em.split('-').reverse().join('/')}. Em 2026, só o Palmeiras vem do
+    Futebol80; os outros 25 clubes vêm dos dados deste site e da Wikipédia, sem amistosos. Jogos ganhos ou perdidos por W.O. não aparecem. A semana que junta
+    dezembro e janeiro fica dividida entre os dois anos. Em jogos da mesma semana, o primeiro fica embaixo. <a href="/calendario/metodologia">Como é feito</a>.
+  </p>
+
+  <script>
+    import { $, el, esc, fmt, ds, semana, carregarIndice, carregarClube, total, ofi, letras, jogos, placar, pilhas, ic, escudo, opcoesTimes, calendario, faixa, jogoNaFaixa,
+      dicaJogo, esconde, parcial, reduzido } from '../../scripts/calendario.js';
+
+    const url = new URL(location.href);
+    let D, C, time, ano, modo = 'A', so = null, sel = -1, geo = null, larg = 0, tecla = 0;
+
+    function desenha() {
+      const r = C.anos[ano], nome = D.nome[time], J = jogos(r), P = pilhas(r), le = letras(r);
+      geo = calendario($('cal-g'), r, $('cx').clientWidth, so);
+      const t = $('tit'); t.replaceChildren(...[escudo(nome, 'm'), el('span', { textContent: `${nome} em ${ano}` })].filter(Boolean));
+      const com = P.filter((p) => p.length).length, dois = P.filter((p) => p.length > 1).length, Ds = [...new Set(J.map((j) => j.d))];
+      let gap = 0, gi = 0; Ds.forEach((d, i) => { if (i && d - Ds[i - 1] > gap) { gap = d - Ds[i - 1]; gi = i; } });
+      $('cal-g').setAttribute('aria-label', `${J.length} jogos do ${nome} em ${ano}, em ${com} semanas. Use as setas para percorrer os jogos.`);
+      const n = total(r), o = ofi(r);
+      const N = [[n, n === 1 ? 'jogo no total' : 'jogos no total'], [o, o === 1 ? 'jogo oficial' : 'jogos oficiais'], [`${com} de ${P.length}`, 'semanas com jogo'], [dois, 'semanas com 2 jogos ou mais']];
+      if (gap > 1 && !r.s) N.push([`${gap} dias`, `maior intervalo entre jogos (${fmt(ano, Ds[gi - 1])} a ${fmt(ano, Ds[gi])})`]);
+      $('nums').replaceChildren(...N.map(([v, tx]) => el('div', {}, el('dt', { textContent: tx }), el('dd', { textContent: v }))));
+      $('leg').replaceChildren(...r.k.map(([nm, tp], i) => {
+        const b = el('button', { type: 'button', title: 'Destacar só esta competição' }, ic(tp, le[i]), el('span', { textContent: nm === 'Amistoso' ? 'Amistosos' : nm }), el('b', { textContent: J.filter((j) => j.i === i).length }));
+        b.setAttribute('aria-pressed', so === i);
+        b.onclick = () => { so = so === i ? null : i; desenha(); $('leg').children[i].firstChild.focus(); };
+        return el('li', {}, b);
+      }));
+      const av = [];
+      if (r.s) av.push(r.s === 1 ? '1 jogo deste ano está sem data na fonte e não aparece no gráfico.' : `${r.s} jogos deste ano estão sem data na fonte e não aparecem no gráfico.`);
+      if (r.w) av.push(`Houve ${r.w} W.O., que não ${r.w === 1 ? 'aparece' : 'aparecem'}.`);
+      if (parcial(time, ano)) av.push('2026 vem dos dados deste site e, nos torneios da Conmebol e no Intercontinental, da Wikipédia. Os amistosos deste ano não estão incluídos.');
+      $('nota').textContent = av.join(' '); $('nota').hidden = !av.length;
+      $('tab').replaceChildren(...J.map((j, i) => el('tr', {}, el('td', { textContent: i && J[i - 1].s === j.s ? '' : semana(ano, j.s).join(' a ') }),
+        el('td', { textContent: `${fmt(ano, j.d)}, ${ds(ano, j.d)}` }), el('td', { textContent: placar(nome, j) }), el('td', { textContent: j.n + (j.ob ? ` (${j.ob})` : '') }))));
+    }
+
+    async function mini() {
+      const g = D.grupo[time];
+      $('mA').textContent = `${D.nome[time]}, todos os anos`; $('mT').textContent = `${D.grupos[g]} em ${ano}`;
+      $('mA').setAttribute('aria-pressed', modo === 'A'); $('mT').setAttribute('aria-pressed', modo === 'T');
+      let L;
+      if (modo === 'A') L = Object.keys(C.anos).map(Number).reverse().map((a) => [time, C.anos[a]]);
+      else {
+        const cs = D.doGrupo[g].filter((c) => D.anos[c][ano]);
+        $('cal-mini').replaceChildren(el('p', { className: 'muted small', textContent: 'Carregando os outros clubes…' }));
+        const T = await Promise.all(cs.map(carregarClube));
+        if (modo !== 'T') return;
+        L = cs.map((c, i) => [c, T[i].anos[ano]]).filter(([, r]) => r);
+      }
+      $('cal-mini').innerHTML = L.map(([c, r]) => {
+        const n = total(r), o = ofi(r);
+        return `<button type="button" data-c="${c}" data-a="${r.a}" aria-current="${c === time && r.a === ano}"><span class="lin"><b class="ano">${esc(modo === 'A' ? r.a : D.nome[c])}</b><span class="qt"><b>${n}</b> ${n === 1 ? 'jogo' : 'jogos'}, <b>${o}</b> ${o === 1 ? 'oficial' : 'oficiais'}</span></span>${faixa(r)}</button>`;
+      }).join('');
+      MINI = Object.fromEntries(L.map(([c, r]) => [`${c}-${r.a}`, r]));
+    }
+    let MINI = {};
+
+    async function vai(c, a, salvar = true) {
+      if (c !== time) { $('tit').textContent = 'Carregando os jogos…'; C = await carregarClube(c); }
+      const A = Object.keys(C.anos).map(Number);
+      if (!C.anos[a]) a = A.reduce((m, x) => (Math.abs(x - a) < Math.abs(m - a) ? x : m));
+      time = c; ano = a; so = null; sel = -1; esconde();
+      $('time').value = c;
+      $('ano').replaceChildren(...A.slice().reverse().map((x) => el('option', { value: x, textContent: x }))); $('ano').value = a;
+      const i = A.indexOf(a); $('ant').disabled = !i; $('prox').disabled = i === A.length - 1;
+      desenha(); mini();
+      if (salvar) { const u = new URL(location.href); u.searchParams.set('time', c); u.searchParams.set('ano', a); history.replaceState(null, '', u); }
+    }
+
+    // sel é a posição do jogo no ano; a coluna toda responde, escolhendo o quadradinho mais próximo
+    function marca(k) {
+      document.querySelector('#cal-g .sel')?.classList.remove('sel'); sel = k; if (k < 0) return null;
+      const J = jogos(C.anos[ano]), j = J[k], q = k - J.findIndex((x) => x.s === j.s), e = document.querySelector(`#cal-g [data-k="${j.s}-${q}"]`);
+      e.classList.add('sel'); return [j, e];
+    }
+    const some = () => { marca(-1); esconde(); };
+    function aponta(e) {
+      const col = e.target.closest('.col'); if (!col) return;
+      const s = +col.dataset.s, J = jogos(C.anos[ano]), i = J.findIndex((j) => j.s === s); if (i < 0) return some();
+      const n = J.filter((j) => j.s === s).length, y = e.clientY - $('cal-g').getBoundingClientRect().top, q = Math.max(0, Math.min(n - 1, Math.floor((geo.H - y) / geo.c)));
+      dicaJogo(D.nome[time], C.anos[ano], marca(i + q)[0], e.clientX, e.clientY);
+    }
+
+    carregarIndice().then(async (d) => {
+      D = d;
+      const c0 = D.nome[url.searchParams.get('time')] ? url.searchParams.get('time') : 'flamengo';
+      opcoesTimes($('time'), D, c0);
+      $('tipos').replaceChildren(...D.tipos.map((n, t) => el('li', {}, ic(t), n)));
+      await vai(c0, Number(url.searchParams.get('ano')) || 2026, false);
+
+      $('cal-g').addEventListener('pointermove', aponta); $('cal-g').addEventListener('pointerdown', aponta);
+      $('cal-g').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') some(); }); $('cal-g').addEventListener('blur', some);
+      $('cal-g').addEventListener('keydown', (e) => {
+        const dlt = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (e.key === 'Escape') some(); if (!dlt) return;
+        tecla = e.timeStamp; e.preventDefault(); const n = C.anos[ano].j.length; if (!n) return;
+        const [j, q] = marca(Math.max(0, Math.min(n - 1, sel < 0 ? (dlt > 0 ? 0 : n - 1) : sel + dlt)));
+        q.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const b = q.getBoundingClientRect(); dicaJogo(D.nome[time], C.anos[ano], j, b.left, b.bottom);
+      });
+      addEventListener('scroll', (e) => { if (e.timeStamp - tecla > 400) some(); });
+      // faixas pequenas: dica só com mouse, porque no toque elas abrem o ano em tamanho grande
+      $('cal-mini').addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return; const v = e.target.closest('svg'); if (!v) return esconde();
+        const b = v.closest('button'), r = MINI[`${b.dataset.c}-${b.dataset.a}`], j = r && jogoNaFaixa(v, r, e);
+        if (j) dicaJogo(D.nome[b.dataset.c], r, j, e.clientX, e.clientY); else esconde();
+      });
+      $('cal-mini').addEventListener('pointerleave', esconde);
+      $('cal-mini').addEventListener('click', async (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        await vai(b.dataset.c, +b.dataset.a); scrollTo({ top: $('tit').offsetTop - 80, behavior: reduzido() ? 'auto' : 'smooth' });
+      });
+      $('time').onchange = (e) => vai(e.target.value, ano);
+      $('ano').onchange = (e) => vai(time, +e.target.value);
+      const passo = (dl) => { const A = Object.keys(C.anos).map(Number); vai(time, A[A.indexOf(ano) + dl]); };
+      $('ant').onclick = () => passo(-1); $('prox').onclick = () => passo(1);
+      $('mA').onclick = () => { modo = 'A'; mini(); }; $('mT').onclick = () => { modo = 'T'; mini(); };
+      new ResizeObserver(() => { const w = $('cx').clientWidth; if (w !== larg) { larg = w; desenha(); } }).observe($('cx'));
+    }).catch(() => { $('tit').textContent = 'Não consegui carregar os jogos. Recarregue a página.'; });
+  </script>
+</BaseLayout>

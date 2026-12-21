@@ -1,0 +1,88 @@
+/* Seção Calendário Histórico. Usa os tokens de global.css; nada aqui muda as outras páginas. As abas reaproveitam .cp-abas (copa.css). */
+@import './copa.css';
+
+/* Tipos de competição: paleta categórica validada (claro e escuro), na ordem fixa dos tipos */
+:root {
+  --ct0: #0d5abb; --ct1: #75c7f6; --ct2: #008b2b; --ct3: #c4ee99; --ct4: #e1a610;
+  --ct5: #3d3022; --ct6: #f6250f; --ct7: #e48ca7; --ct8: #9661ef; --ct9: #808080;
+  --cal-bor: #0000004d; --ev-t: var(--ct4); --ev-o: var(--ct0);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ct0: #2182f0; --ct1: #84bef0; --ct2: #2e9125; --ct3: #bbf5ce; --ct4: #e2a82d;
+    --ct5: #654708; --ct6: #fa4247; --ct7: #ec98b7; --ct8: #714ca7; --ct9: #8a8989;
+    --cal-bor: #ffffff40;
+  }
+}
+
+.cal-ctl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.cal-ctl label { min-width: 180px; }
+.cal-anos { display: flex; gap: 6px; align-items: end; }
+.cal-anos button { font: inherit; min-width: 40px; min-height: 36px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.cal-anos button:disabled { opacity: .45; cursor: default; }
+.cal-anos select { min-height: 36px; }
+
+.cal-tit { display: flex; align-items: center; gap: 12px; margin: 22px 0 6px; font-size: 1.5rem; }
+.cal-kpis { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 10px 0 16px; padding: 0; }
+.cal-kpis div { display: flex; flex-direction: column-reverse; }
+.cal-kpis dt { font-size: .85rem; color: var(--muted); }
+.cal-kpis dd { margin: 0; font-family: var(--serif); font-size: 1.6rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.cal-cartao { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 10px; }
+.cal-scroll { overflow-x: auto; }
+#cal-g { display: block; touch-action: pan-x pan-y; }
+#cal-g:focus-visible, .evg:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cal-svg text { font-family: var(--font); fill: var(--muted); }
+.cal-svg .let { font-weight: 600; pointer-events: none; }
+#cal-g .sel { stroke: var(--fg); stroke-width: 2.5; }
+.fora rect.q, .fora .let { opacity: .13; }
+.fora .on { opacity: 1 !important; }
+
+.cal-leg { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.cal-leg button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; font: inherit; font-size: .88rem; text-align: left; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.cal-leg button[aria-pressed='true'] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.cal-ic { border: 1px solid var(--cal-bor); flex: none; width: 20px; height: 20px; border-radius: 4px; display: inline-grid; place-items: center; font: 600 12px var(--font); font-style: normal; }
+.cal-tipos { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: .88rem; }
+.cal-tipos li { display: flex; gap: 7px; align-items: center; }
+.cal-tipos .cal-ic { width: 14px; height: 14px; }
+
+.cal-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.cal-seg button { font: inherit; font-size: .9rem; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--card); color: var(--fg); cursor: pointer; }
+.cal-seg button[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+#cal-mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 16px 30px; align-items: end; }
+#cal-mini button { display: block; width: 100%; padding: 8px 0 4px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--fg); text-align: left; font: inherit; cursor: pointer; }
+#cal-mini button:hover .ano { text-decoration: underline; }
+#cal-mini button[aria-current='true'] { border-bottom: 3px solid var(--accent); }
+#cal-mini .lin { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .85rem; color: var(--muted); }
+#cal-mini .qt b { font-weight: 600; color: var(--fg); }
+#cal-mini .ano { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--fg); }
+#cal-mini svg { display: block; width: 100%; margin-top: 6px; }
+
+.cal-tip { position: fixed; z-index: 60; pointer-events: none; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); padding: 9px 11px; font-size: .85rem; max-width: 320px; }
+.cal-tip[hidden] { display: none; }
+.cal-tip p { margin: 0 0 3px; color: var(--muted); }
+.cal-tip strong { display: block; font-size: 1rem; line-height: 1.3; }
+.cal-tip .ob { margin: 6px 0 0; }
+.cal-tip .lin { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+
+.evg { display: block; touch-action: pan-y; cursor: pointer; }
+.evg text { font-family: var(--font); fill: var(--muted); }
+#cal-ev.multi { display: grid; gap: 20px 26px; }
+#cal-ev figure { margin: 0; }
+#cal-ev figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); margin-bottom: 4px; }
+#cal-ev figcaption b { display: inline-flex; align-items: center; gap: 6px; font-family: var(--serif); font-size: 1.05rem; color: var(--fg); }
+.cal-evleg { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 12px; padding: 0; list-style: none; font-size: .88rem; }
+.cal-evleg li { display: flex; align-items: center; gap: 8px; }
+.cal-evleg i { width: 22px; height: 0; border-top: 2.5px solid; }
+.cal-evleg i.fx { height: 12px; border: 0; border-radius: 2px; opacity: .3; }
+
+.cal-tabela td.n, .cal-tabela th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.cal-tabela td.z { color: var(--muted); }
+.cal-tabela th .cal-ic { width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; }
+.cal-tabela tr.dec td { font-weight: 600; }
+details.cal-det summary { cursor: pointer; min-height: 36px; padding-top: 10px; color: var(--muted); }
+.cal-secao { margin: 30px 0 8px; font-size: 1.2rem; }
+.cal-num { font-variant-numeric: tabular-nums; }
+.cal-tabela td .cal-ic { width: 12px; height: 12px; vertical-align: -1px; margin-right: 2px; }
+.cal-tabela .nw { white-space: nowrap; }

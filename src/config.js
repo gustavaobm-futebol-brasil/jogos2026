@@ -20,6 +20,10 @@ export const PUBLICO = true;
 // tira o item do menu e as páginas de /copa passam a responder como a 404. Os dados ficam onde estão.
 export const COPA = true;
 
+// Interruptor da seção Calendário Histórico (jogos de 26 clubes desde a fundação, semana a semana: src/pages/calendario/, dados em
+// data_calendario/). `false` tira o item do menu e as páginas de /calendario passam a responder como a 404. Os dados ficam onde estão.
+export const CALENDARIO = true;
+
 // Nome do site: marca no topo e título das abas.
 export const NOME_SITE = 'Público e Renda';
 

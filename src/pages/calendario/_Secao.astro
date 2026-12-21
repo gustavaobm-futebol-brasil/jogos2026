@@ -1,0 +1,14 @@
+---
+// Abas da seção Calendário Histórico (componente: o "_" no nome tira este arquivo das rotas).
+import '../../styles/calendario.css';
+const { atual } = Astro.props;
+const abas = [
+  ['/calendario', 'Semana a semana'],
+  ['/calendario/anos', 'Jogos por ano'],
+  ['/calendario/competicoes', 'Por competição'],
+  ['/calendario/metodologia', 'Como é feito'],
+];
+---
+<nav class="cp-abas" aria-label="Seção Calendário Histórico">
+  {abas.map(([href, nome]) => <a href={href} aria-current={atual === href ? 'page' : undefined}>{nome}</a>)}
+</nav>

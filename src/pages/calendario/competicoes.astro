@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { CALENDARIO } from '../../config.js';
+import { meta, temDados, mediasPorDecada } from '../../lib/calendario.js';
+import { CURTO as curto } from '../../scripts/calendario.js';
+
+if (!CALENDARIO || !temDados) return Astro.redirect('/404');
+const f1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const decadas = meta.grupos.map((g, i) => [g, mediasPorDecada(i)]);
+---
+<BaseLayout titulo="Calendário Histórico: por competição" descricao="Jogos de 26 clubes brasileiros por ano e tipo de competição, a data de início e de fim de cada competição para cada clube e as médias por década.">
+  <Secao atual="/calendario/competicoes" />
+  <h1>Por competição</h1>
+  <p class="lead">Quantos jogos o clube fez em cada tipo de competição, ano a ano, e quando cada competição começou e terminou para ele.</p>
+
+  <div class="filtros cal-ctl">
+    <label>Time<select id="time"></select></label>
+  </div>
+
+  <h2 class="cal-secao" id="t1">Jogos por ano e tipo de competição</h2>
+  <div class="tabela cal-tabela" style="max-height:560px"><table id="porano"></table></div>
+  <p class="legenda">O ano é o da data do jogo, não o da temporada. Sem W.O. Oficiais: todos, menos torneios amistosos, amistosos e Torneio Início. *2026 sem os amistosos (menos no Palmeiras).</p>
+
+  <h2 class="cal-secao" id="t2">Início e fim de cada competição</h2>
+  <div class="filtros cal-ctl">
+    <label>Tipo de competição<select id="tipo"><option value="">Todos</option></select></label>
+    <label>Década<select id="dec"><option value="">Todas</option></select></label>
+  </div>
+  <div class="tabela cal-tabela" style="max-height:560px"><table id="ed"></table></div>
+  <p class="legenda" id="ednota">
+    Uma linha por edição: datas do primeiro e do último jogo que o próprio clube disputou, não da competição como um todo. Edições que viraram o ano ficam numa linha só.
+  </p>
+
+  <h2 class="cal-secao">Média de jogos por clube e por ano, em cada década</h2>
+  <p class="muted small">Cada clube conta a partir do ano do seu primeiro jogo registrado. 2020–26 inclui 2026, sem os amistosos de 25 clubes.</p>
+  {decadas.map(([g, L]) => (
+    <>
+      <h3>{g}</h3>
+      <div class="tabela cal-tabela">
+        <table>
+          <thead><tr><th>Década</th>{curto.map((n) => <th class="n">{n}</th>)}<th class="n">Total</th></tr></thead>
+          <tbody>
+            {L.map(([d, m, t]) => (
+              <tr><td>{d}</td>{m.map((v) => <td class={v < 0.05 ? 'n z' : 'n'}>{v < 0.05 ? '–' : f1.format(v)}</td>)}<td class="n"><b>{f1.format(t)}</b></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ))}
+
+  <script>
+    import { $, el, ic, escudo, carregarIndice, carregarClube, opcoesTimes, parcial, CURTO } from '../../scripts/calendario.js';
+    const url = new URL(location.href);
+    let D, time, C;
+    const br = (iso) => (iso ? iso.split('-').reverse().join('/') : '–');
+    const cel = (v, cl = 'n') => el('td', { className: v ? cl : `${cl} z`, textContent: v ? v : '–' });
+
+    function porAno() {
+      const L = D.res[time].slice().reverse();
+      const th = (n, t) => { const x = el('th', { className: 'n' }); if (t != null) x.append(ic(t)); x.append(n); return x; };
+      $('porano').replaceChildren(
+        el('thead', {}, el('tr', {}, el('th', { textContent: 'Ano' }), ...CURTO.map((n, t) => th(n, t)), th('Total'), th('Oficiais'))),
+        el('tbody', {}, ...L.map((r) => el('tr', {}, el('td', { className: 'nw', textContent: r[0] + (parcial(time, r[0]) ? '*' : '') }), ...r.slice(3).map((v) => cel(v)),
+          el('td', { className: 'n' }, el('b', { textContent: r[1] })), cel(r[2])))),
+      );
+      const t = $('t1'); t.replaceChildren(...[escudo(D.nome[time], 'p'), ` Jogos do ${D.nome[time]} por ano e tipo de competição`].filter(Boolean));
+    }
+    function edicoes() {
+      const tp = $('tipo').value, dc = $('dec').value;
+      const L = C.ed.filter((e) => (tp === '' || e[2] === +tp) && (dc === '' || Math.floor(e[1] / 10) * 10 === +dc));
+      $('ed').replaceChildren(
+        el('thead', {}, el('tr', {}, ...['Competição', 'Edição', 'Primeiro jogo', 'Último jogo', 'Dias', 'Jogos', 'Observação'].map((n, i) => el('th', { className: [1, 4, 5].includes(i) ? 'n' : '', textContent: n })))),
+        el('tbody', {}, ...L.slice().reverse().map((e) => el('tr', {},
+          el('td', {}, ic(e[2]), ' ', e[0]), el('td', { className: 'n', textContent: e[1] }), el('td', { textContent: br(e[3]) }), el('td', { textContent: br(e[4]) }),
+          el('td', { className: 'n', textContent: e[5] ?? '–' }), el('td', { className: 'n', textContent: e[6] }), el('td', { className: 'small muted', textContent: e[7] })))),
+      );
+      $('t2').textContent = `Início e fim de cada competição (${L.length} ${L.length === 1 ? 'edição' : 'edições'})`;
+    }
+    async function vai(c, salvar = true) {
+      time = c; porAno(); $('ed').replaceChildren(el('caption', { textContent: 'Carregando…' }));
+      C = await carregarClube(c);
+      const decs = [...new Set(C.ed.map((e) => Math.floor(e[1] / 10) * 10))].sort((a, b) => b - a), dv = $('dec').value;
+      $('dec').replaceChildren(el('option', { value: '', textContent: 'Todas' }), ...decs.map((d) => el('option', { value: d, textContent: `${d}–${String(d + 9).slice(2)}` })));
+      if (decs.includes(+dv)) $('dec').value = dv;
+      edicoes();
+      if (salvar) { const u = new URL(location.href); u.searchParams.set('time', c); history.replaceState(null, '', u); }
+    }
+    carregarIndice().then((d) => {
+      D = d;
+      const c0 = D.nome[url.searchParams.get('time')] ? url.searchParams.get('time') : 'flamengo';
+      opcoesTimes($('time'), D, c0);
+      $('tipo').append(...D.tipos.map((n, t) => el('option', { value: t, textContent: n })));
+      $('time').onchange = (e) => vai(e.target.value);
+      $('tipo').onchange = edicoes; $('dec').onchange = edicoes;
+      vai(c0, false);
+    }).catch(() => { $('porano').textContent = 'Não consegui carregar os dados. Recarregue a página.'; });
+  </script>
+</BaseLayout>

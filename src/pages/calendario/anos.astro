@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/Base.astro';
+import Secao from './_Secao.astro';
+import { CALENDARIO } from '../../config.js';
+import { temDados } from '../../lib/calendario.js';
+
+if (!CALENDARIO || !temDados) return Astro.redirect('/404');
+---
+<BaseLayout titulo="Calendário Histórico: jogos por ano" descricao="Quantos jogos cada um de 26 clubes brasileiros fez por ano desde a fundação, no total e só os oficiais.">
+  <Secao atual="/calendario/anos" />
+  <h1>Jogos por ano</h1>
+  <p class="lead">
+    A linha de cima é o total de jogos; a de baixo, só os oficiais. A faixa entre elas são os jogos não oficiais: amistosos, torneios amistosos e Torneio Início.
+    Passe o mouse ou toque para ver os números de cada ano; clique para abrir o ano semana a semana.
+  </p>
+
+  <div class="filtros cal-ctl">
+    <label>Time<select id="time"></select></label>
+  </div>
+  <div class="cal-seg"><button id="eT" type="button" aria-pressed="true"></button><button id="eD" type="button" aria-pressed="false">Os 12 grandes</button><button id="eO" type="button" aria-pressed="false">Outros 14</button></div>
+  <ul class="cal-evleg"><li><i style="border-color:var(--ev-t)"></i>Total</li><li><i style="border-color:var(--ev-o)"></i>Oficiais</li><li><i class="fx" style="background:var(--ev-t)"></i>Não oficiais (a diferença)</li></ul>
+  <div class="cal-cartao"><div id="cal-ev"><p class="muted small">Carregando…</p></div></div>
+  <p class="legenda" id="evn"></p>
+  <details class="cal-det"><summary id="evs">Ver em tabela</summary><div class="tabela cal-tabela"><table><thead><tr><th>Ano</th><th class="n">Total</th><th class="n">Oficiais</th><th class="n">Não oficiais</th></tr></thead><tbody id="evtab"></tbody></table></div></details>
+
+  <script>
+    import { $, el, esc, carregarIndice, opcoesTimes, serie, evSvg, evAno, evMostra, evSome, parcial, escudo, A1 } from '../../scripts/calendario.js';
+    const url = new URL(location.href);
+    let D, time, evM = 'T', evG = 0, evL = 0, A0, YM, tecla = 0;
+    const abre = (c, a) => { if (D.anos[c][a]) location.href = `/calendario?time=${c}&ano=${a}`; };
+
+    function evol() {
+      const box = $('cal-ev'), W = box.clientWidth; if (!W) return; evL = W;
+      $('eT').textContent = D.nome[time]; $('eT').setAttribute('aria-pressed', evM === 'T');
+      $('eD').setAttribute('aria-pressed', evM === 'D' && evG === 0); $('eO').setAttribute('aria-pressed', evM === 'D' && evG === 1);
+      box.className = evM === 'D' ? 'multi' : '';
+      if (evM === 'T') { box.style.gridTemplateColumns = ''; box.innerHTML = evSvg(D, time, W, W < 600 ? 250 : 340, false, A0, YM); }
+      else {
+        const n = Math.max(1, Math.floor((W + 26) / (280 + 26))), cw = Math.floor((W - (n - 1) * 26) / n);
+        box.style.gridTemplateColumns = `repeat(${n},${cw}px)`;
+        box.replaceChildren(...D.doGrupo[evG].map((c) => {
+          const S = serie(D, c), mx = S.reduce((m, s) => (s.t > m.t ? s : m)), f = el('figure'), cap = el('figcaption');
+          const b = el('b'); const e = escudo(D.nome[c], 'p'); if (e) b.append(e); b.append(D.nome[c]);
+          cap.append(b, el('span', { textContent: `mais jogos: ${mx.t}, em ${mx.a}` }));
+          f.append(cap); f.insertAdjacentHTML('beforeend', evSvg(D, c, cw, 170, true, A0, YM)); return f;
+        }));
+      }
+      $('evn').textContent = (evM === 'D' ? `Os ${D.doGrupo[evG].length} gráficos usam a mesma escala, também usada no outro grupo. ` : '')
+        + (evM === 'D' || time !== 'palmeiras' ? `O trecho tracejado de 2026 indica que faltam os amistosos desse ano${evM === 'D' && evG === 0 ? ' (menos no Palmeiras).' : '.'}` : '');
+      $('evs').textContent = `Ver em tabela (${D.nome[time]})`;
+      $('evtab').replaceChildren(...serie(D, time).slice().reverse().map((s) => el('tr', {}, el('td', { textContent: s.a + (parcial(time, s.a) ? ' (sem amistosos)' : '') }),
+        el('td', { className: 'n', textContent: s.t }), el('td', { className: 'n', textContent: s.o }), el('td', { className: 'n', textContent: s.t - s.o }))));
+    }
+    function salvar() { const u = new URL(location.href); u.searchParams.set('time', time); u.searchParams.set('ver', evM === 'T' ? 'time' : evG ? 'outros' : 'grandes'); history.replaceState(null, '', u); }
+
+    carregarIndice().then((d) => {
+      D = d;
+      A0 = Math.min(...Object.values(D.res).map((L) => L[0][0]));
+      YM = Math.ceil(Math.max(...Object.values(D.res).flatMap((L) => L.map((r) => r[1]))) / 20) * 20;
+      time = D.nome[url.searchParams.get('time')] ? url.searchParams.get('time') : 'flamengo';
+      const ver = url.searchParams.get('ver'); if (ver === 'grandes' || ver === 'outros') { evM = 'D'; evG = ver === 'outros' ? 1 : 0; }
+      opcoesTimes($('time'), D, time);
+      $('time').onchange = (e) => { time = e.target.value; evM = 'T'; evol(); salvar(); };
+      $('eT').onclick = () => { evM = 'T'; evol(); salvar(); };
+      $('eD').onclick = () => { evM = 'D'; evG = 0; evol(); salvar(); };
+      $('eO').onclick = () => { evM = 'D'; evG = 1; evol(); salvar(); };
+      const ev = $('cal-ev');
+      ev.addEventListener('pointermove', (e) => { const v = e.target.closest('.evg'); if (!v) return evSome(); evMostra(D, v, evAno(D, v, e), e.clientX, e.clientY, e.pointerType === 'mouse'); });
+      ev.addEventListener('pointerdown', (e) => { const v = e.target.closest('.evg'); if (v) evMostra(D, v, evAno(D, v, e), e.clientX, e.clientY, e.pointerType === 'mouse'); });
+      ev.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') evSome(); });
+      ev.addEventListener('click', (e) => { const v = e.target.closest('.evg'); if (v && e.pointerType === 'mouse') abre(v.dataset.c, evAno(D, v, e)); });
+      ev.addEventListener('focusout', evSome);
+      ev.addEventListener('keydown', (e) => {
+        const v = e.target.closest('.evg'); if (!v) return; const S = serie(D, v.dataset.c); let a = +v.dataset.k || A1;
+        if (e.key === 'Enter') return abre(v.dataset.c, a); if (e.key === 'Escape') return evSome();
+        const dl = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dl) return; e.preventDefault(); tecla = e.timeStamp;
+        if (v.dataset.k) a += dl; a = Math.max(S[0].a, Math.min(A1, a));
+        const q = v.getBoundingClientRect(), X = q.left + (+v.dataset.l + (a - A0) / (A1 - A0) * +v.dataset.pw) * q.width / v.viewBox.baseVal.width;
+        evMostra(D, v, a, X, q.top + q.height / 3, false);
+      });
+      addEventListener('scroll', (e) => { if (e.timeStamp - tecla > 400) evSome(); });
+      evol();
+      new ResizeObserver(() => { if ($('cal-ev').clientWidth !== evL) evol(); }).observe($('cal-ev'));
+    }).catch(() => { $('cal-ev').textContent = 'Não consegui carregar os dados. Recarregue a página.'; });
+  </script>
+</BaseLayout>

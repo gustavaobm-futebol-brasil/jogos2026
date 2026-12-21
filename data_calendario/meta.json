@@ -1,0 +1,170 @@
+{
+ "gerado_em": "2026-12-20T21:17:15",
+ "lido_em": "2026-12-20",
+ "times": [
+  [
+   "flamengo",
+   "Flamengo",
+   0
+  ],
+  [
+   "fluminense",
+   "Fluminense",
+   0
+  ],
+  [
+   "vasco",
+   "Vasco",
+   0
+  ],
+  [
+   "botafogo",
+   "Botafogo",
+   0
+  ],
+  [
+   "corinthians",
+   "Corinthians",
+   0
+  ],
+  [
+   "palmeiras",
+   "Palmeiras",
+   0
+  ],
+  [
+   "saopaulo",
+   "São Paulo",
+   0
+  ],
+  [
+   "santos",
+   "Santos",
+   0
+  ],
+  [
+   "gremio",
+   "Grêmio",
+   0
+  ],
+  [
+   "internacional",
+   "Internacional",
+   0
+  ],
+  [
+   "cruzeiro",
+   "Cruzeiro",
+   0
+  ],
+  [
+   "atleticomg",
+   "Atlético-MG",
+   0
+  ],
+  [
+   "bahia",
+   "Bahia",
+   1
+  ],
+  [
+   "vitoria",
+   "Vitória",
+   1
+  ],
+  [
+   "sport",
+   "Sport",
+   1
+  ],
+  [
+   "santacruz",
+   "Santa Cruz",
+   1
+  ],
+  [
+   "nautico",
+   "Náutico",
+   1
+  ],
+  [
+   "fortaleza",
+   "Fortaleza",
+   1
+  ],
+  [
+   "ceara",
+   "Ceará",
+   1
+  ],
+  [
+   "athleticopr",
+   "Athletico-PR",
+   1
+  ],
+  [
+   "coritiba",
+   "Coritiba",
+   1
+  ],
+  [
+   "remo",
+   "Remo",
+   1
+  ],
+  [
+   "paysandu",
+   "Paysandu",
+   1
+  ],
+  [
+   "goias",
+   "Goiás",
+   1
+  ],
+  [
+   "guarani",
+   "Guarani",
+   1
+  ],
+  [
+   "pontepreta",
+   "Ponte Preta",
+   1
+  ]
+ ],
+ "grupos": [
+  "Os 12 grandes",
+  "Outros 14"
+ ],
+ "tipos": [
+  "Estadual",
+  "Outros torneios estaduais",
+  "Brasileirão (Série A)",
+  "Séries B, C e D",
+  "Copa do Brasil",
+  "Outros nacionais e regionais",
+  "Libertadores",
+  "Outros internacionais",
+  "Torneios amistosos",
+  "Amistosos"
+ ],
+ "desc": [
+  "Campeonato do estado em todas as divisões, incluindo os campeonatos de cidade que faziam esse papel (Porto Alegre, Belo Horizonte, Santos).",
+  "Torneio Início, Taça Guanabara, Torneio Municipal, torneios Cidade de (capital), Copa Rio, Laudo Natel, Recopa Gaúcha, Copa Pernambuco e outros disputados dentro do estado.",
+  "Campeonato Brasileiro desde 1971, mais Taça Brasil, Robertão, Taça de Prata 1968–70 e Torneio dos Campeões de 1937.",
+  "Segunda, terceira e quarta divisões, incluindo a Taça de Prata de 1981 e 1982, os módulos inferiores de 1987 e 2000 e a Divisão Especial de 1988–89.",
+  "Desde 1989.",
+  "Rio-São Paulo, Sul-Minas, Copa do Nordeste, Copa Verde, Copa Norte, Torneio Norte-Nordeste, Primeira Liga, Copa dos Campeões, Supercopa do Brasil, Torneio do Povo e outros.",
+  "Desde 1961.",
+  "Sul-Americana, Mercosul, Conmebol, Supercopa, Recopa, Mundial, Copa Rio de 1951 e 1952 e outros.",
+  "Torneios curtos por convite, no Brasil e no exterior (Ramón de Carranza, Teresa Herrera, Kirin e outros).",
+  "Jogos avulsos."
+ ],
+ "jogos": 147711,
+ "wo": 361,
+ "sem_data": 129,
+ "oficiais": 113640,
+ "primeiro": 1901,
+ "ultimo": 2026
+}
