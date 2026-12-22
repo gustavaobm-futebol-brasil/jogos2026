@@ -1,10 +1,10 @@
 {
- "gerado_em": "2026-12-19 13:47",
- "sha256": "7dfe85b4ff4b96c70f933e14037c7ea5a216b0785737caa9b46ec948fce2f363",
- "jogos": 6108,
+ "gerado_em": "2026-12-22 12:40",
+ "sha256": "212a0e4f47e0235d629a16a1b844f94726e5c2fd28cf557eabc2e2e91715e28b",
+ "jogos": 6136,
  "realizados": 5845,
  "com_sumula": 5583,
- "com_bordero": 5483,
+ "com_bordero": 5484,
  "por_fonte": {
   "cbf": 1938,
   "faf": 77,
@@ -14,7 +14,7 @@
   "fcf": 142,
   "fcfsc_2026": 262,
   "ferj": 398,
-  "fern": 61,
+  "fern": 89,
   "fes_2026": 182,
   "ffac": 47,
   "ffdf": 120,
